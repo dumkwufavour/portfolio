@@ -6,7 +6,7 @@ const Skills = () => {
   return (
     <>
       <div className="flex justify-center items-center mt-20">
-        <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest.">Skills and Expertise</h1>
+        <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest">Skills and Expertise</h1>
       </div>
       <div className="flex flex-col md:flex-row min-h-screen pt-40 pb-40">
         <div className="flex-1 bg-gray-400 flex flex-col items-center justify-center mt-10 md:mt-0">
