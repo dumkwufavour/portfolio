@@ -2,3 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+.hero {
+    background-image: url('./assets/Images/pankaj-patel-u2Ru4QBXA5Q-unsplash.jpg');
+    align-items: start;
+}

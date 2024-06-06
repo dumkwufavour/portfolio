@@ -8,15 +8,17 @@ const config: Config = {
   ],
   theme: {
     colors: {
-      primary: '#0C0C0C',
-      secondary: '#481E14',
+      primary: '#0C0C0C',//black
+      warm: '#F8F4E1',//white
+      warmOrange:"#FF7D29",
+      warmDark: "#E65C19",
       // ...
     },
     extend: {
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",        
       },
     },
   },
