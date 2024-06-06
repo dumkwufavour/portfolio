@@ -23,7 +23,7 @@ const Navbar = () => {
           <div className="flex items-center flex-shrink-0">
             {/* image will be here */}
 
-            <span className="text-xl tracking-tight font-bold border rounded-md px-2 bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">
+            <span className="text-xl tracking-tight font-bold border border-warmDark rounded-md px-2 hover:border-warm bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">
               <Link href={"/"} onClick={closeNavbar}>Favourite</Link></span>
           </div>
           <ul className="hidden lg:flex ml-14 space-x-12 font-bold">
