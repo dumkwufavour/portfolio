@@ -49,7 +49,9 @@ const About = () => {
             <source src="/1111938515-preview.mp4" type="video/mp4" />
             Your browser does not support the video tag.
           </video>
-          <div className="relative z-10 p-4 md:p-10">
+
+
+          <div className="relative z-10 p-4 md:p-10 mb-80">
             <p className="text-warm text-base md:text-2xl lg:text-4xl font-light mx-4 md:mx-10 tracking-widest font-serif text-center">
               I am a results-oriented Software Engineer with extensive
               expertise in the JavaScript Ecosystem, Python, and proficiency
