@@ -24,7 +24,7 @@ const Navbar = () => {
             {/* image will be here */}
 
             <span className="text-xl tracking-tight font-bold border rounded-md px-2 bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">
-              <Link href={"/"}>Favourite</Link></span>
+              <Link href={"/"} onClick={closeNavbar}>Favourite</Link></span>
           </div>
           <ul className="hidden lg:flex ml-14 space-x-12 font-bold">
             {NavLinks.map((item, index) => (
