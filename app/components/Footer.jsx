@@ -26,7 +26,7 @@ const Footer = () => {
           </div>
           <div className="mt-4 md:mt-0 text-warm">
             <p className="text-sm">
-              &copy; 2024 Your Company. All rights reserved.
+              &copy; 2024 Favourite Tech. All rights reserved.
             </p>
           </div>
         </div>
