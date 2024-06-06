@@ -23,12 +23,12 @@ const Navbar = () => {
           <div className="flex items-center flex-shrink-0">
             {/* image will be here */}
 
-            <span className="text-xl tracking-tight font-bold border rounded-md px-2 bg-primary text-warm pb-1 hover:bg-warm hover:text-primary hover:delay-3000">
+            <span className="text-xl tracking-tight font-bold border rounded-md px-2 bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">
               <Link href={"/"}>Favourite</Link></span>
           </div>
           <ul className="hidden lg:flex ml-14 space-x-12 font-bold">
             {NavLinks.map((item, index) => (
-              <li key={index} className="text-warm px-2  hover:bg-warm hover:text-primary hover:delay-3000 hover:rounded-md hover:px-2">
+              <li key={index} className="text-warm px-2  hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
                 <Link href={item.href} onClick={closeNavbar}>
                   {item.label}
                 </Link>
@@ -56,7 +56,7 @@ const Navbar = () => {
           <div className="fixed right-0 z-20 bg-primary w-full p-12 flex flex-col justify-center items-center lg:hidden">
             <ul>
               {NavLinks.map((item, index) => (
-                <li key={index} className="py-4 px-2 font-bold text-warm  hover:bg-warm hover:text-primary hover:delay-3000 hover:rounded-md hover:px-2">
+                <li key={index} className="py-4 px-2 font-bold text-warm  hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
                   <Link href={item.href} onClick={closeNavbar}>{item.label}</Link>
                 </li>
               ))}

@@ -16,7 +16,7 @@ export default function Home() {
         />
       </Head>
       <div className="flex flex-col md:flex-row min-h-screen hero pt-40 pb-40">
-        <div className="flex-1 bg-gray-400 flex flex-col items-center justify-center mt-10 md:mt-0">
+      <div className="flex-1 bg-gray-400 flex flex-col items-center justify-center mt-10 md:mt-0 rounded-full bg-radial-gradient transition duration-500 ease-in-out transform hover:scale-105">
           <Image
             src="/me2.jpg"
             alt="Sample image"

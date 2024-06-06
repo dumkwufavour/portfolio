@@ -12,6 +12,7 @@ const config: Config = {
       warm: '#F8F4E1',//white
       warmOrange:"#FF7D29",
       warmDark: "#E65C19",
+      warmLight:"#FEFDED",
       // ...
     },
     extend: {

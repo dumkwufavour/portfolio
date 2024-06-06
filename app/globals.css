@@ -6,3 +6,8 @@
     background-image: url('./assets/Images/pankaj-patel-u2Ru4QBXA5Q-unsplash.jpg');
     align-items: start;
 }
+
+.bg-radial-gradient {
+    background: radial-gradient(circle, rgba(249, 115, 22, 1) 0%, rgba(253, 230, 138, 0.5) 70%);
+}
+
