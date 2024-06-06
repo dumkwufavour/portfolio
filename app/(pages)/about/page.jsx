@@ -1,58 +1,70 @@
-import React from "react";
-import Image from "next/image";
-import { skills } from "@/app/utils/index";
+"use client";
 
-const Skills = () => {
+import React, { useState, useRef } from "react";
+
+const About = () => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef(null);
+
+  const togglePlayPause = () => {
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
   return (
     <>
-      <div className="relative min-h-screen">
-      <video
-          autoPlay
-          loop
-          muted
-          className="absolute top-0 left-0 w-full h-full object-cover"
-        >
-          <source src="/background-video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="flex justify-center items-center mt-20 ml-28">
-          <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest">
-            Skills and Expertise
-          </h1>
-        </div>
-        <div className="flex flex-col md:flex-row min-h-screen pt-40 pb-40">
-          <div className="flex-1 bg-gray-400 flex flex-col items-center justify-center mt-10 md:mt-0">
-            <Image
-              src="/goran-ivos-iOykDIkZLQw-unsplash.jpg"
-              alt="Sample image"
-              width={600}
-              height={600}
-              className="rounded-full shadow-inner mb-20"
-            />
+      <div className="flex flex-col items-center">
+        <div className="flex m-4 md:m-10 lg:m-20 justify-center items-center relative w-full max-w-5xl">
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            className="w-full h-auto rounded-md border border-warmOrange"
+          >
+            <source src="/Untitled Video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="absolute inset-0 flex justify-center items-center">
+            <button
+              onClick={togglePlayPause}
+              className="text-primary text-xl md:text-2xl p-2 rounded-full bg-warmOrange z-10"
+            >
+              {isPlaying ? "Pause" : "Play"}
+            </button>
           </div>
-          <div className="flex-1 bg-gray-200 flex flex-col items-start justify-center pl-10 pr-10">
-            <ul className="space-y-8">
-              {skills.map((skill, index) => (
-                <li
-                  key={index}
-                  className="flex items-start space-x-4 transition duration-500 ease-in-out transform hover:scale-105 cursor-pointer"
-                >
-                  <img
-                    src="/availability-svgrepo-com.svg"
-                    alt="Icon"
-                    className="w-10 h-10"
-                  />
-                  <div className="flex flex-col transition duration-500 ease-in-out transform hover:scale-105 cursor-pointer">
-                    <h1 className="text-warm font-semibold tracking-widest text-3xl">
-                      {skill.title}
-                    </h1>
-                    <p className="text-warm mt-2 text-lg">
-                      {skill.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+        </div>
+
+        <div className="mt-6 md:mt-10 mb-10 md:mb-20 border-t-4 border-warmOrange w-full max-w-5xl relative">
+          <video
+            autoPlay
+            loop
+            muted
+            className="w-full h-auto object-cover opacity-5 absolute inset-0"
+          >
+            <source src="/1111938515-preview.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="relative z-10 p-4 md:p-10">
+            <p className="text-warm text-base md:text-2xl lg:text-4xl font-light mx-4 md:mx-10 tracking-widest font-serif text-center">
+              I am a results-oriented Software Engineer with extensive
+              expertise in the JavaScript Ecosystem, Python, and proficiency
+              in databases including MongoDB and PostgreSQL. I am dedicated to
+              delivering scalable and efficient solutions that drive business
+              growth, and I excel in dynamic environments, collaborating with
+              cross-functional teams to tackle challenges effectively. In
+              addition to my strong data analysis skills using Python and
+              Excel, I am adept at using various analysis tools to extract
+              valuable insights. Some of the tools I frequently utilize
+              include Tableau, Power BI, and Jupyter Notebooks. I am currently
+              working as a junior data analyst and software engineer, where I
+              leverage these tools to enhance decision-making and drive
+              innovation in the tech industry.
+            </p>
           </div>
         </div>
       </div>
@@ -60,4 +72,4 @@ const Skills = () => {
   );
 };
 
-export default Skills;
+export default About;
