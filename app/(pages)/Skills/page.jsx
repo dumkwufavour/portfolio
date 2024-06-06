@@ -5,7 +5,7 @@ import { skills } from "@/app/utils/index"; // Assuming you have skills data imp
 const Skills = () => {
   return (
     <>
-      <div className="flex justify-center items-center mt-20 ml-28">
+      <div className="flex justify-center items-center mt-20 ml-20">
         <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest">Skills and Expertise</h1>
       </div>
       <div className="flex flex-col md:flex-row min-h-screen pt-40 pb-40">
