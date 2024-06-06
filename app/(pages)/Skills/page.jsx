@@ -5,11 +5,11 @@ import { skills } from "@/app/utils/index";
 const Skills = () => {
   return (
     <>
-      <div className="justify-center items-center bg-radial-gradient">
-        <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest pt-10 justify-center items-center pl-96">
+      <div className="flex-col justify-center items-center bg-radial-gradient">
+        <h1 className="flex text-warm text-5xl font-extrabold font-serif tracking-widest pt-16 justify-center items-center pl-24">
           Skills and Expertise
         </h1>
-        <div className="flex flex-col md:flex-row min-h-screen pt-40 pb-40">
+        <div className="flex flex-col md:flex-row min-h-screen pt-40 sm:-mt-36 pb-40 lg:mt-2">
           <div className="flex-1 bg-gray-400 flex flex-col items-center justify-center mt-10 md:mt-0">
             <Image
               src="/goran-ivos-iOykDIkZLQw-unsplash.jpg"

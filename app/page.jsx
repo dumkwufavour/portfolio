@@ -22,7 +22,7 @@ export default function Home() {
             alt="Sample image"
             width={500}
             height={500}
-            className="flex rounded-full shadow-inner"
+            className="flex rounded-full"
           />
           <p className="mt-4 text-warm"></p>
         </div>
