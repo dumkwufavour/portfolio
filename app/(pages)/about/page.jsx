@@ -39,12 +39,12 @@ const About = () => {
           </div>
         </div>
 
-        <div className="flex mt-6 md:mt-10 mb-10  border-t-4 border-warmOrange w-full max-w-5xl relative">
+        <div className="flex mt-6 md:mt-10 mb-10 border-t-4 border-warmOrange w-full max-w-5xl relative">
           <video
             autoPlay
             loop
             muted
-            className="flex w-full h-full object-cover opacity-10 absolute inset-0 pb-80"
+            className="flex w-full h-full object-cover opacity-10 absolute inset-0 mb-80"
           >
             <source src="/1111938515-preview.mp4" type="video/mp4" />
             Your browser does not support the video tag.

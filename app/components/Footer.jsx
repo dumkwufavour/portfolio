@@ -4,7 +4,8 @@ import { NavLinks } from "@/app/utils/index";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-800 text-warm lg:py-6 border-t-4 border-warmOrange fixed bottom-0 left-0 w-full z-50 bg-primary">
+    // i removed fixed from the tailwind class
+    <footer className="bg-gray-800 text-warm lg:py-6 border-t-4 border-warmOrange bottom-0 left-0 w-full z-50 bg-primary">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0 text-center md:text-left">
