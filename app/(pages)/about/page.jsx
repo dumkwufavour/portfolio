@@ -1,5 +1,6 @@
 "use client";
 
+import workExp from "./workExp/page";
 import React, { useState, useRef } from "react";
 
 const About = () => {
@@ -68,24 +69,8 @@ const About = () => {
           </div>
         </div>
       </div>
-
-      {/* Working Experience Section */}
-      <div className="flex flex-col items-center justify-center my-10 lg:my-20 mb-80 border-t-4 border-warmDark">
-        <h2 className="text-2xl lg:text-4xl font-bold text-warm mb-4">
-          Working Experience
-        </h2>
-        {/* Add your working experience content here */}
-        <p className="text-base lg:text-xl text-warm font-light mx-4 md:mx-10 tracking-widest font-serif text-center">
-          Coming soon...
-        </p>
-      </div>
-      <div className="flex flex-col items-center justify-center my-10 lg:my-20 mb-80 border-t-4 border-warmDark">
-        <h2 className="text-2xl lg:text-4xl font-bold text-warm mb-4">
-          Working Experience
-        </h2>
-        <p className="text-base lg:text-xl text-warm font-light tracking-widest font-serif text-center">
-          Coming soon...
-        </p>
+      <div>
+        <workExp />
       </div>
     </>
   );
