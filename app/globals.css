@@ -11,3 +11,25 @@
     background: radial-gradient(circle, rgba(249, 115, 22, 1) 0%, rgba(253, 230, 138, 0.5) 70%);
 }
 
+
+/* styles/globals.css */
+@keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+  }
+  
