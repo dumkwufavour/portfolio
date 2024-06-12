@@ -79,9 +79,9 @@ export default function Home() {
               className="text-warm space-x-3 animate-gradient-x px-2 rounded-md text-center mt-4 md:text-left pb-2 mr-10 shadow-md shadow-warmDark"
               variants={item}
             >
-              I'm a Software Engineer with expertise in JavaScript, Python,
+              I&apos;m a Software Engineer with expertise in JavaScript, Python,
               MongoDB, and PostgreSQL. Proficient in data analysis using Python,
-              Excel, Tableau, Power BI, and Jupyter Notebooks. <p className="pt-2">Delivering
+              Excel, Tableau, Power BI, and Jupyter Notebooks.<p className="pt-2">Delivering
               scalable and smart solutions to drive business growth.</p>
             </motion.p>
             <motion.div
