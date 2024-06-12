@@ -51,20 +51,9 @@ const About = () => {
             Your browser does not support the video tag.
           </video>
 
-          <div className="relative z-10 p-4 md:p-10  border-b-4 border-warmOrange">
+          <div className="relative z-10 p-4 md:p-10  border-b-4 animate-border">
             <p className="text-warm text-base md:text-2xl lg:text-4xl font-light mx-4 md:mx-10 tracking-widest font-serif text-center">
-              I am a results-oriented Software Engineer with extensive expertise
-              in the JavaScript Ecosystem, Python, and proficiency in databases
-              including MongoDB and PostgreSQL. I am dedicated to delivering
-              scalable and efficient solutions that drive business growth, and I
-              excel in dynamic environments, collaborating with cross-functional
-              teams to tackle challenges effectively. In addition to my strong
-              data analysis skills using Python and Excel, I am adept at using
-              various analysis tools to extract valuable insights. Some of the
-              tools I frequently utilize include Tableau, Power BI, and Jupyter
-              Notebooks. I am currently working as a junior data analyst and
-              software engineer, where I leverage these tools to enhance
-              decision-making and drive innovation in the tech industry.
+              Page Under development
             </p>
           </div>
         </div>

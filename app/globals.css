@@ -3,33 +3,102 @@
 @tailwind utilities;
 
 .hero {
-    background-image: url('./assets/Images/pankaj-patel-u2Ru4QBXA5Q-unsplash.jpg');
-    align-items: start;
+  background-image: url("./assets/Images/pankaj-patel-u2Ru4QBXA5Q-unsplash.jpg");
+  align-items: start;
 }
 
 .bg-radial-gradient {
-    background: radial-gradient(circle, rgba(249, 115, 22, 1) 0%, rgba(253, 230, 138, 0.5) 70%);
+  background: radial-gradient(
+    circle,
+    rgba(249, 115, 22, 1) 0%,
+    rgba(253, 230, 138, 0.5) 70%
+  );
 }
-
 
 /* styles/globals.css */
 @keyframes spin {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
+  0% {
+    transform: rotate(0deg);
   }
-  
-  .spinner-border {
-    display: inline-block;
-    width: 2rem;
-    height: 2rem;
-    vertical-align: text-bottom;
-    border: 0.25em solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.75s linear infinite;
+  100% {
+    transform: rotate(360deg);
   }
-  
+}
+
+.spinner-border {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  vertical-align: text-bottom;
+  border: 0.25em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/*Skills*/
+@keyframes gradient-x {
+  0%,
+  100% {
+    background-position: left;
+  }
+  50% {
+    background-position: right;
+  }
+}
+
+.animate-gradient-x {
+  background: linear-gradient(270deg, #352f44, #e65c19, #352f44);
+  background-size: 200% 200%;
+  animation: gradient-x 15s ease infinite;
+}
+
+/*text animation*/
+.animate-text {
+  background: linear-gradient(270deg, #352f44, #e65c19, #352f44);
+  background-size: 200% 200%;
+  -webkit-background-clip: text; /* Apply gradient to text */
+  background-clip: text;
+  color: transparent; /* Make text transparent */
+  animation: gradient-x 15s ease infinite;
+}
+
+@keyframes gradient-x {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/*border animation*/
+/* styles.css */
+
+.animate-border {
+  color: transparent; /* Make text transparent */
+  /* background-clip: text; */
+  border-image: linear-gradient(
+    270deg,
+    #352f44,
+    #e65c19,
+    #352f44
+  ); /* Apply gradient to border */
+  border-image-slice: 1; /* Ensure the entire border is covered by the gradient */
+  animation: gradient-x 5s ease infinite;
+}
+
+@keyframes gradient-x {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

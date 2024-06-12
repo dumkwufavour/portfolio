@@ -17,7 +17,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="bg-primary sticky top-0 z-50 py-2 backdrop-blur-lg border-b border-warmOrange">
+    <nav className="bg-primary sticky top-3 z-50 py-2 backdrop-blur-lg border-b border-warmOrange rounded-full mx-12">
       <div className="container px-4 mx-auto relative text-sm">
         <div className="flex justify-between items-center">
           <div className="flex items-center flex-shrink-0">
@@ -28,8 +28,8 @@ const Navbar = () => {
           </div>
           <ul className="hidden lg:flex ml-14 space-x-12 font-bold">
             {NavLinks.map((item, index) => (
-              <li key={index} className="text-warm px-2  hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
-                <Link href={item.href} onClick={closeNavbar}>
+              <li key={index} className="text-warm px-2 border border-warmDark border-3 hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
+                <Link href={item.href} onClick={closeNavbar} className="">
                   {item.label}
                 </Link>
               </li>
@@ -53,7 +53,7 @@ const Navbar = () => {
           </div>
         </div>
         {mobileDrawerOpen && (
-          <div className="fixed right-0 z-20 bg-primary w-full p-12 flex flex-col justify-center items-center lg:hidden">
+          <div className="fixed right-0 z-20 bg-gradient-to-t from-warmDark via-warmOrange to-warmDark w-full p-12 flex flex-col justify-center items-center rounded-md lg:hidden">
             <ul>
               {NavLinks.map((item, index) => (
                 <li key={index} className="py-4 px-2 font-bold text-warm  hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
