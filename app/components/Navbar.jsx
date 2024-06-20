@@ -23,13 +23,13 @@ const Navbar = () => {
           <div className="flex items-center flex-shrink-0">
             {/* image will be here */}
 
-            <span className="text-xl tracking-tight font-bold border border-warmDark rounded-md px-2 hover:border-warm bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">
-              <Link href={"/"} onClick={closeNavbar}>Favourite</Link></span>
+            <span >
+              <Link href={"/"} onClick={closeNavbar} className="flex hover:cursor-pointer text-xl tracking-tight font-bold border border-warmDark rounded-md px-2 hover:border-warm bg-primary text-warm pb-1 hover:bg-warm hover:text-primary transition duration-700 ease-in-out">Favourite</Link></span>
           </div>
           <ul className="hidden lg:flex ml-14 space-x-12 font-bold">
             {NavLinks.map((item, index) => (
-              <li key={index} className="text-warm px-2 border border-warmDark border-3 hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
-                <Link href={item.href} onClick={closeNavbar} className="">
+              <li key={index} >
+                <Link href={item.href} onClick={closeNavbar} className="flex hover:cursor-pointer text-warm px-2 border border-warmDark border-3 hover:bg-warm hover:text-primary transition duration-700 ease-in-out rounded-md hover:rounded-md hover:px-2">
                   {item.label}
                 </Link>
               </li>

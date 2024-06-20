@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" className="rounded-full border-4 border-warmDark"/>
         <title>Favourite</title>
         <meta
           name="description"
