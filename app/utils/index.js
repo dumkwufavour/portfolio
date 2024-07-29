@@ -43,7 +43,7 @@ export const skills = [
   {
     title: "Collaborative",
     description:
-      "Excel at collaborating with cross-functional teams to tackle challenges.",
+      "Experienced with Jira, Trello, and GitHub to enhance team collaboration.",
     icon: <FaUsers />,
   },
   {
