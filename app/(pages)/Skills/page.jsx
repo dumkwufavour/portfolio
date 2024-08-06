@@ -24,7 +24,7 @@ const Skills = () => {
       <div className="grid md:grid-cols-2 gap-8">
         <div className="animate-gradient-x rounded-md shadow-lg shadow-warmOrange">
           <h1 className="text-warm text-2xl font-bold mb-4 bg-primary px-4 py-2 rounded-md shadow-md shadow-warmDark border border-warmDark text-center">
-            Who I Am
+            Who am i
           </h1>
           <p className="text-warm text-gray-700 px-4 py-10 space-y-28  tracking-widest">
             I am a results-oriented Software Engineer with extensive expertise
