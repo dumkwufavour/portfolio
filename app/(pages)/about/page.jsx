@@ -51,7 +51,7 @@ const About = () => {
             Your browser does not support the video tag.
           </video>
 
-          <div className="relative z-10 p-4 md:p-10  border-b-4 animate-border">
+          <div className="relative z-10 p-4 md:p-10  border-b-4 animate-border gradient-background">
             <p className="text-warm text-base md:text-2xl lg:text-4xl font-light mx-4 md:mx-10 tracking-widest font-serif text-center">
               Page Under development
             </p>
