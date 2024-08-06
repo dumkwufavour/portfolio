@@ -73,7 +73,7 @@ export default function Home() {
               className="text-warm mt-4 items-start tracking-wider font-bold text-sm md:text-base lg:text-lg text-center md:text-left"
               variants={item}
             >
-              Software Solution Engineer
+              Software Solution Engineer | Cloud Engineer | Data Scientist 
             </motion.p>
             <motion.p
               className="text-warm space-x-3 animate-gradient-x px-2 rounded-md text-center mt-4 md:text-left pb-2 mr-10 shadow-md shadow-warmDark"
