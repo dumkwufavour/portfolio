@@ -78,7 +78,7 @@ export default function Home() {
           animate="visible"
           variants={container}
         >
-          <div className="flex-1 flex flex-col pl-4 md:pl-10">
+          <div className="flex-1 flex flex-col pl-4 md:pl-10 ">
             <motion.h1
               className="text-warm text-3xl mt-20 md:text-5xl lg:text-6xl animate-gradient-x overflow-hidden tracking-wide shadow-md shadow-warmDark bg-warmDark rounded-md md:mr-20 pb-2 text-center md:text-left pl-1 lg:pl-10 mr-10 lg:mr-20 "
               variants={item}
