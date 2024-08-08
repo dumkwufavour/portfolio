@@ -1,30 +1,124 @@
-import React from "react";
-import { skills } from "@/app/utils/index";
+"use client";
 
-const Skills = () => {
+import React, { useState } from "react";
+import axios from "axios";
+
+const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const response = await axios.post("/api/sendEmail", formData);
+      if (response.data.success) {
+        setIsSubmitted(true);
+        setFormData({
+          name: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        setError("Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
+      setError("Failed to send message. Please try again.");
+    }
+
+    setIsSubmitting(false);
+  };
+
   return (
-    <>
-      <div className="relative min-h-screen">
-        <video
-          autoPlay
-          loop
-          muted
-          className="absolute top-0 left-0 w-full h-full object-cover"
-        >
-          <source src="/background-video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-        <div className="flex justify-center items-center mt-20 ml-28 z-10">
-          <h1 className="text-warm text-5xl font-extrabold font-serif tracking-widest">
-            Skills and Expertise
-          </h1>
-        </div>
-        <div className="flex flex-col md:flex-row pt-40 pb-40 z-10">
-          {/* Rest of your content */}
-        </div>
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 className="text-2xl font-bold mb-6 text-center text-warmDark">
+          Contact Me
+        </h1>
+        <form onSubmit={handleSubmit}>
+          <div className="mb-4">
+            <label
+              className="block text-sm font-medium text-warmDark"
+              htmlFor="name"
+            >
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-warmDark"
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label
+              className="block text-sm font-medium text-warmDark"
+              htmlFor="email"
+            >
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-warmDark"
+              required
+            />
+          </div>
+          <div className="mb-4">
+            <label
+              className="block text-sm font-medium text-warmDark"
+              htmlFor="message"
+            >
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              className="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-warmDark"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+          <div className="flex justify-center">
+            <button
+              type="submit"
+              className="bg-warmDark text-white py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-warmOrange"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </button>
+          </div>
+          {isSubmitted && (
+            <p className="text-center text-warmDark mt-4">
+              Message sent successfully!
+            </p>
+          )}
+          {error && <p className="text-center text-red-500 mt-4 text-warmOrange">{error}</p>}
+        </form>
       </div>
-    </>
+    </div>
   );
 };
 
-export default Skills;
+export default ContactPage;

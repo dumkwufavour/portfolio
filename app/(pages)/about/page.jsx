@@ -1,6 +1,6 @@
 "use client";
 
-import workExp from "./workExp/page";
+import workExp from "../../components/Projects";
 import React, { useState, useRef } from "react";
 
 const About = () => {

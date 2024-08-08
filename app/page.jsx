@@ -32,7 +32,11 @@ export default function Home() {
   return (
     <>
       <Head>
-        <link rel="icon" href="/favicon.ico" className="rounded-full border-4 border-warmDark"/>
+        <link
+          rel="icon"
+          href="/favicon.ico"
+          className="rounded-full border-4 border-warmDark"
+        />
         <title>Favourite</title>
         <meta
           name="description"
@@ -46,16 +50,28 @@ export default function Home() {
           animate="visible"
           variants={container}
         >
-          <motion.div variants={item}>
+          
+          <motion.div
+            variants={item}
+            className="flex flex-col items-center justify-center text-center md:text-left"
+          >
             <Image
               src="/me2.jpg"
               alt="Sample image"
               width={350}
               height={350}
-              className="rounded-full border-4 border-warmDark justify-center shadow-lg shadow-warmDark items-center "
+              className="rounded-full border-4 border-warmDark shadow-lg shadow-warmDark"
             />
+            <motion.p
+              className="text-warm shadow shadow-warmDark mt-4 tracking-wider font-bold text-sm md:text-base lg:text-lg py-2 lg:px-1"
+              variants={item}
+            >
+              Software Solution Engineer | Cloud Engineer | Data Scientist
+            </motion.p>
           </motion.div>
+          
         </motion.div>
+
         <motion.div
           className="flex-1 flex items-center justify-center md:justify-start"
           initial="hidden"
@@ -70,19 +86,16 @@ export default function Home() {
               Favour Isioma <span className="lg:pl-20">Dumkwu</span>
             </motion.h1>
             <motion.p
-              className="text-warm mt-4 items-start tracking-wider font-bold text-sm md:text-base lg:text-lg text-center md:text-left"
-              variants={item}
-            >
-              Software Solution Engineer | Cloud Engineer | Data Scientist 
-            </motion.p>
-            <motion.p
               className="text-warm space-x-3 animate-gradient-x px-2 rounded-md text-center mt-4 md:text-left pb-2 mr-10 shadow-md shadow-warmDark"
               variants={item}
             >
               I&apos;m a Software Engineer with expertise in JavaScript, Python,
               MongoDB, and PostgreSQL. Proficient in data analysis using Python,
-              Excel, Tableau, Power BI, and Jupyter Notebooks.<p className="pt-2">Delivering
-              scalable and smart solutions to drive business growth.</p>
+              Excel, Tableau, Power BI, and Jupyter Notebooks.
+              <p className="pt-2">
+                Delivering scalable and smart solutions to drive business
+                growth.
+              </p>
             </motion.p>
             <motion.div
               className="flex justify-center md:justify-start"
