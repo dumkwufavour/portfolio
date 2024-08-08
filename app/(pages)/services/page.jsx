@@ -31,7 +31,7 @@ const Services = () => {
               Visual Studio Code and JetBrains IntelliJ IDEA are my go-to
               platforms. They provide a polished workspace where syntax
               highlighting, debugging, and version control seamlessly integrate.
-              It's like having a well-organized studio where ideas flow freely
+              It&apos;s like having a well-organized studio where ideas flow freely
               and precision meets creativity.
             </p>
           </div>
