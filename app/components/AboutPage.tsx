@@ -46,7 +46,7 @@ export default function About() {
                     transition={{ delay: 0.2, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    I’m <span className="text-white font-semibold">Dumkwu Isioma Favour</span>, a passionate{' '}
+                    I&rsquo;m <span className="text-white font-semibold">Dumkwu Isioma Favour</span>, a passionate{' '}
                     <span className="text-sky-400 font-medium">Software Engineer</span> and{' '}
                     <span className="text-sky-400 font-medium">Data Analyst</span> based in Lagos, Nigeria.
                     With a background in <span className="text-white">Mechatronics Engineering</span>,
@@ -72,7 +72,7 @@ export default function About() {
                     transition={{ delay: 0.6, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed mt-6 text-gray-300"
                 >
-                    I'm particularly excited about <span className="text-white">clean energy innovations</span> and how{' '}
+                    I&rsquo;m particularly excited about <span className="text-white">clean energy innovations</span> and how{' '}
                     <span className="text-white">intelligent systems</span> can drive sustainability,
                     efficiency, and economic growth across Africa and beyond.
                 </motion.p>

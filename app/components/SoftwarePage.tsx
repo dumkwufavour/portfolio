@@ -13,7 +13,7 @@ const experienceItems = [
     {
         company: 'SearchOver',
         role: 'Software Engineer',
-        period: 'Apr 2023 – Present',
+        period: 'Apr 2023 - Present',
         location: 'Remote',
         bullets: [
             'Built REST & GraphQL APIs in Node.js/TypeScript microservices.',
