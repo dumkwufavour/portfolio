@@ -103,7 +103,7 @@ export default function MechatronicsPage() {
                         className="text-gray-300 text-base leading-relaxed"
                     >
                         <p>
-                            Now, I apply this interdisciplinary mindset to solve problems in Africa, whether it's clean energy monitoring,
+                            Now, I apply this interdisciplinary mindset to solve problems in Africa, whether it&apos;s clean energy monitoring,
                             smart business systems, or automation for sustainable development. With every system I build, I carry my
                             <span className="text-sky-400 font-medium"> Mechatronics roots</span> with me.
                         </p>

@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 
 // Declare grecaptcha as a global variable
-declare const grecaptcha: any;
+// declare const grecaptcha: any;
 import { motion } from 'framer-motion';
 import { FaTwitter, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import Link from 'next/link';
@@ -22,13 +22,13 @@ export default function ContactPage() {
         const message = form['message'].value;
 
         // Get reCAPTCHA token
-        const token = await grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, { action: 'submit' });
+        // const token = await grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, { action: 'submit' });
 
         try {
             const res = await fetch('/api/sendEmail', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ user_name, user_email, message, token }),
+                body: JSON.stringify({ user_name, user_email, message }),
             });
 
             if (res.ok) {

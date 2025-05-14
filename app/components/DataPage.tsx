@@ -23,7 +23,7 @@ export default function DataPage() {
                     transition={{ delay: 0.3 }}
                     className="text-lg md:text-xl text-gray-300 text-center"
                 >
-                    From collecting raw data on the field to transforming it into business insights, my data journey has been grounded in impact. With every dataset, I've moved closer to the heart of decision-making, automating processes, improving accuracy, and unlocking value through analytics.
+                    From collecting raw data on the field to transforming it into business insights, my data journey has been grounded in impact. With every dataset, I&apos;ve moved closer to the heart of decision-making, automating processes, improving accuracy, and unlocking value through analytics.
                 </motion.p>
 
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mt-10 justify-items-center">

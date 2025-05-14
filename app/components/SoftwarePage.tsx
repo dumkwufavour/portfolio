@@ -110,7 +110,7 @@ export default function SoftwarePage() {
                         className="text-gray-300 text-base leading-relaxed"
                     >
                         <p>
-                            Now at <span className="text-sky-400 font-medium">GBF (Growing Businesses Foundation)</span>, I&apos;m leading data engineering efforts at scale, from automating survey pipelines for 10,000+ responses to designing Looker Studio dashboards and real-time alerts. I collaborate with business teams, define schemas and contracts, and write Python code that's robust, testable, and production-ready. This is where engineering meets impact.
+                            Now at <span className="text-sky-400 font-medium">GBF (Growing Businesses Foundation)</span>, I&apos;m leading data engineering efforts at scale, from automating survey pipelines for 10,000+ responses to designing Looker Studio dashboards and real-time alerts. I collaborate with business teams, define schemas and contracts, and write Python code that&apos;s robust, testable, and production-ready. This is where engineering meets impact.
                         </p>
                     </motion.div>
                 </div>
