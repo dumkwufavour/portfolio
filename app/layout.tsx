@@ -14,15 +14,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Favour Isioma Dumkwu | Software Engineer, Data Analyst & Cloud Enthusiast",
+  title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
   description:
-    "Explore the professional portfolio of Favour Isioma Dumkwu — a results-driven Software Engineer, Data Analyst, and Cloud Enthusiast. Discover projects, technical skills, and insights across full-stack development, data science, and cloud engineering.",
+    "Explore the professional portfolio of Favour Isioma Dumkwu — a results-driven Software Engineer, Data Scientist, and Cloud Engineer. Discover projects, technical skills, and insights across full-stack development, data science, and cloud engineering.",
   keywords: [
     "Favour Dumkwu",
     "Isioma Favour",
     "Favour Isioma Dumkwu",
     "Software Engineer",
-    "Data Analyst",
+    "Data Scientist",
     "Cloud Engineer",
     "Portfolio",
     "Next.js Developer",
@@ -96,9 +96,9 @@ export const metadata: Metadata = {
     icon: "/Favour.ico",
   },
   openGraph: {
-    title: "Favour Isioma Dumkwu | Software Engineer, Data Analyst & Cloud Enthusiast",
+    title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
-      "Professional portfolio of Favour Isioma Dumkwu — showcasing full-stack web development, data analysis, cloud infrastructure projects, and more.",
+      "Professional portfolio of Favour Isioma Dumkwu — showcasing Software Engineering, Data Science, Cloud Engineering and more.",
     // url: "https://www.angelngele.com",
     siteName: "Favour Isioma Dumkwu Portfolio",
     images: [
@@ -113,9 +113,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Favour Isioma Dumkwu | Software Engineer, Data Analyst & Cloud Enthusiast",
+    title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
-      "Explore the projects and experience of Favour Isioma Dumkwu — full-stack engineer, data analyst, and cloud enthusiast.",
+      "Explore the projects and experience of Favour Isioma Dumkwu — full-stack engineer, data scientist, and cloud engineer.",
     creator: "@dumkwu_favour", // Optional: add your Twitter handle
     images: ["/Favour.png"],
   },
