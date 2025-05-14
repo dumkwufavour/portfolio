@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 import {
     FaLaptopCode,
     FaDatabase,
-    FaRobot,
     FaCloud,
-    FaLeaf,
+    FaRobot,
+    FaCogs,
 } from 'react-icons/fa';
 import React from 'react';
 
@@ -21,21 +21,21 @@ const iconVariants = {
 
 export default function About() {
     const icons = [
-        { Icon: FaLaptopCode, label: 'Software Development' },
-        { Icon: FaDatabase, label: 'Data Analytics' },
-        { Icon: FaCloud, label: 'Cloud Engineering' },
-        { Icon: FaRobot, label: 'Intelligent Systems' },
-        { Icon: FaLeaf, label: 'Clean Energy & Sustainability' },
+        { Icon: FaLaptopCode, label: 'Engineering' },
+        { Icon: FaDatabase, label: 'Data' },
+        { Icon: FaCloud, label: 'Cloud' },
+        { Icon: FaRobot, label: 'Automation' },
+        { Icon: FaCogs, label: 'Systems' },
     ];
 
     return (
         <section className="bg-slate-950 text-white py-20 px-6">
-            <div className="max-w-5xl mx-auto text-center">
+            <div className="max-w-5xl mx-auto text-center space-y-8">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
-                    className="text-4xl md:text-5xl font-bold text-teal-400 mb-6"
+                    className="text-4xl md:text-5xl font-bold text-teal-400"
                 >
                     About Me
                 </motion.h2>
@@ -46,35 +46,25 @@ export default function About() {
                     transition={{ delay: 0.2, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    I&rsquo;m <span className="text-white font-semibold">Dumkwu Isioma Favour</span>, a passionate{' '}
-                    <span className="text-sky-400 font-medium">Software Engineer</span> and{' '}
-                    <span className="text-sky-400 font-medium">Data Analyst</span> based in Lagos, Nigeria.
-                    With a background in <span className="text-white">Mechatronics Engineering</span>,
-                    I blend technology, innovation, and purpose to deliver meaningful software and data-driven solutions.
+                    I&apos;m <span className="text-white font-semibold">Favour Isioma Dumkwu</span>, a systems-minded engineer who blends software, data, cloud infrastructure, and automation to solve real-world problems. My foundation in <span className="text-sky-400 font-medium">Mechatronics Engineering</span> taught me to approach challenges as interconnected systems — not just lines of code or isolated tools.
                 </motion.p>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4, duration: 0.7 }}
-                    className="text-lg md:text-xl leading-relaxed mt-6 text-gray-300"
+                    className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    My toolkit includes <span className="text-white">Python, JavaScript, Next.js, FastAPI, SQL</span>,
-                    and cloud technologies like <span className="text-white">GCP</span>. I enjoy solving problems at the
-                    intersection of <span className="text-sky-400 font-medium">Software</span>,{' '}
-                    <span className="text-sky-400 font-medium">Data</span>, and{' '}
-                    <span className="text-sky-400 font-medium">Automation</span>.
+                    Over the years, I&apos;ve built intelligent pipelines that automate research at scale, designed backend architectures that power educational and financial platforms, and developed dashboards that uncover insights for businesses and communities. I don&apos;t just write code — I translate real needs into solutions that work, especially for African SMEs and underserved populations.
                 </motion.p>
 
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.6, duration: 0.7 }}
-                    className="text-lg md:text-xl leading-relaxed mt-6 text-gray-300"
+                    className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    I&rsquo;m particularly excited about <span className="text-white">clean energy innovations</span> and how{' '}
-                    <span className="text-white">intelligent systems</span> can drive sustainability,
-                    efficiency, and economic growth across Africa and beyond.
+                    Whether I&apos;m modeling data, scripting cloud automation, or integrating AI into user workflows, I prioritize clarity, purpose, and impact. My goal is to create technology that empowers — making life easier, decisions smarter, and businesses more resilient.
                 </motion.p>
 
                 {/* Animated & Interactive Icons */}

@@ -16,7 +16,7 @@ export default function Navbar() {
             <nav className="max-w-7xl mx-auto flex items-center justify-between">
                 {/* Logo */}
                 <div className="text-white text-2xl font-semibold hover:text-sky-200 transition-colors">
-                    <Link href="/">Dumkwu Isioma</Link>
+                    <Link href="/">Favour Dumkwu</Link>
                 </div>
 
                 {/* Menu Items for larger screens */}

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt, FaTwitter } from 'react-icons/fa';
 import Link from 'next/link';
 
 export default function Footer() {
@@ -44,12 +44,20 @@ export default function Footer() {
                         >
                             <FaGithub />
                         </Link>
+                         <Link
+                            href="https://x.com/dumkwu_favour/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-white hover:text-sky-200 transition-colors duration-300"
+                        >
+                            <FaTwitter />
+                        </Link>
                     </div>
                 </div>
 
                 {/* Copyright Section */}
                 <div className="mt-6 text-center text-sm text-gray-200">
-                    <p>&copy; {new Date().getFullYear()} Dumkwu Isioma Favour. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Favour Isioma Dumkwu. All rights reserved.</p>
                 </div>
             </div>
         </footer>

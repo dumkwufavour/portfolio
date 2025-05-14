@@ -4,68 +4,25 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
     FaCode,
-    FaLock,
+    FaServer,
     FaTools,
-    FaProjectDiagram,
+    FaLock,
+    FaDatabase,
 } from 'react-icons/fa';
-
-const experienceItems = [
-    {
-        company: 'SearchOver',
-        role: 'Software Engineer',
-        period: 'Apr 2023 - Present',
-        location: 'Remote',
-        bullets: [
-            'Built REST & GraphQL APIs in Node.js/TypeScript microservices.',
-            'Configured CI/CD with GitHub Actions and Docker.',
-            'Implemented Prometheus/Grafana monitoring and OAuth2/JWT auth.',
-            'Led system designs and mentored engineers.',
-        ],
-    },
-    {
-        company: 'Top Universe Africa',
-        role: 'Backend Engineer',
-        period: 'Dec 2022 – Jan 2024',
-        location: 'Remote',
-        bullets: [
-            'Developed secure REST APIs with RBAC using JWT, Passport.js.',
-            'Automated testing, logging, error handling, and validation.',
-            'Managed deployments with Docker & Kubernetes.',
-        ],
-    },
-    {
-        company: 'Betakopa',
-        role: 'Backend Engineer',
-        period: 'Dec 2022 – Jan 2024',
-        location: 'Remote',
-        bullets: [
-            'Built Node.js APIs with caching, logging, and monitoring.',
-            'Mentored interns and wrote OpenAPI docs.',
-        ],
-    },
-];
-
-const iconCards = [
-    { icon: FaCode, label: 'Backend Development' },
-    { icon: FaLock, label: 'Auth & Security' },
-    { icon: FaTools, label: 'DevOps & Tooling' },
-    { icon: FaProjectDiagram, label: 'System Design' },
-];
 
 export default function SoftwarePage() {
     return (
         <section className="bg-slate-950 text-white px-4 md:px-10 py-20">
-            <div className="max-w-6xl mx-auto space-y-12">
+            <div className="max-w-5xl mx-auto space-y-14">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
                     className="text-4xl md:text-5xl font-bold text-teal-400 text-center"
                 >
-                    Software Engineering Journey
+                    My Software Engineering Journey
                 </motion.h2>
 
-                {/* Summary Section */}
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -73,50 +30,89 @@ export default function SoftwarePage() {
                     className="text-gray-300 text-lg md:text-xl text-center"
                 >
                     <p>
-                        <span className="text-sky-400"> Software Engineer</span> passionate about building reliable backend systems,
-                        designing scalable APIs, and automating workflows with clean, maintainable code.
-                        I thrive in remote environments and excel at collaborative problem-solving.
+                        My path through software engineering has been shaped by building systems that solve real-world problems — from research data pipelines to secure education platforms. Here’s the story of how I grew from a curious developer into a systems-thinking engineer.
                     </p>
                 </motion.div>
 
-                {/* Skills Icons */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10 justify-items-center">
-                    {iconCards.map(({ icon: Icon, label }) => (
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mt-10 justify-items-center">
+                    {[FaCode, FaServer, FaDatabase, FaTools, FaLock].map((Icon, i) => (
                         <motion.div
-                            key={label}
+                            key={i}
                             whileHover={{ scale: 1.1, rotate: 3 }}
                             transition={{ type: 'spring', stiffness: 300 }}
                             className="flex flex-col items-center bg-slate-900 rounded-xl p-4 shadow-md hover:shadow-teal-400/50"
                         >
                             <Icon className="text-sky-400 text-3xl mb-2 hover:text-white transition duration-300 drop-shadow-md" />
-                            <span className="text-sm text-gray-300">{label}</span>
                         </motion.div>
                     ))}
                 </div>
 
-                {/* Work Experience */}
-                <div className="space-y-10 mt-14">
-                    {experienceItems.map(({ company, role, period, location, bullets }) => (
-                        <motion.div
-                            key={company}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                            className="bg-slate-900 p-6 rounded-2xl shadow-md hover:shadow-cyan-500/40"
-                        >
-                            <div className="flex flex-col md:flex-row justify-between md:items-center mb-2">
-                                <h3 className="text-xl font-semibold text-white">{role}</h3>
-                                <span className="text-sm text-gray-400 italic">{period}</span>
-                            </div>
-                            <div className="text-sm text-teal-300 mb-1">{company} • {location}</div>
-                            <ul className="list-disc list-inside text-gray-300 mt-2 space-y-1 text-sm">
-                                {bullets.map((b, idx) => (
-                                    <li key={idx}>{b}</li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
+                {/* Story Journey Timeline */}
+                <div className="space-y-16">
+                    {/* Early Start */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
+                        className="text-gray-300 text-base leading-relaxed"
+                    >
+                        <p>
+                            My journey began at <span className="text-sky-400 font-medium">Ipsos Nigeria</span> in 2019, where I was collecting field data with accuracy and integrity. Though my title was <span className="text-teal-300">Data Entry Specialist</span>, I taught myself Python and built scripts to automate and clean data collection workflows. I even created a Flask app to help field agents submit and validate data in real time — it was my first taste of turning code into tools that made a real difference.
+                        </p>
+                    </motion.div>
+
+                    {/* Expansion into Backend and Data */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="text-gray-300 text-base leading-relaxed"
+                    >
+                        <p>
+                            That foundation led me to <span className="text-sky-400 font-medium">MCDS</span> in 2022, where I evolved into a hybrid <span className="text-teal-300">Backend Engineer and Data Analyst</span>. I automated complex data pipelines using FastAPI and Airflow, modeled relational and NoSQL databases, and deployed microservices to the cloud with Terraform and GKE. I was no longer just writing code — I was architecting systems😉.
+                        </p>
+                    </motion.div>
+
+                    {/* Technical Scaling */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.4 }}
+                        className="text-gray-300 text-base leading-relaxed"
+                    >
+                        <p>
+                            Around that time, I joined <span className="text-sky-400 font-medium">Top Universe Africa</span> and <span className="text-sky-400 font-medium">Betakopa</span> as a <span className="text-teal-300">Backend Engineer</span>, tackling authentication, performance, and deployment in real-world EdTech platforms. I implemented RBAC with JWT and Passport.js, improved system performance with Redis, and automated CI/CD with Docker and Kubernetes. I also mentored junior developers, reinforcing my own principles of clean, testable code.
+                        </p>
+                    </motion.div>
+
+                    {/* Maturity and Impact */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.6 }}
+                        className="text-gray-300 text-base leading-relaxed"
+                    >
+                        <p>
+                            At <span className="text-sky-400 font-medium">SearchOver</span>, I stepped into full-stack architecture. I built scalable microservices with Node.js and TypeScript, integrated OAuth2 flows, and monitored production performance with Prometheus and Grafana. I designed system diagrams, drove agile sprints, and enforced quality through code reviews and GitHub Actions automation.
+                        </p>
+                    </motion.div>
+
+                    {/* Leading Innovation */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.8 }}
+                        className="text-gray-300 text-base leading-relaxed"
+                    >
+                        <p>
+                            Now at <span className="text-sky-400 font-medium">GBF (Growing Businesses Foundation)</span>, I&apos;m leading data engineering efforts at scale, from automating survey pipelines for 10,000+ responses to designing Looker Studio dashboards and real-time alerts. I collaborate with business teams, define schemas and contracts, and write Python code that's robust, testable, and production-ready. This is where engineering meets impact.
+                        </p>
+                    </motion.div>
                 </div>
             </div>
         </section>
