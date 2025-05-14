@@ -31,7 +31,7 @@ export default function Custom404() {
                     transition={{ delay: 0.5 }}
                     className="text-lg text-gray-400 mt-6"
                 >
-                    Looks like you've hit a little digital roadblock. Don&apos;t worry, though – just click below and we&apos;ll get you back on track.
+                    Looks like you&apos;ve hit a little digital roadblock. Don&apos;t worry, though – just click below and we&apos;ll get you back on track.
                 </motion.p>
 
                 <motion.div
