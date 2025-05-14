@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
-      "Explore the projects and experience of Favour Isioma Dumkwu — full-stack engineer, data scientist, and cloud engineer.",
+      "Explore the projects and experience of Favour Isioma Dumkwu — Software Engineer, Data Scientist, and Cloud Engineer.",
     creator: "@dumkwu_favour", // Optional: add your Twitter handle
     images: ["/Favour.png"],
   },
