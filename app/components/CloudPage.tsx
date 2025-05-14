@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaCloud, FaDocker, FaCogs, FaChartLine, FaNetworkWired } from 'react-icons/fa';
+import { FaTools, FaDocker, FaServer, FaCodeBranch, FaChartBar } from 'react-icons/fa';
 
 export default function CloudPage() {
     return (
@@ -14,7 +14,7 @@ export default function CloudPage() {
                     transition={{ duration: 0.7 }}
                     className="text-4xl md:text-5xl font-bold text-cyan-400 text-center"
                 >
-                    My Cloud Engineering Journey
+                    DevOps & Cloud Engineering
                 </motion.h2>
 
                 <motion.p
@@ -23,11 +23,11 @@ export default function CloudPage() {
                     transition={{ delay: 0.3 }}
                     className="text-lg md:text-xl text-gray-300 text-center"
                 >
-                    I didn&apos;t just learn the cloud — I built in it. My journey into cloud engineering started with automating deployments, containerizing APIs, and managing scalable infrastructure. What began as backend development grew into full-stack cloud architecture.
+                    I specialize in building robust DevOps pipelines and managing cloud-native deployments. From CI/CD and monitoring to container orchestration and infrastructure automation, I deliver scalable and resilient systems that support high-performing engineering teams.
                 </motion.p>
 
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mt-10 justify-items-center">
-                    {[FaCloud, FaDocker, FaNetworkWired, FaCogs, FaChartLine].map((Icon, index) => (
+                    {[FaTools, FaDocker, FaServer, FaCodeBranch, FaChartBar].map((Icon, index) => (
                         <motion.div
                             key={index}
                             whileHover={{ scale: 1.1 }}
@@ -39,7 +39,7 @@ export default function CloudPage() {
                     ))}
                 </div>
 
-                {/* Journey timeline */}
+                {/* DevOps Journey */}
                 <div className="space-y-16 mt-12 text-base leading-relaxed text-gray-300">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -48,7 +48,18 @@ export default function CloudPage() {
                         transition={{ duration: 0.6 }}
                     >
                         <p>
-                            At <span className="text-cyan-400 font-medium">MCDS</span>, I transitioned from analyst to engineer. I built production-grade data pipelines using FastAPI and orchestrated them with Airflow. I containerized services with Docker and deployed to GCP using Kubernetes (GKE), handling secrets, load balancing, and autoscaling. I also wrote Terraform scripts to manage infrastructure as code.
+                            At <span className="text-cyan-400 font-medium">Top Universe Africa</span>, I led the design and automation of CI/CD pipelines using GitHub Actions, containerized microservices with Docker, and set up Kubernetes manifests for multi-environment deployments. I introduced Redis for caching and implemented infrastructure monitoring for real-time health visibility.
+                        </p>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                    >
+                        <p>
+                            At <span className="text-cyan-400 font-medium">Betakopa</span>, I owned the DevOps lifecycle for a Node.js-based platform. I automated testing and deployment pipelines, managed secrets and container registries, and enhanced system reliability through improved observability tools and alert workflows.
                         </p>
                     </motion.div>
 
@@ -59,7 +70,18 @@ export default function CloudPage() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
                         <p>
-                            At <span className="text-cyan-400 font-medium">Top Universe Africa</span> and <span className="text-cyan-400 font-medium">Betakopa</span>, I led the DevOps side of backend engineering. I introduced CI/CD pipelines using GitHub Actions, built containerized Node.js apps, and configured Kubernetes manifests to support scalable deployments. I implemented Redis for caching and monitored service health.
+                            At <span className="text-cyan-400 font-medium">SearchOver</span>, I designed highly-available cloud microservices using GraphQL and Docker, managed Prometheus + Grafana for observability, and drove zero-downtime deployments with rolling updates. I built custom OAuth2 flows and participated in infrastructure cost optimization discussions.
+                        </p>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.3 }}
+                    >
+                        <p>
+                            At <span className="text-cyan-400 font-medium">MCDS</span>, I transitioned from analyst to engineer. I built ETL pipelines using FastAPI and orchestrated them with Airflow. I deployed services to GCP via Kubernetes (GKE), automated infrastructure with Terraform, and enforced secure, repeatable deployments across environments.
                         </p>
                     </motion.div>
 
@@ -70,18 +92,7 @@ export default function CloudPage() {
                         transition={{ duration: 0.6, delay: 0.4 }}
                     >
                         <p>
-                            At <span className="text-cyan-400 font-medium">SearchOver</span>, I took cloud engineering to the next level. I set up monitoring with Prometheus and Grafana, tracked app performance metrics, and designed fault-tolerant GraphQL microservices. I enabled zero-downtime deployments, integrated OAuth2 authentication, and drove discussions around horizontal scaling and load strategies.
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.6 }}
-                    >
-                        <p>
-                            Today, at <span className="text-cyan-400 font-medium">GBF</span>, I apply cloud principles to large-scale data systems, orchestrating ETL pipelines with Python, automating monitoring and alerting workflows, and delivering visual insights through dashboards. My cloud work enables thousands of users and data points to flow seamlessly across tools, APIs, and infrastructure.
+                            At <span className="text-cyan-400 font-medium">GBF</span>, I manage DevOps for data-intensive systems. I orchestrate Python-based ETL jobs, automate monitoring and alerting workflows, and drive dashboard integration to surface system metrics and pipeline health. My work powers large-scale infrastructure with reliability and speed.
                         </p>
                     </motion.div>
                 </div>

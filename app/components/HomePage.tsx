@@ -15,13 +15,13 @@ export default function HomePage() {
     },
     {
       Icon: Database,
-      title: 'Data Scientist',
+      title: 'Data Analyst & Scientist',
       desc: 'Extracting insights from raw data using ML and stats.',
       link: '/data',
     },
     {
       Icon: Cloud,
-      title: 'Cloud Engineer',
+      title: 'DevOps & Cloud Engineer',
       desc: 'Deploying secure, cloud-native infrastructures.',
       link: '/cloud',
     },

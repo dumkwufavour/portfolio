@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt} from 'react-icons/fa';
+import { FaXTwitter } from "react-icons/fa6";
 import Link from 'next/link';
 
 export default function Footer() {
@@ -50,7 +51,7 @@ export default function Footer() {
                             rel="noopener noreferrer"
                             className="text-white hover:text-sky-200 transition-colors duration-300"
                         >
-                            <FaTwitter />
+                            <FaXTwitter />
                         </Link>
                     </div>
                 </div>

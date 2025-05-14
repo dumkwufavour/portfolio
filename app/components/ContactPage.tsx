@@ -5,7 +5,8 @@ import React, { useRef, useState } from 'react';
 // Declare grecaptcha as a global variable
 // declare const grecaptcha: any;
 import { motion } from 'framer-motion';
-import { FaTwitter, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaXTwitter } from "react-icons/fa6";
 import Link from 'next/link';
 
 export default function ContactPage() {
@@ -124,7 +125,7 @@ export default function ContactPage() {
                             <FaLinkedin />
                         </Link>
                         <Link href="https://x.com/dumkwu_favour/" target="_blank" rel="noopener noreferrer">
-                            <FaTwitter />
+                            <FaXTwitter />
                         </Link>
                     </div>
                 </div>

@@ -14,7 +14,7 @@ export default function DataPage() {
                     transition={{ duration: 0.7 }}
                     className="text-4xl md:text-5xl font-bold text-cyan-400 text-center"
                 >
-                    My Data Analysis & Science Journey
+                    My Data Analysis & Data Science Journey
                 </motion.h2>
 
                 <motion.p
@@ -48,7 +48,7 @@ export default function DataPage() {
                         transition={{ duration: 0.6 }}
                     >
                         <p>
-                            My journey began at <span className="text-cyan-400 font-medium">Ipsos Nigeria</span>, where I engaged in face-to-face and CATI surveys, delivering 95% data accuracy. I moved beyond data entry by creating validation protocols, increasing response rates, and even designing SQL/NoSQL storage solutions to handle real-time input efficiently.
+                            My journey began at <span className="text-cyan-400 font-medium">Ipsos Nigeria</span>, where I worked on field and CATI surveys. I ensured over 95% data accuracy through strict validation protocols and improved respondent engagement. I also contributed to optimizing data collection processes by structuring the data storage for easier downstream analysis.
                         </p>
                     </motion.div>
 
@@ -59,7 +59,7 @@ export default function DataPage() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
                         <p>
-                            At <span className="text-cyan-400 font-medium">MCDS</span>, I evolved into a technical analyst, leading teams, automating encoding with Python, integrating third-party APIs, and optimising databases for query performance. I even built backend apps and automated survey workflows, which cut manual workloads by 40% and boosted efficiency.
+                            At <span className="text-cyan-400 font-medium">MCDS</span>, I transitioned into a technical analyst role where I led data encoding automation using Python, standardized survey results for better comparison, and optimized data queries across both SQL and NoSQL databases. I also contributed to integrating APIs to streamline data ingestion and analysis.
                         </p>
                     </motion.div>
 
@@ -70,7 +70,16 @@ export default function DataPage() {
                         transition={{ duration: 0.6, delay: 0.4 }}
                     >
                         <p>
-                            At <span className="text-cyan-400 font-medium">GBF</span>, I took a leadership role in data operations. I led the collection of over 10,000 responses in a six-month survey. I cleaned, processed, and visualised datasets with Python and Looker Studio, building dynamic dashboards used by partners and executives to drive key program strategies.
+                            At <span className="text-cyan-400 font-medium">GBF (Growing Businesses Foundation)</span>, I took a leadership role in managing national-scale data operations. I oversaw the collection and cleaning of over 10,000 survey responses, developed dynamic dashboards in Looker Studio, and provided analytical insights that shaped stakeholder decisions and funding strategies.
+                        </p>
+                        <br />
+                        <p>
+                            I also led the development of a <span className="text-cyan-400 font-medium">data collection and analysis tool</span> that integrated with Google Sheets and Looker Studio, allowing for real-time data visualization and reporting. This tool significantly reduced the time spent on manual data entry and reporting, enabling the team to focus on strategic analysis.
+                        </p>
+                        <br />
+                        <p>
+                            Additionally, I developed an <span className="text-cyan-400 font-medium">automated system using web scraping and NLP</span> to collect publicly available contact details from organizational websites. Using <code className="text-white bg-slate-800 px-1 py-0.5 rounded">BeautifulSoup</code>, <code className="text-white bg-slate-800 px-1 py-0.5 rounded">spaCy</code>, and <code className="text-white bg-slate-800 px-1 py-0.5 rounded">regex</code>, I enhanced outreach strategies and streamlined partner data collection into Excel. This tool became essential for engagement planning and CRM updates.
+
                         </p>
                     </motion.div>
 
@@ -81,7 +90,7 @@ export default function DataPage() {
                         transition={{ duration: 0.6, delay: 0.6 }}
                     >
                         <p>
-                            Today, I combine my backend and analytics skills to bridge raw data and real-world decisions, using tools like Python, SQL, Power BI, and Looker Studio. I believe good data tells a story, and my role is to help uncover it, validate it, and make it actionable.
+                            Today, I continue to harness data to tell stories and drive meaningful action. With tools like Python, SQL, Power BI, and Looker Studio, I transform raw information into insights that help organizations make confident, data-informed decisions.
                         </p>
                     </motion.div>
                 </div>
