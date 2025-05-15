@@ -26,13 +26,19 @@ export default function ContactPage() {
         // const token = await grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, { action: 'submit' });
 
         try {
-            const res = await fetch('/api/sendEmail', {
+            const resSend = await fetch('/api/sendEmail', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ user_name, user_email, message }),
             });
 
-            if (res.ok) {
+            const resConfirm = await fetch('/api/sendConfirmation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_name, user_email }),
+            });
+
+            if (resSend.ok && resConfirm.ok) {
                 setStatus('sent');
                 form.reset();
             } else {
@@ -104,7 +110,7 @@ export default function ContactPage() {
 
                     {status === 'sent' && (
                         <p className="text-green-400 mt-2 text-sm text-center">
-                            Message sent successfully. Check your email for confirmation.
+                            Message sent successfully. Check your email Inbox or Spam for confirmation, ensure it&apos;s from <code className="text-white font-bold text-xl">favourson71@gmail.com</code> only
                         </p>
                     )}
                     {status === 'error' && (

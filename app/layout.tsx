@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     "Cloud Native Engineering",
     "Cloud Native Solutions",
     "Cloud Native Technologies",
-    "Cloud Native Architectures", 
+    "Cloud Native Architectures",
     "Cloud Native Platforms",
     "Cloud Native Services",
     "Cloud Native Security",
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
       "Professional portfolio of Favour Isioma Dumkwu — showcasing Software Engineering, Data Science, Cloud Engineering and more.",
-    // url: "https://www.angelngele.com",
+    url: "https://portfolio-eight-pearl-39.vercel.app/",
     siteName: "Favour Isioma Dumkwu Portfolio",
     images: [
       {
@@ -117,24 +117,31 @@ export const metadata: Metadata = {
     description:
       "Explore the projects and experience of Favour Isioma Dumkwu — Software Engineer, Data Scientist, and Cloud Engineer.",
     creator: "@dumkwu_favour", // Optional: add your Twitter handle
-    images: ["/Favour.png"],
-  },
+    images: [
+      {
+        url: "/Favour.png", // Make sure this image exists in your public folder
+        width: 1200,
+        height: 630,
+        alt: "Favour Isioma Dumkwu Portfolio Preview",
+      },
+    ],
+  },  
 };
 
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      ><RootLayoutClient>
-          {children}
-        </RootLayoutClient>
-      </body>
-    </html>
-  );
+  export default function RootLayout({
+    children,
+  }: Readonly<{
+    children: React.ReactNode;
+  }>) {
+    return (
+      <html lang="en">
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        ><RootLayoutClient>
+            {children}
+          </RootLayoutClient>
+        </body>
+      </html>
+    );
 }
