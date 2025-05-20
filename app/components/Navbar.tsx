@@ -46,6 +46,12 @@ export default function Navbar() {
                 <div className="md:hidden bg-gradient-to-r from-teal-500 to-sky-500 p-6 rounded-b-lg shadow-lg">
                     <div className="flex flex-col items-center">
                         <Link
+                            href="/"
+                            className="text-white py-3 text-xl font-semibold hover:text-sky-200 transition duration-300 ease-in-out transform hover:scale-105"
+                        >
+                            Home
+                        </Link>
+                        <Link
                             href="/about"
                             className="text-white py-3 text-xl font-semibold hover:text-sky-200 transition duration-300 ease-in-out transform hover:scale-105"
                         >
