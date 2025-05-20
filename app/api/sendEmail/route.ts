@@ -1,7 +1,7 @@
 // app/api/sendEmail/route.ts
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
-import { rateLimiter } from '@/lib/rateLimiter'; // ✅ Ensure this path is correct
+import { rateLimiter } from '@/lib/rateLimiter'; 
 
 export async function POST(req: Request) {
     const ip = req.headers.get('x-forwarded-for') || 'unknown';

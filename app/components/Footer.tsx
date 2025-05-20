@@ -12,7 +12,7 @@ export default function Footer() {
                 {/* Contact Info Section */}
                 <div className="flex flex-col items-center md:flex-row justify-between space-y-6 md:space-y-0">
                     <div className="flex flex-col items-center space-y-3">
-                        <h2 className="text-2xl font-semibold">Contact Information</h2>
+                        {/* <h2 className="text-2xl font-semibold">Contact Information</h2> */}
                         <p className="flex items-center gap-2 text-lg">
                             <FaMailBulk size={20} />
                             <Link href="mailto:favourson71@gmail.com" className="hover:text-sky-200">
