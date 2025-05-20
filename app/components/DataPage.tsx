@@ -38,7 +38,7 @@ export default function DataPage() {
 
     // Bar chart data
     const bars = React.useMemo(() => {
-        return Array.from({ length: 30 }).map((_, i) => ({
+        return Array.from({ length: 30 }).map(() => ({
             height: 10 + Math.random() * 30,
             delay: Math.random() * 5,
         }));
