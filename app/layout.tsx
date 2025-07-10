@@ -93,7 +93,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Favour Isioma Dumkwu", url: "" }],
   creator: "Favour Isioma Dumkwu",
   icons: {
-    icon: "/Favour.ico",
+    icon: [
+      { url: "/Favour.ico", sizes: "any", type: "image/x-icon" },
+    ],
   },
   openGraph: {
     title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
@@ -125,23 +127,23 @@ export const metadata: Metadata = {
         alt: "Favour Isioma Dumkwu Portfolio Preview",
       },
     ],
-  },  
+  },
 };
 
 
-  export default function RootLayout({
-    children,
-  }: Readonly<{
-    children: React.ReactNode;
-  }>) {
-    return (
-      <html lang="en">
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        ><RootLayoutClient>
-            {children}
-          </RootLayoutClient>
-        </body>
-      </html>
-    );
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      ><RootLayoutClient>
+          {children}
+        </RootLayoutClient>
+      </body>
+    </html>
+  );
 }

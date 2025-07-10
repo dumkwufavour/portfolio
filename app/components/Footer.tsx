@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt} from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMailBulk, FaPhoneAlt, FaWhatsapp} from 'react-icons/fa';
 import { FaXTwitter } from "react-icons/fa6";
 import Link from 'next/link';
 
@@ -21,6 +21,7 @@ export default function Footer() {
                         </p>
                         <p className="flex items-center gap-2 text-lg">
                             <FaPhoneAlt size={20} />
+                            <FaWhatsapp size={25} />
                             <Link href="tel:+2349132728654" className="hover:text-sky-200">
                                 +234-913-272-8654
                             </Link>
