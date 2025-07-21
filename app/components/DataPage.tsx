@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaPython, FaChartBar, FaDatabase, FaRobot, FaSearch } from 'react-icons/fa';
 
@@ -193,6 +194,24 @@ export default function DataPage() {
                         />
                     ))}
                 </div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.7 }}
+                    className="text-center mt-16"
+                >
+                    <p className="text-lg text-cyan-200 mb-3">
+                        Curious to see how I visualize data?
+                    </p>
+                    <Link
+                        href="/data/dashboards"
+                        className="inline-block px-6 py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold shadow-md transition"
+                    >
+                        View My Dashboards →
+                    </Link>
+                </motion.div>
+
             </div>
 
             {/* CSS Animations */}
@@ -236,3 +255,5 @@ export default function DataPage() {
         </section>
     );
 }
+
+//
