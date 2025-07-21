@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     "Web development",
     "Data science",
   ],
-  authors: [{ name: "Favour Isioma Dumkwu", url: "" }],
+  authors: [{ name: "Favour Isioma Dumkwu", url: "https://favourdumkwu.vercel.app" }],
   creator: "Favour Isioma Dumkwu",
   icons: {
     icon: [
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
       "Professional portfolio of Favour Isioma Dumkwu — showcasing Software Engineering, Data Science, Cloud Engineering and more.",
-    url: "https://portfolio-eight-pearl-39.vercel.app/",
+    url: "https://favourdumkwu.vercel.app/",
     siteName: "Favour Isioma Dumkwu Portfolio",
     images: [
       {

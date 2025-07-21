@@ -42,7 +42,13 @@ export default function HomePage() {
         transition={{ duration: 0.8 }}
         className="w-32 h-32 rounded-full overflow-hidden mb-6"
       >
-        <Image src="/Favour.png" height={500} width={500} alt="Dumkwu Isioma Favour" className="object-cover w-full h-full" />
+        <Image
+          src="/Favour.png"
+          height={500}
+          width={500}
+          alt="Dumkwu Isioma Favour"
+          className="object-cover w-full h-full"
+        />
       </motion.div>
 
       {/* Header Section */}
@@ -90,7 +96,8 @@ export default function HomePage() {
                 rotate: 0.5,
                 transition: { type: 'spring', stiffness: 300 },
               }}
-              className="flex items-start gap-4 bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-lg transition-all duration-300 group-hover:bg-sky-800 group-hover:shadow-sky-500/30"
+              whileTap={{ scale: 0.97 }}
+              className="flex items-start gap-4 bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-lg transition-all duration-300 group-hover:bg-sky-800 group-hover:shadow-sky-500/30 active:scale-[0.97]"
             >
               <motion.div
                 animate={{
@@ -106,12 +113,24 @@ export default function HomePage() {
                 <Icon size={28} className="text-sky-400 group-hover:text-white transition duration-300" />
               </motion.div>
 
-              <div>
+              <div className="flex-1">
                 <h3 className="text-xl font-semibold relative transition duration-300 group-hover:text-sky-400">
                   <span className="relative z-10">{title}</span>
                   <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">{desc}</p>
+
+                {/* View More Link */}
+                <div className="mt-4 text-sm text-sky-400 flex items-center gap-1">
+                  <span>View more</span>
+                  <motion.span
+                    initial={{ x: 0 }}
+                    animate={{ x: [0, 4, 0] }}
+                    transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
+                  >
+                    →
+                  </motion.span>
+                </div>
               </div>
             </motion.div>
           </Link>
