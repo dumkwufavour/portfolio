@@ -29,7 +29,7 @@ export default function About() {
     ];
 
     return (
-        <section className="bg-slate-950 text-white py-20 px-6">
+        <section className="bg-grid-animate bg-slate-950 text-white py-20 px-6">
             <div className="max-w-5xl mx-auto text-center space-y-8">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}

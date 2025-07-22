@@ -34,13 +34,20 @@ export default function HomePage() {
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-gray-900 to-slate-800 text-white px-6 py-20 flex flex-col items-center justify-center">
+    <main className="relative min-h-screen bg-grid-animate text-white px-6 py-20 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-slate-800">
+      {/* Dotted background (pure CSS) */}
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle,_1px,_transparent_1px)] bg-[length:20px_20px] opacity-10 pointer-events-none" />
+
+      {/* Glow Backgrounds */}
+      <div className="absolute top-[-10%] left-[-10%] w-[300px] h-[300px] bg-cyan-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-teal-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
+
       {/* Profile Image */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="w-32 h-32 rounded-full overflow-hidden mb-6"
+        className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/30 shadow-lg z-10"
       >
         <Image
           src="/Favour.png"
@@ -51,12 +58,12 @@ export default function HomePage() {
         />
       </motion.div>
 
-      {/* Header Section */}
+      {/* Header */}
       <motion.h1
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="text-5xl md:text-6xl font-extrabold text-center bg-clip-text text-transparent bg-gradient-to-r from-teal-400 to-sky-500"
+        className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg"
       >
         Favour Isioma Dumkwu
       </motion.h1>
@@ -65,12 +72,12 @@ export default function HomePage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.7 }}
-        className="mt-6 text-center text-lg md:text-xl max-w-2xl text-gray-300"
+        className="mt-6 text-center text-lg md:text-xl max-w-2xl text-gray-300 z-10 text-shadow-lg"
       >
         Building impactful solutions at the intersection of Software, Data, and Intelligent Machines.
       </motion.p>
 
-      {/* Card Grid Section */}
+      {/* Card Section */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -82,7 +89,8 @@ export default function HomePage() {
             transition: { delayChildren: 0.4, staggerChildren: 0.2 },
           },
         }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14 w-full max-w-4xl"
+        //make the cards transparent
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14 w-full max-w-4xl z-10"
       >
         {cardData.map(({ Icon, title, desc, link }, i) => (
           <Link key={i} href={link} className="group">
@@ -92,36 +100,25 @@ export default function HomePage() {
                 visible: { opacity: 1, y: 0 },
               }}
               whileHover={{
-                scale: 1.03,
-                rotate: 0.5,
+                scale: 1.02,
+                rotate: 0.3,
                 transition: { type: 'spring', stiffness: 300 },
               }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-start gap-4 bg-slate-900 border border-slate-700 rounded-xl p-6 shadow-lg transition-all duration-300 group-hover:bg-sky-800 group-hover:shadow-sky-500/30 active:scale-[0.97]"
+              className="flex items-start gap-4 p-6 rounded-xl backdrop-blur-xl bg-white/5 border border-white/10 shadow-xl transition-all duration-300 hover:shadow-cyan-500/30"
             >
-              <motion.div
-                animate={{
-                  y: [0, -2, 0],
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 2,
-                  ease: "easeInOut",
-                }}
-                className="p-2 rounded-full bg-slate-800 group-hover:bg-sky-600 transition duration-300"
-              >
-                <Icon size={28} className="text-sky-400 group-hover:text-white transition duration-300" />
-              </motion.div>
+              <div className="p-2 rounded-full bg-slate-800 group-hover:bg-cyan-500 transition duration-300 shadow-inner shadow-slate-700">
+                <Icon size={28} className="text-cyan-400 group-hover:text-white transition duration-300" />
+              </div>
 
               <div className="flex-1">
-                <h3 className="text-xl font-semibold relative transition duration-300 group-hover:text-sky-400">
-                  <span className="relative z-10">{title}</span>
-                  <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-sky-500 group-hover:w-full transition-all duration-300"></span>
+                <h3 className="text-xl font-semibold text-white group-hover:text-cyan-400 transition duration-300 relative">
+                  {title}
+                  <span className="block h-[2px] w-0 bg-cyan-400 group-hover:w-full transition-all duration-300 mt-1" />
                 </h3>
                 <p className="text-gray-400 text-sm mt-1">{desc}</p>
 
-                {/* View More Link */}
-                <div className="mt-4 text-sm text-sky-400 flex items-center gap-1">
+                <div className="mt-4 text-sm text-cyan-400 flex items-center gap-1">
                   <span>View more</span>
                   <motion.span
                     initial={{ x: 0 }}

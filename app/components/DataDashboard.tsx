@@ -11,14 +11,14 @@ const dashboards = [
 
 export default function DataDashboard() {
     return (
-        <main className="min-h-screen bg-slate-950 text-white px-6 py-20">
+        <main className="bg-grid-animate min-h-screen bg-slate-950 text-white px-6 py-20">
             <div className="max-w-5xl mx-auto space-y-10">
                 <h1 className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">
                     Data Dashboards
                 </h1>
 
                 <p className="text-center text-cyan-100/80 text-lg max-w-3xl mx-auto">
-                    Explore some of the data dashboards I&apos;ve created using Looker Studio. More dashboards will be added soon, some I&apos;ve already worked on are being prepared for public viewing.
+                    Explore some of the data dashboards I&apos;ve created using Looker Studio. More dashboards will be added soon. Some I&apos;ve already worked on are being prepared for public viewing.
                 </p>
 
                 {/* Dashboard List */}

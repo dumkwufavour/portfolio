@@ -6,7 +6,7 @@ import { FaTools, FaDocker, FaServer, FaCodeBranch, FaChartBar } from 'react-ico
 
 export default function CloudPage() {
     return (
-        <section className="bg-slate-950 text-white px-4 md:px-10 py-20">
+        <section className="bg-grid-animate bg-slate-950 text-white px-4 md:px-10 py-20">
             <div className="max-w-5xl mx-auto space-y-14">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}

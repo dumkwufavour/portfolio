@@ -20,9 +20,13 @@
 }
 
 body {
-  background: var(--background);
+  background-image: radial-gradient(#444cf7 1.7px, #040422 1.7px);
+  background-size: 34px 34px;
+  animation: gridScroll 5s linear infinite;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
 @keyframes typing {
@@ -40,4 +44,30 @@ body {
   overflow: hidden;
   white-space: nowrap;
   animation: typing 4s steps(40) forwards;
+}
+
+/* globals.css or Tailwind custom layer */
+.bg-grid {
+  background-color: #e5e5f7;
+  opacity: 1;
+  background-image: radial-gradient(
+    #444cf7 1.7000000000000002px,
+    #040422 1.7000000000000002px
+  );
+  background-size: 34px 34px;
+}
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 34px 34px;
+  }
+}
+
+.bg-grid-animate {
+  background-image: radial-gradient(#444cf7 1.7px, #040422 1.7px);
+  background-size: 34px 34px;
+  animation: gridScroll 5s linear infinite;
 }

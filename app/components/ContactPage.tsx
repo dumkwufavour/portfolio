@@ -50,7 +50,7 @@ export default function ContactPage() {
     };
 
     return (
-        <section className="bg-slate-950 text-white px-6 py-20">
+        <section className="bg-grid-animate bg-slate-950 text-white px-6 py-20">
             <div className="max-w-3xl mx-auto">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}

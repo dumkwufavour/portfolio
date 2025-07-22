@@ -1,5 +1,5 @@
 // lib/rateLimiter.ts
-const rateLimitWindowMs = 60 * 1000; // 1 minute
+const rateLimitWindowMs = 30 * 60 * 1000; // 30 minute
 const maxRequestsPerWindow = 5;
 
 const ipRequestMap = new Map<string, { count: number; lastRequest: number }>();

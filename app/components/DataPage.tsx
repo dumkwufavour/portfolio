@@ -46,7 +46,7 @@ export default function DataPage() {
     }, []);
 
     return (
-        <section className="relative bg-slate-950 text-white px-4 md:px-10 py-20 overflow-hidden">
+        <section className="bg-grid-animate relative bg-slate-950 text-white px-4 md:px-10 py-20 overflow-hidden">
             {/* BACKGROUND ANIMATIONS */}
             <div className="absolute inset-0 z-0 pointer-events-none">
 

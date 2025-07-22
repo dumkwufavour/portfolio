@@ -23,7 +23,7 @@ export default function SoftwarePage() {
             style={{
                 backgroundPosition: `${50 + mousePos.x * 20}% ${50 + mousePos.y * 20}%`,
             }}
-            className="relative bg-gradient-to-br from-slate-950 to-slate-900 text-white px-4 md:px-10 py-20 transition-all duration-300 overflow-hidden"
+            className="bg-grid-animate relative bg-gradient-to-br from-slate-950 to-slate-900 text-white px-4 md:px-10 py-20 transition-all duration-300 overflow-hidden"
         >
             {/* Binary Floating Particles */}
             {Array.from({ length: 40 }).map((_, i) => (
