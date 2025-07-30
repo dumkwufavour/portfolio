@@ -1,42 +1,67 @@
 'use client';
 
+import { motion } from 'framer-motion';
+import { BarChart2 } from 'lucide-react';
+
 const dashboards = [
     {
         title: 'Social PUT Tech Journey Report',
         desc: 'Insights from tech surveys visualizing learner demographics and tech journey.',
         url: 'https://lookerstudio.google.com/embed/reporting/b9e28d48-7935-4e38-a7bb-6895a462f812/page/page_12345',
     },
-    // Add more dashboards here as needed
+    // Add more dashboards as needed
 ];
 
 export default function DataDashboard() {
     return (
-        <main className="bg-grid-animate min-h-screen bg-slate-950 text-white px-6 py-20">
-            <div className="max-w-5xl mx-auto space-y-10">
-                <h1 className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent">
+        <main className="min-h-screen bg-slate-950 text-white px-6 py-20 bg-grid-animate">
+            <div className="max-w-5xl mx-auto space-y-12">
+                <motion.h1
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent"
+                >
                     Data Dashboards
-                </h1>
+                </motion.h1>
 
-                <p className="text-center text-cyan-100/80 text-lg max-w-3xl mx-auto">
+                <motion.p
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="text-center text-cyan-100/80 text-lg max-w-3xl mx-auto"
+                >
                     Explore some of the data dashboards I&apos;ve created using Looker Studio. More dashboards will be added soon. Some I&apos;ve already worked on are being prepared for public viewing.
-                </p>
+                </motion.p>
 
-                {/* Dashboard List */}
+                {/* Dashboard Cards */}
                 <div className="grid gap-10">
                     {dashboards.map((dashboard, idx) => (
-                        <div key={idx} className="space-y-4">
-                            <h2 className="text-xl font-semibold text-cyan-300">{dashboard.title}</h2>
+                        <motion.div
+                            key={idx}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.3 + idx * 0.2 }}
+                            className="space-y-4 p-6 rounded-2xl border border-cyan-800/20 bg-white/5 backdrop-blur-md shadow-lg hover:shadow-cyan-600/30 transition-shadow duration-300"
+                        >
+                            <h2 className="flex items-center gap-2 text-xl font-semibold text-cyan-300">
+                                <BarChart2 className="w-5 h-5 text-cyan-400" />
+                                {dashboard.title}
+                            </h2>
+
                             <p className="text-cyan-100/70">{dashboard.desc}</p>
-                            <div className="aspect-[9/16] md:aspect-[16/9] border border-cyan-700 rounded-lg overflow-hidden shadow-lg">
+
+                            <div className="aspect-[9/16] md:aspect-[16/9] rounded-lg overflow-hidden border border-cyan-700">
                                 <iframe
                                     src={dashboard.url}
                                     className="w-full h-full"
+                                    loading="lazy"
                                     frameBorder="0"
                                     allowFullScreen
                                     sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                                ></iframe>
+                                />
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

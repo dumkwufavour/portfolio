@@ -9,7 +9,7 @@ export default function HomePage() {
   const cardData = [
     {
       Icon: Code,
-      title: 'Software Engineer',
+      title: 'Software Engineer (Backend)',
       desc: 'Crafting scalable, elegant web applications.',
       link: '/software',
     },
