@@ -9,17 +9,17 @@ import { FaGithub } from 'react-icons/fa';
 export default function BackendPage() {
     return (
         <div className="min-h-screen bg-grid-animate bg-slate-950 text-white py-20 px-4 sm:px-6 md:px-10">
-            <div className="max-w-6xl mx-auto space-y-28">
+            <div className="max-w-6xl mx-auto space-y-10">
                 {backendProjects.map((project, index) => (
-                    <div key={index} className="space-y-28">
+                    <div key={index} className="space-y-10">
                         <motion.section
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: index * 0.2 }}
-                            className="space-y-14"
+                            className="space-y-10"
                         >
                             {/* Title & Intro */}
-                            <div className="text-center space-y-4">
+                            <div className="text-center space-y-2">
                                 <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-teal-400 text-transparent bg-clip-text">
                                     {project.data.title}
                                 </h1>
@@ -54,7 +54,7 @@ export default function BackendPage() {
                                         {project.badges.map((badge, i) => (
                                             <span
                                                 key={i}
-                                                className="inline-block px-3 py-1 text-sm font-medium bg-cyan-800/10 text-cyan-300 rounded-full border border-cyan-300/30"
+                                                className="inline-block px-3 py-1 text-sm font-medium bg-cyan-800/10 text-cyan-300 rounded-full border border-cyan-300/30 animate-gradient-border hover:bg-cyan-800/20 transition duration-300"
                                             >
                                                 {badge}
                                             </span>

@@ -105,7 +105,7 @@ export default function HomePage() {
                 transition: { type: 'spring', stiffness: 300 },
               }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-start gap-4 p-6 rounded-xl backdrop-blur-xl bg-white/5 border border-white/10 shadow-xl transition-all duration-300 hover:shadow-cyan-500/30"
+              className="flex items-start gap-4 p-6 rounded-xl bg-transparent backdrop-blur-[4px] shadow-2xl border-2 border-slate-900/50 transition-all duration-300 hover:shadow-cyan-500/50"
             >
               <div className="p-2 rounded-full bg-slate-800 group-hover:bg-cyan-500 transition duration-300 shadow-inner shadow-slate-700">
                 <Icon size={28} className="text-cyan-400 group-hover:text-white transition duration-300" />

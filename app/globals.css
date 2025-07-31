@@ -71,3 +71,33 @@ body {
   background-size: 34px 34px;
   animation: gridScroll 5s linear infinite;
 }
+
+@keyframes light-border {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.glow-badge {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.glow-badge::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: conic-gradient(from 0deg, cyan, teal, cyan);
+  z-index: -1;
+  animation: light-border 2s linear infinite;
+  border-radius: 9999px;
+  filter: blur(3px);
+  mask-image: radial-gradient(circle, white 60%, transparent 100%);
+}
