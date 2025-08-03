@@ -95,24 +95,24 @@ export default function SoftwarePage() {
         </div>
 
         {/* Timeline/Story */}
-        <div className="space-y-16 mt-12 text-base leading-relaxed text-gray-300">
+        <div className="space-y-16 mt-12 text-xl leading-relaxed text-gray-300">
           {[
-            {
-              company: 'TopUniverse Africa',
-              text: `I built and maintained backend systems in Node.js, working with MongoDB and Express to deliver fast, scalable APIs. I implemented secure authentication flows and contributed to a modular codebase that handled thousands of concurrent requests.`,
-            },
-            {
-              company: 'Betakopa',
-              text: `I focused on performance optimization, caching strategies, and asynchronous workflows using Python and Celery. I built RESTful APIs, managed CI/CD pipelines, and improved the reliability of backend services used by hundreds of users.`,
-            },
-            {
-              company: 'SearchOver',
-              text: `I engineered backend architecture using Flask and FastAPI, designed reusable microservices, and integrated third-party APIs for features like location search and semantic matching. I also worked with Docker and Postgres to ensure portability and consistency across environments.`,
-            },
-            {
-              company: 'GBF',
-              text: `I created internal tooling and backend services that supported automated workflows, user access control, and secure file handling. These tools increased internal efficiency and supported key operational goals for the tech team.`,
-            },
+              {
+                company: 'TopUniverse Africa',
+                text: `I joined TopUniverse to help scale their learning platform. I rebuilt parts of the backend from scratch using Node.js and MongoDB, introduced proper authentication flows, and designed APIs that powered real-time student experiences. It taught me how to write reliable systems under real-world constraints.`,
+              },
+              {
+                company: 'Betakopa',
+                text: `At Betakopa, I focused on speed and system reliability. I led performance tuning, implemented caching with Redis, and helped reduce deployment time through smarter CI/CD pipelines. It was a crash course in DevOps meets backend engineering.`,
+              },
+              {
+                company: 'SearchOver',
+                text: `This was all about microservices and intelligent APIs. I built search algorithms with FastAPI and Flask, handled messy data integrations, and containerized everything for scalable deployment. It pushed me to think more about architecture and less about one-off fixes.`,
+              },
+              {
+                company: 'GBF',
+                text: `GBF challenged me to build tools that people actually use daily. I created an HR management platform from scratch, complete with authentication, data visualization, and QR profile systems. Seeing my code impact internal operations was deeply rewarding.`,
+              },
           ].map(({ company, text }, idx) => (
             <motion.div
               key={company}
@@ -122,18 +122,30 @@ export default function SoftwarePage() {
               transition={{ duration: 0.6, delay: idx * 0.2 }}
             >
               <p>
-                At <span className="text-cyan-400 font-medium">{company}</span>, {text}
+                <span className="text-cyan-400 font-medium">{company}</span>: {text}
               </p>
             </motion.div>
           ))}
-          <div className="text-center mt-16">
+
+          <div className="flex justify-center flex-wrap gap-6 mt-16">
+            {/* Backend Button */}
             <motion.a
               href="/software/backendpage"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-block px-6 py-3 rounded-xl bg-cyan-500 text-white font-semibold shadow-lg hover:bg-white hover:text-cyan-600 transition duration-300"
+              className="relative inline-block px-6 py-3 font-semibold text-white group bg-cyan-500 rounded-lg shadow-lg hover:bg-cyan-600 transition-all duration-300"
             >
               View Backend Project
+            </motion.a>
+
+            {/* Frontend Button */}
+            <motion.a
+              href="/software/frontendpage"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative inline-block px-6 py-3 font-semibold text-white group bg-cyan-500 rounded-lg shadow-lg hover:bg-cyan-600 transition-all duration-300"
+            >
+              View Frontend Project
             </motion.a>
           </div>
         </div>

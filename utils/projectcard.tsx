@@ -1,4 +1,4 @@
-import { Server, ShieldCheck, Users, KeyRound, BarChart, Globe, Settings, Mail, FileText, ShieldAlert, Code } from 'lucide-react';
+import { Server, ShieldCheck, Users, KeyRound, BarChart, Globe, Settings, Mail, FileText, ShieldAlert, Code, Leaf, Sparkles } from 'lucide-react';
 
 
 export const backendProjects = [
@@ -138,5 +138,43 @@ export const backendProjects = [
 
 ];
 
+export const frontendProjects = [
+    {
+        data: {
+            title: 'Green Minds Initiative Website',
+            Para1: 'A modern, nature-inspired website for Green Minds Development Initiative (GMDI), designed to promote environmental sustainability and youth empowerment.',
+            subheading1: '🌍 Vision & Purpose',
+            subpara1:
+                'This project supports the mission of Green Minds by providing a responsive, accessible, and engaging digital platform. The design captures the spirit of sustainability through color choices, iconography, and layout.',
+            subheading2: '💻 Tech & Implementation',
+            subpara2:
+                'Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.',
+        },
+        website: 'https://greenminds-gmd.vercel.app/',
+        badges: ['🌿 Sustainability', '🎨 UI Focused'],
+        customBg: 'bg-gradient-to-br from-green-700 via-emerald-800 to-black',
+        features: [
+            {
+                icon: () => <Leaf size={32} />,
+                title: 'Nature-Inspired Design',
+                description: 'Aesthetic inspired by natural tones and gradients to reflect the mission of environmental care.',
+            },
+            {
+                icon: () => <Sparkles size={32} />,
+                title: 'Framer Motion Effects',
+                description: 'Subtle, elegant animations bring the story, values, and partner logos to life.',
+            },
+            {
+                icon: () => <Globe size={32} />,
+                title: 'Responsive & Accessible',
+                description: 'Optimized for mobile, tablet, and desktop. Fully accessible and lightweight.',
+            },
+            {
+                icon: () => <Users size={32} />,
+                title: 'Team & Partner Highlights',
+                description: 'Animated partner list and rich storytelling of the organization’s journey.',
+            },
+        ],
+    }
 
-
+];

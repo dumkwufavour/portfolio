@@ -4,45 +4,46 @@ import { motion } from 'framer-motion';
 import { Code, Database, Cloud, Settings } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import React from 'react';
 
 export default function HomePage() {
   const cardData = [
     {
       Icon: Code,
-      title: 'Software Engineer (Backend)',
-      desc: 'Crafting scalable, elegant web applications.',
+      title: 'Software Engineer',
+      desc: 'Builds reliable, high-performance web apps with clean architecture and strong UX.',
       link: '/software',
     },
     {
       Icon: Database,
-      title: 'Data Analyst & Scientist',
-      desc: 'Extracting insights from raw data using ML and stats.',
+      title: 'Data Analyst & Engineer',
+      desc: 'Designs clean pipelines and delivers actionable insights with Python, SQL, and ML.',
       link: '/data',
     },
     {
       Icon: Cloud,
       title: 'DevOps & Cloud Engineer',
-      desc: 'Deploying secure, cloud-native infrastructures.',
+      desc: 'Deploys secure, automated infrastructure using Docker, CI/CD, and cloud-native tools.',
       link: '/cloud',
     },
     {
       Icon: Settings,
       title: 'Mechatronics Engineer',
-      desc: 'Fusing hardware & software into smart systems.',
+      desc: 'Develops intelligent systems where software meets hardware — embedded to automation.',
       link: '/mechatronics',
     },
   ];
 
   return (
     <main className="relative min-h-screen bg-grid-animate text-white px-6 py-20 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-slate-800">
-      {/* Dotted background (pure CSS) */}
+      {/* Dotted background */}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle,_1px,_transparent_1px)] bg-[length:20px_20px] opacity-10 pointer-events-none" />
 
-      {/* Glow Backgrounds */}
+      {/* Glow backgrounds */}
       <div className="absolute top-[-10%] left-[-10%] w-[300px] h-[300px] bg-cyan-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-teal-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
 
-      {/* Profile Image */}
+      {/* Profile image */}
       <motion.div
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -58,26 +59,27 @@ export default function HomePage() {
         />
       </motion.div>
 
-      {/* Header */}
+      {/* Name */}
       <motion.h1
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
         className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg"
       >
-        Favour Isioma Dumkwu
+        Dumkwu Isioma Favour
       </motion.h1>
 
+      {/* Tagline */}
       <motion.p
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.7 }}
         className="mt-6 text-center text-lg md:text-xl max-w-2xl text-gray-300 z-10 text-shadow-lg"
       >
-        Building impactful solutions at the intersection of Software, Data, and Intelligent Machines.
+        Helping teams ship secure, scalable software with deep skills in backend, cloud, data, and automation.
       </motion.p>
 
-      {/* Card Section */}
+      {/* Card section */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -89,7 +91,6 @@ export default function HomePage() {
             transition: { delayChildren: 0.4, staggerChildren: 0.2 },
           },
         }}
-        //make the cards transparent
         className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14 w-full max-w-4xl z-10"
       >
         {cardData.map(({ Icon, title, desc, link }, i) => (

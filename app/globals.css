@@ -46,7 +46,7 @@ body {
   animation: typing 4s steps(40) forwards;
 }
 
-/* globals.css or Tailwind custom layer */
+
 .bg-grid {
   background-color: #e5e5f7;
   opacity: 1;

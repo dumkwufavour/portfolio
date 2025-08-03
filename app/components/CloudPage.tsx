@@ -40,7 +40,7 @@ export default function CloudPage() {
                 </div>
 
                 {/* DevOps Journey */}
-                <div className="space-y-16 mt-12 text-base leading-relaxed text-gray-300">
+                <div className="space-y-16 mt-12 text-xl leading-relaxed text-gray-300">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}

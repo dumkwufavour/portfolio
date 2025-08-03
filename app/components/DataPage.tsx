@@ -161,7 +161,7 @@ export default function DataPage() {
                 </div>
 
                 {/* TIMELINE */}
-                <div className="space-y-16 mt-12 text-base leading-relaxed text-cyan-100/80">
+                <div className="space-y-16 mt-12 text-xl leading-relaxed text-cyan-100/80">
                     {[
                         {
                             delay: 0,

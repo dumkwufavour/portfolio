@@ -56,7 +56,7 @@ export default function MechatronicsPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="text-gray-300 text-base leading-relaxed"
+                        className="text-gray-300 text-xl leading-relaxed"
                     >
                         <p>
                             I studied <span className="text-teal-300 font-medium">Mechatronics Engineering</span> at Yaba College of Technology,
@@ -71,7 +71,7 @@ export default function MechatronicsPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-gray-300 text-base leading-relaxed"
+                        className="text-gray-300 text-xl leading-relaxed"
                     >
                         <p>
                             During my projects, I started writing embedded C and Python to control microcontrollers like the Arduino and STM32.
@@ -86,7 +86,7 @@ export default function MechatronicsPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.4 }}
-                        className="text-gray-300 text-base leading-relaxed"
+                        className="text-gray-300 text-xl leading-relaxed"
                     >
                         <p>
                             Eventually, my curiosity in building smarter systems led me into backend development, data processing,
@@ -100,7 +100,7 @@ export default function MechatronicsPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.6 }}
-                        className="text-gray-300 text-base leading-relaxed"
+                        className="text-gray-300 text-xl leading-relaxed"
                     >
                         <p>
                             Now, I apply this interdisciplinary mindset to solve problems in Africa, whether it&apos;s clean energy monitoring,

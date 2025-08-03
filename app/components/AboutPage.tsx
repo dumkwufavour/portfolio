@@ -46,7 +46,7 @@ export default function About() {
                     transition={{ delay: 0.2, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    I&apos;m <span className="text-white font-semibold">Favour Isioma Dumkwu</span>, a systems-minded engineer who blends software, data, cloud infrastructure, and automation to solve real-world problems. My foundation in <span className="text-sky-400 font-medium">Mechatronics Engineering</span> taught me to approach challenges as interconnected systems — not just lines of code or isolated tools.
+                    I&apos;m <span className="text-white font-semibold">Dumkwu Isioma Favour</span>, a systems-oriented software and data engineer with a strong foundation in <span className="text-sky-400 font-medium">Mechatronics Engineering</span> and over <span className="font-semibold text-white">8 years of practical experience</span> spanning <span className="text-white font-medium">backend development, data engineering, cloud automation, and analytics</span>.
                 </motion.p>
 
                 <motion.p
@@ -55,7 +55,7 @@ export default function About() {
                     transition={{ delay: 0.4, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    Over the years, I&apos;ve built intelligent pipelines that automate research at scale, designed backend architectures that power educational and financial platforms, and developed dashboards that uncover insights for businesses and communities. I don&apos;t just write code — I translate real needs into solutions that work, especially for African SMEs and underserved populations.
+                    I&apos;ve built scalable, maintainable systems for internal HR tools, research pipelines, EdTech platforms, and NGOs using tools like <span className="text-white font-medium">Node.js, Python, Express, PostgreSQL, MongoDB, Redis, Docker, and GCP</span>. My work bridges backend systems, automated data pipelines, and meaningful insights for real-world users.
                 </motion.p>
 
                 <motion.p
@@ -64,7 +64,7 @@ export default function About() {
                     transition={{ delay: 0.6, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    Whether I&apos;m modeling data, scripting cloud automation, or integrating AI into user workflows, I prioritize clarity, purpose, and impact. My goal is to create technology that empowers — making life easier, decisions smarter, and businesses more resilient.
+                    I thrive where engineering meets human needs, translating complex challenges into resilient, fast, and thoughtful solutions, especially for <span className="text-white font-medium">African SMEs, underserved communities, and global remote teams</span>. Driven by clarity, purpose, and lifelong learning, I don&apos;t just code. I solve, secure, and scale.
                 </motion.p>
 
                 {/* Animated & Interactive Icons */}
