@@ -14,6 +14,7 @@ export const backendProjects = [
                 'Install Python, configure your `.env` and `config.json`, and run the script manually or set it up as a Windows service. Make sure to check the detailed documentation included in the project before using the service script, it modifies files and is best handled by experienced users.',
         },
         github: 'https://github.com/dumkwufavour/fileorg',
+        image: "",
         badges: ['🧹 Auto Cleanup', '⚠️ Expert Only', '🪟 Windows Only', '🧪 In Development'],
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
@@ -57,6 +58,7 @@ export const backendProjects = [
             subpara2: "Imagine you're running a business. You need to keep track of all your team members, what they do, their details, their photos, and how active they are. This backend system quietly runs behind the scenes, making sure all of that works smoothly. It checks who is allowed to do what, records every important action, and keeps everything clean and safe using smart design and secure coding.",
         },
         github: "https://github.com/dumkwufavour/EMS_Backend",
+        image: "",
         badges: ['👥 Workforce Management', '🧪 In Development'],
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
@@ -106,6 +108,7 @@ export const backendProjects = [
         },
         github: "https://github.com/dumkwufavour/admin_dashboard_backend",
         badges: ['🌱 Community-Driven', '🧪 In Development'],
+        image: " ",
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
             {
@@ -150,6 +153,7 @@ export const frontendProjects = [
                 'Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.',
         },
         website: 'https://greenminds-gmd.vercel.app/',
+        image: "",
         badges: ['🌿 Sustainability', '🎨 UI Focused'],
         customBg: 'bg-gradient-to-br from-green-700 via-emerald-800 to-black',
         features: [

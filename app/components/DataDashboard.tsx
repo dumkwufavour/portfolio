@@ -2,19 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { BarChart2 } from 'lucide-react';
-
-const dashboards = [
-    {
-        title: 'Social PUT Tech Journey Report',
-        desc: 'Insights from tech surveys visualizing learner demographics and tech journey.',
-        url: 'https://lookerstudio.google.com/embed/reporting/b9e28d48-7935-4e38-a7bb-6895a462f812/page/page_12345',
-    },
-    {
-        title: 'CRM Sales Performance Dashboard',
-        desc: 'Interactive dashboard analyzing sales opportunities, win rates, and agent performance across quarterly periods.',
-        url:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRqI7eMlcTUcximKiMhGGbEod23yWKwwTkkn-pimEAfyphcc2m2f2WpfbmRxuW3IWIAuyBvsbN8AwnQ/pubhtml?gid=777179571&single=true',
-    }
-];
+import { dataProjects } from "@/utils/datacards";
 
 export default function DataDashboard() {
     return (
@@ -40,7 +28,7 @@ export default function DataDashboard() {
 
                 {/* Dashboard Cards with Dividers */}
                 <div className="grid gap-10">
-                    {dashboards.map((dashboard, idx) => (
+                    {dataProjects.map((dataProjects, idx) => (
                         <div key={idx} className="space-y-10">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
@@ -50,14 +38,14 @@ export default function DataDashboard() {
                             >
                                 <h2 className="flex items-center gap-2 text-xl font-semibold text-cyan-300">
                                     <BarChart2 className="w-5 h-5 text-cyan-400" />
-                                    {dashboard.title}
+                                    {dataProjects.title}
                                 </h2>
 
-                                <p className="text-cyan-100/70">{dashboard.desc}</p>
+                                <p className="text-cyan-100/70">{dataProjects.desc}</p>
 
                                 <div className="aspect-[9/16] md:aspect-[16/9] rounded-lg overflow-hidden border border-cyan-700">
                                     <iframe
-                                        src={dashboard.url}
+                                        src={dataProjects.url}
                                         className="w-full h-full"
                                         loading="lazy"
                                         frameBorder="0"
@@ -68,9 +56,9 @@ export default function DataDashboard() {
                             </motion.div>
 
                             {/* Divider */}
-                            {idx !== dashboards.length - 1 && (
-                                <hr className="border-t border-white/10 max-w-5xl mx-auto" />
-                            )}
+
+                            <hr className="border-t border-white/10 max-w-5xl mx-auto" />
+
                         </div>
                     ))}
                 </div>
