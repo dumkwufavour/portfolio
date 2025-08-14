@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
   description:
-    "Explore the professional portfolio of Favour Isioma Dumkwu — a results-driven Software Engineer, Data Scientist, and Cloud Engineer. Discover projects, technical skills, and insights across full-stack development, data science, and cloud engineering.",
+    "Explore the professional portfolio of Favour Isioma Dumkwu - a results-driven Software Engineer, Data Scientist, and Cloud Engineer. Discover projects, technical skills, and insights across full-stack development, data science, and cloud engineering.",
   keywords: [
     "Favour Dumkwu",
     "Isioma Favour",
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Favour Isioma Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
-      "Professional portfolio of Favour Isioma Dumkwu — showcasing Software Engineering, Data Science, Cloud Engineering and more.",
+      "Professional portfolio of Favour Isioma Dumkwu - showcasing Software Engineering, Data Science, Cloud Engineering and more.",
     url: "https://favourdumkwu.vercel.app/",
     siteName: "Favour Isioma Dumkwu Portfolio",
     images: [
@@ -130,6 +130,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  verification: {
+    google: "yF5ERY4W9y474e-mRaIon0qk7QEljjBDZVWNIMzFqNE" // paste your code here
+  }
 };
 
 
