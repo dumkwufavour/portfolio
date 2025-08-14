@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Data Engineering",
     ],
     url: "https://favourdumkwu.vercel.app/data",
-    fallbackImage: "https://favourdumkwu.vercel.app/og-data-page.png",
+    fallbackImage: "https://favourdumkwu.vercel.app/data",
     projects: dataProjects.map(project => ({
       data: { title: project.title },
     })),
