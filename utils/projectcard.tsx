@@ -134,8 +134,7 @@ export const backendProjects = [
                 description: "Built with Express and MongoDB, structured for upcoming features from the original private repository.",
             },
         ],
-    }
-
+    },
 ];
 
 export const frontendProjects = [

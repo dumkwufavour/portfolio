@@ -48,7 +48,7 @@ export default function HomePage() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/30 shadow-lg z-10"
+        className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/35 shadow-lg z-10"
       >
         <Image
           src="/Favour.png"
@@ -64,7 +64,7 @@ export default function HomePage() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg"
+        className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg  "
       >
         Dumkwu Isioma Favour
       </motion.h1>

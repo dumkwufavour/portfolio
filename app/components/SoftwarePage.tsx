@@ -87,7 +87,7 @@ export default function SoftwarePage() {
               key={index}
               whileHover={{ scale: 1.15, rotate: 3 }}
               transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-              className="flex flex-col items-center bg-slate-900 rounded-xl p-4 shadow-md hover:shadow-cyan-400/50"
+              className="flex flex-col items-center bg-slate-900 rounded-xl p-4 shadow-lg hover:shadow-cyan-400/50"
             >
               <Icon className="text-cyan-400 text-3xl mb-2 hover:text-white transition duration-300 drop-shadow-md" />
             </motion.div>

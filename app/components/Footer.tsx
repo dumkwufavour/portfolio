@@ -17,7 +17,7 @@ export default function Footer() {
                             <FaMailBulk size={40} className="bg-transparent backdrop-blur-md shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full px-2" />
                             <Link
                                 href="mailto:favourson71@gmail.com"
-                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2"
+                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2 transition duration-600"
                             >
                                 favourson71@gmail.com
                             </Link>
@@ -26,11 +26,11 @@ export default function Footer() {
                             <Link
                                 href=" https://wa.me/message/E7DOG6FOPCJ3H1 "
                                 target="_blank">
-                                <FaWhatsapp size={40} className="bg-transparent backdrop-blur-md shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-2" />
+                                <FaWhatsapp size={40} className="bg-transparent backdrop-blur-md shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-2 transition duration-600" />
                             </Link>
                             <Link
                                 href="tel:+2349132728654"
-                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2"
+                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2 transition duration-600"
                             >
                                 +234-913-272-8654
                             </Link>
@@ -43,7 +43,7 @@ export default function Footer() {
                             href="https://linkedin.com/in/favour-dumkwu"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-300 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 p-5"
+                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 p-5 rounded-full"
                         >
                             <FaLinkedin />
                         </Link>
@@ -51,7 +51,7 @@ export default function Footer() {
                             href="https://github.com/dumkwufavour"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-300 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-5"
+                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-5"
                         >
                             <FaGithub />
                         </Link>
@@ -59,7 +59,7 @@ export default function Footer() {
                             href="https://x.com/dumkwu_favour/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-300 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-5"
+                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-5"
                         >
                             <FaXTwitter />
                         </Link>

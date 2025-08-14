@@ -74,31 +74,76 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    <button onClick={toggleMenu} className="md:hidden text-white">
+                    <button onClick={toggleMenu} className="md:hidden text-white transition duration-600">
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
                 </nav>
 
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}  
-                        exit={{ opacity: 0, y: -10 }}
-                        className="md:hidden mt-2 rounded-b-lg p-4 backdrop-blur-md shadow-md bg-slate-900/80"
-                    >
-                        <div className="flex flex-col items-center gap-3">
-                            <Link href="/" className="text-white text-lg hover:text-cyan-300 transition transform hover:scale-105">
-                                Home
-                            </Link>
-                            <Link href="/about" className="text-white text-lg hover:text-cyan-300 transition transform hover:scale-105">
-                                About
-                            </Link>
-                            <Link href="/contact" className="text-white text-lg hover:text-cyan-300 transition transform hover:scale-105">
-                                Contact
-                            </Link>
-                        </div>
-                    </motion.div>
-                )}
+                {/* Mobile Dropdown Menu */}
+                <AnimatePresence>
+                    {isOpen && (
+                        <motion.div
+                            key="mobile-menu"
+                            initial={{ opacity: 0, y: -15, scale: 0.98 }}
+                            animate={{
+                                opacity: 1,
+                                y: 0,
+                                scale: 1,
+                                transition: {
+                                    type: "spring",
+                                    stiffness: 260,
+                                    damping: 60
+                                }
+                            }}
+                            exit={{
+                                opacity: 0,
+                                y: -15,
+                                scale: 0.98,
+                                transition: {
+                                    duration: 0.5,
+                                    ease: "easeInOut"
+                                }
+                            }}
+                            className="md:hidden mt-2 rounded-b-lg p-4 backdrop-blur-lg shadow-lg bg-slate-900/85 border border-white/10"
+                        >
+                            <motion.div
+                                className="flex flex-col items-center gap-3"
+                                initial="hidden"
+                                animate="show"
+                                variants={{
+                                    hidden: { opacity: 0, y: 10 },
+                                    show: {
+                                        opacity: 1,
+                                        y: 0,
+                                        transition: { staggerChildren: 0.4 }
+                                    }
+                                }}
+                            >
+                                {[
+                                    { name: "Home", href: "/" },
+                                    { name: "About", href: "/about" },
+                                    { name: "Contact", href: "/contact" }
+                                ].map((link) => (
+                                    <motion.div
+                                        key={link.name}
+                                        variants={{
+                                            hidden: { opacity: 0, y: 10 },
+                                            show: { opacity: 1, y: 0 },
+                                        }}
+                                    >
+                                        <Link
+                                            href={link.href}
+                                            className="text-white text-lg hover:text-cyan-300 transition transform hover:scale-105"
+                                            onClick={toggleMenu}
+                                        >
+                                            {link.name}
+                                        </Link>
+                                    </motion.div>
+                                ))}
+                            </motion.div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </motion.header>
         </AnimatePresence>
     );
