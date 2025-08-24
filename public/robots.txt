@@ -1,0 +1,13 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /_next
+Disallow: /api
+Disallow: /private
+Disallow: /secret
+
+# Host
+Host: https://favourdumkwu.vercel.app
+
+# Sitemaps
+Sitemap: https://favourdumkwu.vercel.app/sitemap.xml
