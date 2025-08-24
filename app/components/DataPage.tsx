@@ -136,7 +136,7 @@ export default function DataPage() {
                 >
                     My Data Analysis & Data Science Journey
                 </motion.h2>
-
+                
                 <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

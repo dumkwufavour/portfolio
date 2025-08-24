@@ -1,10 +1,19 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart2 } from 'lucide-react';
 import { dataProjects } from "@/utils/datacards";
 
 export default function DataDashboard() {
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const ua = navigator.userAgent;
+        const mobileCheck = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(ua);
+        setIsMobile(mobileCheck);
+    }, []);
+
     return (
         <main className="min-h-screen bg-slate-950 text-white px-6 py-20 bg-grid-animate">
             <div className="max-w-5xl mx-auto space-y-12">
@@ -16,6 +25,13 @@ export default function DataDashboard() {
                 >
                     Data Dashboards
                 </motion.h1>
+
+                {/* ⚠️ Show warning only on mobile */}
+                {isMobile && (
+                    <h6 className="text-center text-yellow-400">
+                        ⚠️ For the best experience, please view on Desktop or Laptop.
+                    </h6>
+                )}
 
                 <motion.p
                     initial={{ opacity: 0, y: -10 }}
@@ -56,9 +72,7 @@ export default function DataDashboard() {
                             </motion.div>
 
                             {/* Divider */}
-
                             <hr className="border-t border-white/10 max-w-5xl mx-auto" />
-
                         </div>
                     ))}
                 </div>
