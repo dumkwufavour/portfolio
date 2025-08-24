@@ -75,7 +75,8 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      ><RootLayoutClient>
+      ><link rel="icon" href="/Favour.ico" sizes="any" />
+        <RootLayoutClient>
           {children}
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
           <Analytics />
