@@ -46,7 +46,7 @@ export default function About() {
                     transition={{ delay: 0.2, duration: 0.7 }}
                     className="text-lg md:text-xl leading-relaxed text-gray-300"
                 >
-                    I&apos;m <span className="text-white font-semibold">Dumkwu Isioma Favour</span>, a systems-oriented software and data engineer with a strong foundation in <span className="text-sky-400 font-medium">Mechatronics Engineering</span> and over <span className="font-semibold text-white">8 years of practical experience</span> spanning <span className="text-white font-medium">backend development, data engineering, cloud automation, and analytics</span>.
+                    I&apos;m <span className="text-white font-semibold">Favour Isioma Dumkwu</span>, a systems-oriented software and data engineer with a strong foundation in <span className="text-sky-400 font-medium">Mechatronics Engineering</span> and over <span className="font-semibold text-white">8 years of practical experience</span> spanning <span className="text-white font-medium">backend development, data engineering, cloud automation, and analytics</span>.
                 </motion.p>
 
                 <motion.p

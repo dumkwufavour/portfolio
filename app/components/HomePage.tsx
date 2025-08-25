@@ -66,7 +66,7 @@ export default function HomePage() {
         transition={{ duration: 0.8 }}
         className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg  "
       >
-        Dumkwu Isioma Favour
+        Favour Isioma Dumkwu
       </motion.h1>
 
       {/* Tagline */}
