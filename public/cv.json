@@ -1,0 +1,76 @@
+{
+    "name": "Favour Dumkwu",
+    "title": "Data Analyst & Data Engineer",
+    "email": "favourson71@gmail.com",
+    "website": "favourdumkwu.com",
+    "portfolio_dashboards": "favourdumkwu.com/data/dashboards",
+    "personal_statement": "Data Analyst and Data Engineer with 7+ years of experience designing, automating and optimizing data pipelines, building analytical dashboards, and transforming complex datasets into actionable insights across EdTech, FMCG, sustainability, healthcare, and development sectors. Proven track record delivering large-scale data solutions supporting projects worth over $7M in annual revenue and social initiatives reaching 20,000+ households. Highly skilled in Python, SQL, ETL development, Power BI, Looker Studio, and data modeling, with strong experience integrating APIs, optimizing databases, and implementing monitoring systems for real-time decision-making.",
+    "experience": [
+        {
+            "role": "Data Analyst (Hybrid)",
+            "company": "Growing Businesses Foundation, Nigeria",
+            "dates": "January 2025 - Present",
+            "achievements": [
+                "Supported design and implementation of inclusive microenterprise programs for Guinness’ Corporate Social Responsibility initiative, integrating KPI-based impact measurement to track and report progress for female and disabled entrepreneurs.",
+                "Led GAIN Health’s Social Behavior Change Campaign and DELIVER Nigeria projects, developing a platform that monitored adoption across 10,000+ households, applying data lifecycle principles to inform nationwide strategy.",
+                "Managed a blockchain-enabled MERL system for Coca-Cola Foundation’s Waste4Reward initiative, optimizing recovery logistics for 25,000+ metric tons of plastic and streamlining community recycling valued at $3M.",
+                "Performed in-depth market and organizational performance assessments, identifying operational gaps and crafting data-driven strategies to boost productivity and strengthen stakeholder engagement.",
+                "Consolidated cross-project insights into impact dashboards and executive-level reports, enabling board decisions aligned with Environmental, Social, and Governance (ESG) priorities and inclusive economic development objectives."
+            ]
+        },
+        {
+            "role": "Data Engineer / Analyst (Hybrid)",
+            "company": "Circular Economy Innovation Partnership",
+            "dates": "December 2024 – February 2025",
+            "achievements": [
+                "Built a custom web-scraping and ETL pipeline that consolidated informal waste-flow data across Lagos, reducing manual sourcing by 60% and providing the core evidence for stakeholder mapping and policy advocacy.",
+                "Co-led data and project management for the GPAP/World Economic Forum initiative formalizing Lagos’ 3,700+ informal waste pickers through a pilot material recovery hub with ASWOL and the Fair Plastics Alliance.",
+                "Performed in-depth EDA on informal waste value chains, revealing key trends in material flows, income patterns, and integration barriers—findings used in national policy recommendations and the project’s final business plan.",
+                "Developed Looker Studio dashboards to track waste-picker livelihoods, recovery rates, and hub feasibility, enabling real-time decisions donors and the state governments."
+            ]
+        },
+        {
+            "role": "Data Engineer (Hybrid)",
+            "company": "MCDS (Market Concept Decision Support)",
+            "dates": "April 2022 – November 2024",
+            "achievements": [
+                "Built automated ETL pipelines processing 15k–35k survey responses and 2.5M+ transaction records quarterly, reducing processing time by 65% across 40+ consumer and public-health projects.",
+                "Developed the data infrastructure for PZ Cussons’ Mamador brand relaunch, integrating Nielsen audits, 85k+ consumer responses, and live sales from 5,600+ stores, generating insights that drove a 28% volume increase within six months.",
+                "Engineered optimized MongoDB schemas for 20+ FMCG and development projects, improving query performance by 50–70% and cutting annual cloud spend by ₦4.2M.",
+                "Designed and deployed executive-level Power BI dashboards used by PZ Cussons WA leadership, the Gates Foundation Nigeria, and 15+ clients for real-time KPI monitoring."
+            ]
+        },
+        {
+            "role": "Data Analyst (Remote)",
+            "company": "Ipsos Nigeria",
+            "dates": "November 2017 – February 2025",
+            "achievements": [
+                "Managed sensory and product-testing data for FMCG brands, processing 120k+ taste responses across projects for Coca-Cola, PepsiCo, Unilever, Dangote, and 30+ others.",
+                "Cleaned and validated +25k consumer records per sensory study with 98% accuracy, directly informing 17 successful product reformulations and launches (2019–2024).",
+                "Built and optimized SQL/NoSQL databases that cut data retrieval time from 4–6 hours to under 15 minutes for datasets of 500k+ historical sensory records, enabling same-day reporting.",
+                "Improved CATI workflows on nationwide studies (3k–12k respondents), raising response rates from 42% to 62% and saving clients ₦18–25M per project in fieldwork costs."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "National Diploma Mechatronics Engineering",
+            "school": "Yaba College of Technology",
+            "year": "2025"
+        }
+    ],
+    "certifications": [
+        "Google - Machine Learning Operations (MLOps) for Generative AI (2025)",
+        "Udemy - Data Science (2024)",
+        "Top Universe Africa - Backend Engineering (2022)"
+    ],
+    "skills": [
+        "Data Analysis & Engineering: Python (Pandas, NumPy), SQL, ETL Pipelines, API Integration",
+        "Visualization & Reporting: Power BI, Looker Studio, Excel, Google Sheets",
+        "Automation & Scripting: Python Scripting, REST APIs, Google Apps Script",
+        "Survey & Research Tools: Kobo Toolbox, Google Forms, Zoho",
+        "Databases: PostgreSQL, MySQL, MongoDB",
+        "Version Control: Git, GitHub",
+        "Web Development: Next.js (TypeScript), Express.js, Flask"
+    ]
+}

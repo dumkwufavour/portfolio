@@ -1,0 +1,124 @@
+{
+    "personal": {
+        "name": "Dumkwu Isioma Favour",
+        "location": "Lagos, Nigeria",
+        "email": "favourson71@gmail.com",
+        "phone": "+234-913-272-8654",
+        "linkedin": "https://linkedin.com/in/favour-dumkwu"
+    },
+    "about": "Software Engineer with 8+ years of experience in backend development and cloud infrastructure. Skilled in scalable systems, automation, and delivering clean, maintainable code. Experienced in remote collaboration, cross-functional teamwork, and client-facing discussions.",
+    "technical_skills": {
+        "languages_frameworks": [
+            "JavaScript (Node.js, React.js, Next.js)",
+            "Python",
+            "Java",
+            "C"
+        ],
+        "apis_backend": [
+            "REST",
+            "GraphQL",
+            "FastAPI",
+            "Express.js"
+        ],
+        "architecture": [
+            "Microservices",
+            "REST APIs"
+        ],
+        "frontend": [
+            "Next.js",
+            "React",
+            "Tailwind CSS"
+        ],
+        "databases": [
+            "PostgreSQL",
+            "MongoDB",
+            "Redis"
+        ],
+        "cloud_devops": [
+            "Google Cloud Platform",
+            "Docker",
+            "Prometheus",
+            "Grafana"
+        ],
+        "tools_libraries": [
+            "Pandas",
+            "TensorFlow",
+            "Git",
+            "Microsoft Office"
+        ],
+        "soft_skills": [
+            "Clear communication",
+            "Collaborative mindset",
+            "Continuous learning"
+        ]
+    },
+    "experience": [
+        {
+            "company": "SearchOver (EdTech)",
+            "role": "Software Engineer",
+            "location": "Remote - Lagos, Nigeria",
+            "dates": "Apr 2023 – Present",
+            "achievements": [
+                "Built RESTful APIs in a Node.js microservices architecture.",
+                "Set up CI/CD pipelines with GitHub Actions and Docker.",
+                "Monitored apps with Prometheus and Grafana for latency and errors.",
+                "Performed system design with UML diagrams for scalability.",
+                "Mentored junior engineers and enforced coding standards.",
+                "Worked in Agile sprints, writing user stories and delivering bi-weekly releases.",
+                "Implemented OAuth2 & JWT authentication with third-party identity providers."
+            ]
+        },
+        {
+            "company": "Top Universe Africa (EdTech)",
+            "role": "Backend Engineer",
+            "location": "Remote - Lagos, Nigeria",
+            "dates": "Dec 2022 – Jan 2024",
+            "achievements": [
+                "Designed secure REST APIs with Node.js, Express, and MongoDB.",
+                "Architected authentication & RBAC using JWT, Passport.js, and Auth0.",
+                "Built middleware for logging, error handling, and validation.",
+                "Wrote automated Jest & Supertest tests with 85% coverage.",
+                "Performed load testing with Artillery to validate performance.",
+                "Automated deployments with Docker & Kubernetes, reducing manual steps by 70%."
+            ]
+        },
+        {
+            "company": "MCDS (Market Concept Decision Support)",
+            "role": "Backend Engineer / Data Analyst",
+            "location": "Hybrid - Ikeja, Lagos",
+            "dates": "Apr 2022 – Nov 2024",
+            "achievements": [
+                "Automated data pipelines with Python (FastAPI), increasing throughput by 50%.",
+                "Maintained PostgreSQL & MongoDB models optimized for queries.",
+                "Integrated REST & SOAP APIs into unified analytics platform.",
+                "Deployed microservices on GCP (GKE) with Terraform IaC.",
+                "Presented quarterly architecture health reports to leadership."
+            ]
+        },
+        {
+            "company": "Betakopa (EdTech)",
+            "role": "Backend Engineer",
+            "location": "Remote - Lagos, Nigeria",
+            "dates": "Dec 2022 – Jan 2024",
+            "achievements": [
+                "Developed backend services in Node.js following 12-factor principles.",
+                "Created OpenAPI (Swagger) docs for integration.",
+                "Used Redis caching to reduce latency by 30%.",
+                "Set up Sentry for real-time error tracking.",
+                "Built REST endpoints for student progress tracking.",
+                "Mentored interns in best practices and test-driven development."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Yaba College of Technology",
+            "degree": "ND in Mechatronics Engineering",
+            "expected_graduation": "2024"
+        }
+    ],
+    "certifications": [
+        "Backend Engineering – Top Universe Africa (2022)"
+    ],
+    "references": "Available upon request"
+}

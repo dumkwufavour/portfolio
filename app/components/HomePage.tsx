@@ -48,12 +48,12 @@ export default function HomePage() {
         initial={{ opacity: 0, y: -40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
-        className="w-32 h-32 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/35 shadow-lg z-10"
+        className="w-90 h-90 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/35 shadow-lg z-10"
       >
         <Image
           src="/Favour.png"
-          height={500}
-          width={500}
+          height={1000}
+          width={1000}
           alt="Dumkwu Isioma Favour"
           className="object-cover w-full h-full"
         />

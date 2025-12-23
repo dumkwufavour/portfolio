@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 const config = {
-  siteUrl: "https://favourdumkwu.vercel.app",
+  siteUrl: "https://favourdumkwu.com",
   generateRobotsTxt: true,
   sitemapSize: 5000,
   outDir: "./public",
@@ -22,7 +22,7 @@ const config = {
         ],
       },
     ],
-    additionalSitemaps: ["https://favourdumkwu.vercel.app/sitemap.xml"],
+    additionalSitemaps: ["https://favourdumkwu.com/sitemap.xml"],
   },
 };
 

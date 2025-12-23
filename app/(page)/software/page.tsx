@@ -1,6 +1,6 @@
 // app/software/page.tsx
 import type { Metadata } from "next";
-import SoftwarePage from "../components/SoftwarePage";
+import SoftwarePage from "../../components/SoftwarePage";
 import { backendProjects, frontendProjects } from "@/utils/projectcard";
 import { generatePageMetadata } from "@/utils/seo";
 

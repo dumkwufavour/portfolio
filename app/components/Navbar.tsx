@@ -72,6 +72,12 @@ export default function Navbar() {
                         >
                             Contact
                         </Link>
+                        <Link
+                            href="/chatbox"
+                            className="text-white hover:text-cyan-300 text-lg transition duration-300 transform hover:scale-105"
+                        >
+                            AiChat
+                        </Link>
                     </div>
 
                     <button onClick={toggleMenu} className="md:hidden text-white transition duration-600">
@@ -122,7 +128,8 @@ export default function Navbar() {
                                 {[
                                     { name: "Home", href: "/" },
                                     { name: "About", href: "/about" },
-                                    { name: "Contact", href: "/contact" }
+                                    { name: "Contact", href: "/contact" },
+                                    { name: "AiChat", href: "/chatbox" }
                                 ].map((link) => (
                                     <motion.div
                                         key={link.name}

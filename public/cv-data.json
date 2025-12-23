@@ -1,0 +1,115 @@
+{
+    "personal": {
+        "name": "Favour Isioma Dumkwu",
+        "location": "Lagos, Nigeria",
+        "email": "favourson71@gmail.com",
+        "phone": "+234-913-272-8654",
+        "portfolio": "https://favourdumkwu.com",
+        "data_portfolio": "https://favourdumkwu.com/data",
+        "linkedin": "https://linkedin.com/in/favour-dumkwu"
+    },
+    "summary": "Impact-driven Data Analyst & Data Engineer with 8 years of experience turning raw data into actionable insights and scalable systems. Skilled in Python, SQL, ETL workflows, and data visualization with a strong record of improving reporting speed, accuracy, and decision-making efficiency.",
+    "core_skills": {
+        "data_engineering": [
+            "Python (Pandas, NumPy)",
+            "SQL",
+            "ETL Pipelines",
+            "Data Modeling",
+            "API Integration"
+        ],
+        "visualization_reporting": [
+            "Power BI",
+            "Looker Studio",
+            "Excel",
+            "Google Sheets"
+        ],
+        "automation": [
+            "Python Scripting",
+            "REST APIs",
+            "Google Apps Script"
+        ],
+        "survey_tools": [
+            "Kobo Toolbox",
+            "Google Forms",
+            "Zoho"
+        ],
+        "databases": [
+            "PostgreSQL",
+            "MySQL",
+            "MongoDB"
+        ],
+        "version_control": [
+            "Git",
+            "GitHub"
+        ],
+        "web_development": [
+            "Next.js (TypeScript)",
+            "Express.js",
+            "Flask"
+        ]
+    },
+    "experience": [
+        {
+            "company": "GBF (Growing Businesses Foundation)",
+            "role": "Data Analyst / IT Specialist",
+            "location": "Remote - Lagos, Nigeria",
+            "dates": "Jan 2025 - Present",
+            "achievements": [
+                "Analyzed and managed 10,000+ survey responses from Google Forms and Kobo Toolbox.",
+                "Automated data cleaning and transformation using Python, reducing manual effort by 40%.",
+                "Designed real-time dashboards in Looker Studio for seamless KPI tracking.",
+                "Built Employee Management System (Next.js + Express.js) with JWT authentication and role-based access.",
+                "Implemented features like digital ID cards, QR codes, and responsive staff profiles."
+            ]
+        },
+        {
+            "company": "Circular Economy Innovation Partnership (CEIP)",
+            "role": "Data Analyst & Project Support (Contract)",
+            "location": "Hybrid - Ikoyi, Lagos",
+            "dates": "Dec 2024 - Feb 2025",
+            "achievements": [
+                "Developed custom ETL pipeline for web scraping and SQL ingestion.",
+                "Conducted exploratory data analysis (EDA) for informal sector insights.",
+                "Created interactive dashboards in Google Sheets & Looker Studio, reducing reporting time by 40%.",
+                "Supported project coordination and reporting for stakeholders."
+            ]
+        },
+        {
+            "company": "MCDS (Market Concept Decision Support)",
+            "role": "Data Engineer / Analyst",
+            "location": "Hybrid - Ikeja, Lagos",
+            "dates": "Apr 2022 - Nov 2024",
+            "achievements": [
+                "Automated ETL pipelines for survey and transaction data, improving processing time by 65%.",
+                "Integrated third-party APIs to enrich datasets and reporting quality.",
+                "Optimized MongoDB schema design, improving query performance and reducing costs.",
+                "Built Power BI and Excel dashboards for real-time KPI monitoring."
+            ]
+        },
+        {
+            "company": "Ipsos Nigeria",
+            "role": "Field/Data Entry Specialist",
+            "location": "Remote - Ikeja, Lagos",
+            "dates": "Nov 2017 - Feb 2025",
+            "achievements": [
+                "Collected and validated survey data with 95% accuracy.",
+                "Processed and standardized responses for improved consistency.",
+                "Designed SQL/NoSQL storage solutions, improving data retrieval efficiency.",
+                "Introduced validation protocols, reducing dataset inconsistencies.",
+                "Optimized CATI processes, increasing response rates by 20%."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Yaba College of Technology",
+            "degree": "ND in Mechatronics Engineering",
+            "expected_graduation": "2025"
+        }
+    ],
+    "certifications": [
+        "Professional in Data Science - Udemy (2023-2024)",
+        "Backend Engineering - Top Universe Africa (2021-2022)"
+    ],
+    "references": "Available upon request"
+}

@@ -15,16 +15,21 @@ export async function POST(req: Request) {
         });
 
         await transporter.sendMail({
-            from: `"Favour Dumkwu" <${process.env.SMTP_USER}>`, // ✅ Use display name
+            from: `"Favour Dumkwu" <${process.env.SMTP_USER}>`,
             to: user_email,
-            replyTo: process.env.SMTP_USER, // ✅ Don't set replyTo to user_email (suspicious)
-            subject: 'Thanks for reaching out!',
-            text: `Hi ${user_name},\n\nThanks for your message! I'll get back to you as soon as possible.\n\n— Favour`, // ✅ Plain text fallback
+            replyTo: process.env.SMTP_USER,
+            subject: 'Thank You for Getting in Touch',
+            text: `Dear ${user_name},\n\nThank you for reaching out and for your interest. I have received your message and will review it carefully.\n\nI will get back to you as soon as possible, typically within 1-2 business days.\n\nBest regards,\nFavour Dumkwu`,
             html: `
-                <div style="font-family: Arial, sans-serif; font-size: 15px; line-height: 1.5;">
-                    <p>Hi ${user_name},</p>
-                    <p>Thanks for your message! I'll get back to you as soon as possible.</p>
-                    <p>— Favour</p>
+                <div style="font-family: Arial, sans-serif; font-size: 15px; line-height: 1.6; color: #333;">
+                    <p>Dear ${user_name},</p>
+                    
+                    <p>Thank you for reaching out and for your interest.</p>
+                    
+                    <p>I have received your message and will review it carefully. You can expect a response from me as soon as possible, typically within 1–2 business days.</p>
+                    
+                    <p>Best regards,<br>
+                    <strong>Favour Dumkwu</strong></p>
                 </div>
             `,
         });

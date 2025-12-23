@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Data Visualization",
     "Cloud Infrastructure"
   ],
-  authors: [{ name: "Favour Isioma Dumkwu", url: "https://favourdumkwu.vercel.app" }],
+  authors: [{ name: "Favour Isioma Dumkwu", url: "https://favourdumkwu.com" }],
   creator: "Favour Isioma Dumkwu",
   icons: {
     icon: [{ url: "/Favour.ico", sizes: "any", type: "image/x-icon" }],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Favour Dumkwu | Software Engineer, Data Scientist & Cloud Engineer",
     description:
       "Explore the portfolio of Favour Isioma Dumkwu — projects, skills, and insights in software engineering, data science, and cloud computing.",
-    url: "https://favourdumkwu.vercel.app/",
+    url: "https://favourdumkwu.com/",
     siteName: "Favour Dumkwu Portfolio",
     images: [
       {

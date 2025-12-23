@@ -155,7 +155,7 @@ export const frontendProjects = [
         website: 'https://greenminds-gmd.vercel.app/',
         image: "",
         badges: ['🌿 Sustainability', '🎨 UI Focused'],
-        customBg: 'bg-gradient-to-br from-green-700 via-emerald-800 to-black',
+        customBg: 'bg-gradient-to-br from-slate-500 via-slate-600 to-black',
         features: [
             {
                 icon: () => <Leaf size={32} />,

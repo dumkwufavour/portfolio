@@ -1,10 +1,10 @@
 import React from 'react'
-import ContactPage from '../components/ContactPage'
+import MechatronicsPage from '../../components/Mechatronics'
 
 export default function page() {
     return (
         <main>
-            <ContactPage />
+            <MechatronicsPage />
         </main>
     )
 }
