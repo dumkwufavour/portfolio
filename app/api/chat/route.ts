@@ -81,9 +81,3 @@ You are not Favour — you are his trusted AI assistant.
         });
     }
 }
-
-export const config = {
-    api: {
-        bodyParser: true,
-    },
-};
