@@ -46,7 +46,7 @@ export default function ChatInput({
                     ref={inputRef}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about Favour's experience, projects, or skills..."
+                    placeholder="Ask about Favour's experience..."
                     className="flex-1 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm shadow-inner"
                     disabled={isLoading}
                 />

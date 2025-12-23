@@ -76,30 +76,45 @@ export default function ChatBox() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto my-12 flex flex-col h-[80vh] rounded-2xl shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700 overflow-hidden">
+        <div className="flex flex-col h-screen w-full">
+            {/* Header */}
             <ChatHeader />
 
-            {messages.length === 0 ? (
-                <ChatSuggestions onSelect={(prompt) => sendMessage(prompt)} />
-            ) : (
-                <MessageList
-                    messages={messages}
-                    isLoading={isLoading}
-                    scrollRef={scrollRef}
-                    endRef={endRef}
-                    onCopy={(text) => navigator.clipboard.writeText(text)}
-                />
-            )}
+            {/* Main scrollable content */}
+            <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900">
+                <div className="mx-auto w-full max-w-full sm:max-w-screen-lg px-2 sm:px-4 py-4 flex flex-col">
+                    {messages.length === 0 ? (
+                        <div className="grid grid-cols-1 gap-4">
+                            <ChatSuggestions onSelect={(prompt) => sendMessage(prompt)} />
+                        </div>
+                    ) : (
+                        <MessageList
+                            messages={messages}
+                            isLoading={isLoading}
+                            scrollRef={scrollRef}
+                            endRef={endRef}
+                            onCopy={(text) => navigator.clipboard.writeText(text)}
+                        />
+                    )}
+                    {/* Dummy div for scroll-to-bottom */}
+                    <div ref={endRef} />
+                </div>
+            </div>
 
-            <ChatInput
-                input={input}
-                setInput={setInput}
-                isLoading={isLoading}
-                onSend={() => sendMessage()}
-                onRegenerate={regenerate}
-                inputRef={inputRef}
-                hasMessages={messages.length > 0}
-            />
+            {/* Input */}
+            <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 sticky bottom-0 z-50">
+                <div className="mx-auto w-full max-w-full sm:max-w-screen-lg px-2 sm:px-4 py-3">
+                    <ChatInput
+                        input={input}
+                        setInput={setInput}
+                        isLoading={isLoading}
+                        onSend={() => sendMessage()}
+                        onRegenerate={regenerate}
+                        inputRef={inputRef}
+                        hasMessages={messages.length > 0}
+                    />
+                </div>
+            </div>
         </div>
     );
 }
