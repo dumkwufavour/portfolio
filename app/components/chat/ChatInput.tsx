@@ -54,7 +54,7 @@ export default function ChatInput({
                 <button
                     type="submit"
                     disabled={isLoading || !input.trim()}
-                    className="px-6 py-3 rounded-xl font-medium bg-gradient-to-r from-blue-200 to-blue-700 text-white shadow-md hover:from-blue-700 hover:to-blue-200 disabled:opacity-50 transition-all flex items-center gap-2"
+                    className="px-6 py-3 rounded-xl font-medium bg-gradient-to-r from-blue-200 to-blue-700 text-white shadow-md hover:from-blue-700 hover:to-blue-200 disabled:opacity-50 transition-all flex items-center gap-2 hover:cursor-pointer"
                 >
                     <Send className="w-4 h-4" />
                     Send
