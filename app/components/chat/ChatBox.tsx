@@ -12,40 +12,49 @@ export default function ChatBox() {
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
-    const scrollRef = useRef<HTMLDivElement>(null);
     const endRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    const scrollToBottom = () =>
+    // Scroll to bottom on new messages
+    const scrollToBottom = () => {
         endRef.current?.scrollIntoView({ behavior: "smooth" });
-
+    };
     useEffect(scrollToBottom, [messages, isLoading]);
 
+    // Transform text: preserve all paragraphs exactly
+    const formatMessage = (text: string) => {
+        // Replace all consecutive newlines with two newlines for Markdown
+        return text.replace(/\n{1,}/g, "\n\n");
+    };
+
+
+    // Send message (from input or suggestion)
     const sendMessage = async (text?: string) => {
         const content = text || input.trim();
         if (!content || isLoading) return;
 
         const userMsg: ChatMessage = {
-            id: crypto.randomUUID(),
+            id: Math.random().toString(36).substring(2, 10), // fallback for UUID
             role: "user",
             content,
             ts: Date.now(),
         };
 
-        setMessages((prev) => [...prev, userMsg]);
+        const updatedMessages = [...messages, userMsg];
+        setMessages(updatedMessages);
         setInput("");
         setIsLoading(true);
 
-        const assistantId = crypto.randomUUID();
-        setMessages((prev) => [
-            ...prev,
+        const assistantId = Math.random().toString(36).substring(2, 10);
+        setMessages([
+            ...updatedMessages,
             { id: assistantId, role: "assistant", content: "", ts: Date.now() },
         ]);
 
         try {
             const res = await fetch("/api/chat", {
                 method: "POST",
-                body: JSON.stringify({ messages: [...messages, userMsg] }),
+                body: JSON.stringify({ messages: updatedMessages }),
             });
 
             const reader = res.body?.getReader();
@@ -70,6 +79,7 @@ export default function ChatBox() {
         }
     };
 
+    // Regenerate last AI response
     const regenerate = () => {
         const lastUser = [...messages].reverse().find((m) => m.role === "user");
         if (lastUser) sendMessage(lastUser.content);
@@ -77,26 +87,35 @@ export default function ChatBox() {
 
     return (
         <div className="flex flex-col h-screen w-full">
-            {/* Header */}
             <ChatHeader />
 
-            {/* Main scrollable content */}
+            {/* Scrollable chat */}
             <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900">
                 <div className="mx-auto w-full max-w-full sm:max-w-screen-lg px-2 sm:px-4 py-4 flex flex-col">
                     {messages.length === 0 ? (
                         <div className="grid grid-cols-1 gap-4">
-                            <ChatSuggestions onSelect={(prompt) => sendMessage(prompt)} />
+                            <ChatSuggestions onSelect={sendMessage} />
                         </div>
                     ) : (
                         <MessageList
-                            messages={messages}
+                            messages={messages.map((m) => ({
+                                ...m,
+                                content: formatMessage(m.content),
+                            }))}
                             isLoading={isLoading}
-                            scrollRef={scrollRef}
                             endRef={endRef}
-                            onCopy={(text) => navigator.clipboard.writeText(text)}
+                            scrollRef={endRef}
+                            onCopy={(text) => {
+                                if (typeof navigator !== "undefined" && navigator.clipboard) {
+                                    navigator.clipboard.writeText(text).catch((err) => {
+                                        console.error("Failed to copy:", err);
+                                    });
+                                } else {
+                                    console.warn("Clipboard API not available");
+                                }
+                            }}
                         />
                     )}
-                    {/* Dummy div for scroll-to-bottom */}
                     <div ref={endRef} />
                 </div>
             </div>

@@ -36,7 +36,7 @@ export default function ChatInput({
                         type="button"
                         onClick={onRegenerate}
                         disabled={isLoading}
-                        className="p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="p-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:cursor-pointer"
                     >
                         <RotateCw className="w-5 h-5" />
                     </button>

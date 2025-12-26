@@ -11,7 +11,7 @@ export async function buildContext() {
   let projectsContext = "Projects data not available.";
 
   try {
-    const cv = await fetchJSON('/cv.json');
+    const cv = await fetchJSON(`${process.env.website_url}/cv.json`);
 
     cvContext = `
 Personal Statement:
@@ -64,7 +64,7 @@ ${topRepos}
 
   // Dynamic projects from projects.json
   try {
-    const projects = await fetchJSON('/projects.json');
+    const projects = await fetchJSON(`${process.env.website_url}/projects.json`);
 
     const backendList = projects.backendProjects
       .map((p: any) => `• ${p.title}\n  ${p.description} (GitHub: ${p.github || "Private"})`)
