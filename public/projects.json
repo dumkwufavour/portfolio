@@ -1,0 +1,170 @@
+{
+    "backendProjects": [
+        {
+            "title": "File Organization Project",
+            "description": "A utility for automated file management featuring a Python script and a custom Windows service. It helps users maintain an organized workspace by sorting files into categories and optionally running in the background.",
+            "overview": "This project includes two core tools: a Python script (`organize.py`) that categorizes files based on defined rules, and a Windows service (`fileorgwinservice.py`) that runs the script automatically at intervals. It’s perfect for maintaining an organized file system without manual effort.",
+            "setup": "Install Python, configure your `.env` and `config.json`, and run the script manually or set it up as a Windows service. Make sure to check the detailed documentation included in the project before using the service script, it modifies files and is best handled by experienced users.",
+            "github": "https://github.com/dumkwufavour/fileorg",
+            "badges": [
+                "🧹 Auto Cleanup",
+                "⚠️ Expert Only",
+                "🪟 Windows Only",
+                "🧪 In Development"
+            ],
+            "features": [
+                {
+                    "title": "Safety Warning",
+                    "description": "This script modifies your file system. Do not run the service if you are unsure of its effects. It is intended for advanced users who can troubleshoot system-level changes."
+                },
+                {
+                    "title": "organize.py Script",
+                    "description": "Cleans and categorizes files based on a configurable set of rules defined in `config.json`."
+                },
+                {
+                    "title": "Windows Service",
+                    "description": "Runs the file organization script automatically using a persistent background service."
+                },
+                {
+                    "title": "Comprehensive Docs",
+                    "description": "Detailed guides are available for both the Python script and the Windows service in the `/docs` folder and README of the repository."
+                },
+                {
+                    "title": "Support Available",
+                    "description": "For questions or support, feel free to reach out via email at favourson71@gmail.com."
+                }
+            ]
+        },
+        {
+            "title": "Employee Management Backend",
+            "description": "This backend system is like the brain behind an employee management platform. It helps companies securely handle staff details, login sessions, admin tools, and public employee profiles. It's reliable, secure, and works behind the scenes to keep everything running smoothly.",
+            "why": "In any real-world organization, it could be a school, company, or charity-managing staff data is a big responsibility. You need to know who works where, what their role is, when they joined, and more. This system was built to handle that job automatically and securely. It acts like a digital record keeper-organizing employee data, tracking changes, and making sure only the right people can access or update information.",
+            "how": "Imagine you're running a business. You need to keep track of all your team members, what they do, their details, their photos, and how active they are. This backend system quietly runs behind the scenes, making sure all of that works smoothly. It checks who is allowed to do what, records every important action, and keeps everything clean and safe using smart design and secure coding.",
+            "github": "https://github.com/dumkwufavour/EMS_Backend",
+            "badges": [
+                "👥 Workforce Management",
+                "🧪 In Development"
+            ],
+            "features": [
+                {
+                    "title": "Smart Technology",
+                    "description": "Uses fast and reliable tools like Node.js and MongoDB. Redis adds speed. Everything is neatly organized for easy updates."
+                },
+                {
+                    "title": "Safe Logins",
+                    "description": "Admins and employees log in securely with special cookies that protect their session. It also blocks anyone from accessing things they shouldn't."
+                },
+                {
+                    "title": "Admin Dashboard",
+                    "description": "Admins can create, update, or delete staff profiles. They manage roles and monitor the system. Employees only see their own details."
+                },
+                {
+                    "title": "Public Info",
+                    "description": "Each employee has a public profile, like a business card that anyone can view without logging in. Great for external visibility."
+                },
+                {
+                    "title": "Full Activity Logs",
+                    "description": "Every login, logout, and profile change is tracked with time, user, and IP address. This helps with transparency and accountability."
+                },
+                {
+                    "title": "Built to Scale",
+                    "description": "Designed to work for growing teams. Whether it’s a small startup or a big company, this backend can handle it all and connect easily with web or mobile apps."
+                }
+            ]
+        },
+        {
+            "title": "Admin Dashboard Backend",
+            "description": "This backend powers the internal tools of a sustainability-focused organization. It helps manage outreach events, member attendance, and administrative operations securely. From organizing community activities to tracking who participated and when, it's built to support mission-driven projects that evolve over time.",
+            "why": "Community-led projects, especially in areas like sustainability, rely on effective coordination. This system gives admins the tools to plan events, manage members, and monitor engagement. It enforces secure access, keeps records accurate, and supports future expansion with a clean, modular architecture.",
+            "how": "Authorized admins log in to create or update events, register new members, or review attendance. The system uses secure tokens and rate limits to protect sensitive actions. Attendance data and change logs are recorded, ensuring transparency and providing insight into community involvement. While still in development, additional features from the private core version will be gradually integrated.",
+            "github": "https://github.com/dumkwufavour/admin_dashboard_backend",
+            "badges": [
+                "🌱 Community-Driven",
+                "🧪 In Development"
+            ],
+            "features": [
+                {
+                    "title": "Secure Admin Login",
+                    "description": "Only verified admins can access the dashboard. JWT tokens and rate limiting protect all sensitive routes."
+                },
+                {
+                    "title": "Member Management",
+                    "description": "Register, update, or remove community members. Designed for growth and clean data tracking."
+                },
+                {
+                    "title": "Event & Outreach Scheduling",
+                    "description": "Create and manage outreach events or internal activities. Includes tools for attendance tracking."
+                },
+                {
+                    "title": "Activity & Audit Logs",
+                    "description": "Tracks admin actions, member activity, and event participation. Essential for transparency and future impact analysis."
+                },
+                {
+                    "title": "Modular & Expandable",
+                    "description": "Built with Express and MongoDB, structured for upcoming features from the original private repository."
+                }
+            ]
+        }
+    ],
+    "frontendProjects": [
+        {
+            "title": "Green Minds Initiative Website",
+            "description": "A modern, nature-inspired website for Green Minds Development Initiative (GMDI), designed to promote environmental sustainability and youth empowerment.",
+            "vision": "This project supports the mission of Green Minds by providing a responsive, accessible, and engaging digital platform. The design captures the spirit of sustainability through color choices, iconography, and layout.",
+            "tech": "Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.",
+            "website": "https://greenminds-gmd.vercel.app/",
+            "badges": [
+                "🌿 Sustainability",
+                "🎨 UI Focused"
+            ],
+            "features": [
+                {
+                    "title": "Nature-Inspired Design",
+                    "description": "Aesthetic inspired by natural tones and gradients to reflect the mission of environmental care."
+                },
+                {
+                    "title": "Framer Motion Effects",
+                    "description": "Subtle, elegant animations bring the story, values, and partner logos to life."
+                },
+                {
+                    "title": "Responsive & Accessible",
+                    "description": "Optimized for mobile, tablet, and desktop. Fully accessible and lightweight."
+                },
+                {
+                    "title": "Team & Partner Highlights",
+                    "description": "Animated partner list and rich storytelling of the organization’s journey."
+                }
+            ]
+        },
+        {
+            "title": "BeHonest.site",
+            "description": "A real-time anonymous feedback and confession platform that enables open, honest communication in communities, workplaces, or personal circles.",
+            "vision": "Speak Your Truth, Stay Anonymous – A safe space to express honestly, share feedback, rants, reviews, and collect anonymous responses without revealing identity.",
+            "tech": "Built with modern web technologies for privacy, minimalist design, and seamless user experience. Features a public feed of categorized stories with engagement metrics.",
+            "website": "https://behonest.site",
+            "badges": [
+                "🗣️ Anonymous Expression",
+                "🌍 Community Feedback",
+                "🔒 Privacy Focused"
+            ],
+            "features": [
+                {
+                    "title": "Anonymous Posting",
+                    "description": "Users can submit stories, feedback, confessions, or rants completely anonymously."
+                },
+                {
+                    "title": "Public Honest Stories Feed",
+                    "description": "Browse top rants and reviews from around the world, categorized by topics like Work Life, Student Life, and Customer Service."
+                },
+                {
+                    "title": "Engagement & Categories",
+                    "description": "Stories show views, comments, timestamps, and regional themes for relatable, community-driven content."
+                },
+                {
+                    "title": "Safe & Minimalist Design",
+                    "description": "Focuses on ease of use and privacy, with a clean interface for sharing and reading experiences."
+                }
+            ]
+        }
+    ]
+}

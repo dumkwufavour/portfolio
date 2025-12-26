@@ -1,21 +1,22 @@
 {
     "name": "Favour Dumkwu",
-    "title": "Data Analyst & Data Engineer",
+    "title": "Data Engineer & Full-Stack Software Engineer",
     "email": "favourson71@gmail.com",
     "website": "favourdumkwu.com",
     "portfolio_dashboards": "favourdumkwu.com/data/dashboards",
-    "personal_statement": "Data Analyst and Data Engineer with 7+ years of experience designing, automating and optimizing data pipelines, building analytical dashboards, and transforming complex datasets into actionable insights across EdTech, FMCG, sustainability, healthcare, and development sectors. Proven track record delivering large-scale data solutions supporting projects worth over $7M in annual revenue and social initiatives reaching 20,000+ households. Highly skilled in Python, SQL, ETL development, Power BI, Looker Studio, and data modeling, with strong experience integrating APIs, optimizing databases, and implementing monitoring systems for real-time decision-making.",
+    "github": "github.com/dumkwufavour",
+    "personal_statement": "Data Engineer and Full-Stack Software Engineer with 7+ years in data analytics and 8+ years in software engineering. Expertise in designing automated data pipelines, optimizing databases, building analytical dashboards, and developing scalable full-stack applications. Delivered high-impact solutions across NGO, EdTech, research, sustainability, and FMCG sectors, supporting projects worth over $7M and initiatives reaching 20,000+ households. Proficient in Python, Node.js, Next.js, SQL/NoSQL databases, ETL processes, API development, cloud infrastructure, and modern web technologies for secure, performant systems.",
     "experience": [
         {
-            "role": "Data Analyst (Hybrid)",
-            "company": "Growing Businesses Foundation, Nigeria",
+            "role": "Software Engineer / IT Specialist (Hybrid)",
+            "company": "Growing Businesses Foundation (GBF) – NGO",
             "dates": "January 2025 - Present",
             "achievements": [
-                "Supported design and implementation of inclusive microenterprise programs for Guinness’ Corporate Social Responsibility initiative, integrating KPI-based impact measurement to track and report progress for female and disabled entrepreneurs.",
-                "Led GAIN Health’s Social Behavior Change Campaign and DELIVER Nigeria projects, developing a platform that monitored adoption across 10,000+ households, applying data lifecycle principles to inform nationwide strategy.",
-                "Managed a blockchain-enabled MERL system for Coca-Cola Foundation’s Waste4Reward initiative, optimizing recovery logistics for 25,000+ metric tons of plastic and streamlining community recycling valued at $3M.",
-                "Performed in-depth market and organizational performance assessments, identifying operational gaps and crafting data-driven strategies to boost productivity and strengthen stakeholder engagement.",
-                "Consolidated cross-project insights into impact dashboards and executive-level reports, enabling board decisions aligned with Environmental, Social, and Governance (ESG) priorities and inclusive economic development objectives."
+                "Delivered a fully functional custom Employee Management System (EMS) using Next.js (App Router, TypeScript), Express.js backend, and Tailwind CSS, streamlining HR operations, onboarding workflows, and employee data management while improving departmental transparency.",
+                "Implemented secure role-based authentication with JWT and HttpOnly cookies, enabling robust access control for admin and employee interfaces.",
+                "Developed high-impact features including real-time search/filtering, automated ID card generation (HTML2Canvas), photo uploads, QR code rendering, and self-service profile updates with full mobile-first responsiveness.",
+                "Supported design and implementation of inclusive microenterprise programs for Guinness’ CSR initiative, integrating KPI-based impact measurement.",
+                "Consolidated cross-project insights into impact dashboards and executive reports aligned with ESG priorities."
             ]
         },
         {
@@ -30,14 +31,26 @@
             ]
         },
         {
-            "role": "Data Engineer (Hybrid)",
+            "role": "Backend Engineer & Data Engineer (Hybrid)",
             "company": "MCDS (Market Concept Decision Support)",
             "dates": "April 2022 – November 2024",
             "achievements": [
-                "Built automated ETL pipelines processing 15k–35k survey responses and 2.5M+ transaction records quarterly, reducing processing time by 65% across 40+ consumer and public-health projects.",
-                "Developed the data infrastructure for PZ Cussons’ Mamador brand relaunch, integrating Nielsen audits, 85k+ consumer responses, and live sales from 5,600+ stores, generating insights that drove a 28% volume increase within six months.",
-                "Engineered optimized MongoDB schemas for 20+ FMCG and development projects, improving query performance by 50–70% and cutting annual cloud spend by ₦4.2M.",
-                "Designed and deployed executive-level Power BI dashboards used by PZ Cussons WA leadership, the Gates Foundation Nigeria, and 15+ clients for real-time KPI monitoring."
+                "Increased data pipeline throughput by 50% through automation with Python and FastAPI, while building ETL processes handling 15k–35k survey responses and 2.5M+ transaction records quarterly.",
+                "Engineered optimized MongoDB and PostgreSQL schemas across 20+ projects, improving query performance by 50–70% and reducing annual cloud spend by ₦4.2M.",
+                "Integrated multiple third-party REST and SOAP APIs into unified analytics platforms and deployed containerized microservices on Google Cloud (GKE) using Terraform IaC.",
+                "Designed and deployed executive-level Power BI dashboards for real-time KPI monitoring used by PZ Cussons, Gates Foundation Nigeria, and 15+ clients.",
+                "Delivered data infrastructure for PZ Cussons’ Mamador brand relaunch, driving a 28% volume increase within six months."
+            ]
+        },
+        {
+            "role": "Backend Engineer (Remote)",
+            "company": "Top Universe Africa & Betakopa – EdTech",
+            "dates": "December 2022 – January 2024",
+            "achievements": [
+                "Designed and secured scalable RESTful APIs using Node.js, Express, and MongoDB with JWT, Passport.js, and Auth0-based RBAC, achieving 85% test coverage via Jest and Supertest.",
+                "Reduced API latency by 30% through Redis caching and improved reliability with Sentry error monitoring.",
+                "Automated deployments with Docker and Kubernetes, cutting manual steps by 70%, and led architecture reviews to manage technical debt and enable future scaling.",
+                "Enhanced integration with comprehensive OpenAPI (Swagger) documentation and mentored interns on best practices and test-driven development."
             ]
         },
         {
@@ -65,12 +78,13 @@
         "Top Universe Africa - Backend Engineering (2022)"
     ],
     "skills": [
-        "Data Analysis & Engineering: Python (Pandas, NumPy), SQL, ETL Pipelines, API Integration",
+        "Programming & Frameworks: Python (Pandas, NumPy, FastAPI, Flask), JavaScript/Node.js (Express.js, Next.js TypeScript, React.js)",
+        "Full-Stack Development: Next.js (App Router), Tailwind CSS, REST/GraphQL APIs, OpenAPI/Swagger",
+        "Data Engineering & Analysis: ETL Pipelines, SQL, API Integration, Web Scraping",
+        "Databases: PostgreSQL, MySQL, MongoDB, Redis",
+        "Cloud & DevOps: Google Cloud Platform (GKE), Docker, Kubernetes, Terraform",
         "Visualization & Reporting: Power BI, Looker Studio, Excel, Google Sheets",
-        "Automation & Scripting: Python Scripting, REST APIs, Google Apps Script",
-        "Survey & Research Tools: Kobo Toolbox, Google Forms, Zoho",
-        "Databases: PostgreSQL, MySQL, MongoDB",
-        "Version Control: Git, GitHub",
-        "Web Development: Next.js (TypeScript), Express.js, Flask"
+        "Testing & Monitoring: Jest, Supertest, Sentry, Prometheus, Grafana",
+        "Tools: Git/GitHub, Google Apps Script, Kobo Toolbox, Zoho"
     ]
 }

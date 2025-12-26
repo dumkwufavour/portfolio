@@ -8,9 +8,10 @@ async function fetchJSON(url: string) {
 export async function buildContext() {
   let cvContext = "CV data not available.";
   let githubContext = "GitHub data not available.";
+  let projectsContext = "Projects data not available.";
 
   try {
-    const cv = await fetchJSON(`${process.env.website_url}/cv.json`); // Update to your actual URL
+    const cv = await fetchJSON('/cv.json');
 
     cvContext = `
 Personal Statement:
@@ -18,7 +19,7 @@ ${cv.personal_statement}
 
 Recent Experience:
 ${cv.experience
-        .slice(0, 3) // Only most recent 3 roles to save tokens
+        .slice(0, 3)
         .map((exp: any) => `
 - ${exp.role} at ${exp.company} (${exp.dates})
   Achievements: ${exp.achievements.join(" | ")}
@@ -34,13 +35,13 @@ ${cv.certifications.join(" | ")}
 
 Contact:
 Email: ${cv.email} | Website: ${cv.website}
-        `.trim();
+    `.trim();
   } catch (error) {
     console.error("Error fetching CV:", error);
   }
 
   try {
-    const githubUsername = "your-github-username"; // REPLACE WITH YOUR ACTUAL GITHUB USERNAME
+    const githubUsername = "dumkwufavour";
     const user = await fetchJSON(`https://api.github.com/users/${githubUsername}`);
     const repos = await fetchJSON(`https://api.github.com/users/${githubUsername}/repos?sort=updated&per_page=10`);
 
@@ -56,17 +57,46 @@ Bio: ${user.bio || "N/A"}
 
 Top Recent Repos:
 ${topRepos}
-        `.trim();
+    `.trim();
   } catch (error) {
     console.error("Error fetching GitHub:", error);
   }
 
-  // Placeholder for projects — add when your site has /projects.json
-  const projectsContext = `
-Projects & Dashboards:
-Check out my interactive dashboards at https://favourdumkwu.com/data/dashboards
-(Once live projects are added to the site, detailed descriptions will appear here.)
+  // Dynamic projects from projects.json
+  try {
+    const projects = await fetchJSON('/projects.json');
+
+    const backendList = projects.backendProjects
+      .map((p: any) => `• ${p.title}\n  ${p.description} (GitHub: ${p.github || "Private"})`)
+      .join("\n\n");
+
+    const frontendList = projects.frontendProjects
+      .map((p: any) => `• ${p.title}\n  ${p.description} (Live: ${p.website || "In Development"})`)
+      .join("\n\n");
+
+    projectsContext = `
+Projects:
+
+Backend / API Projects:
+${backendList}
+
+Frontend / Full-Stack Projects:
+${frontendList}
+
+Interactive Data Dashboards:
+Explore my collection of analytical dashboards at https://favourdumkwu.com/data/dashboards
+
+More details and case studies available on the portfolio site.
     `.trim();
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+    // Fallback to minimal mention if file not yet deployed
+    projectsContext = `
+Projects & Dashboards:
+Check out live projects like BeHonest.site[](https://behonest.site) and data dashboards at https://favourdumkwu.com/data/dashboards
+Full project details coming soon on the portfolio.
+    `;
+  }
 
   return `
 ${cvContext}
@@ -74,5 +104,5 @@ ${cvContext}
 ${projectsContext}
 
 ${githubContext}
-    `.trim();
+  `.trim();
 }
