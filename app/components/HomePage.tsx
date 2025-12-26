@@ -11,7 +11,7 @@ export default function HomePage() {
     {
       Icon: Code,
       title: 'Software Engineer',
-      desc: 'Builds reliable, high-performance web apps with clean architecture and strong UX.',
+      desc: 'Builds reliable, high-performance web apps with clean architecture.',
       link: '/software',
     },
     {
