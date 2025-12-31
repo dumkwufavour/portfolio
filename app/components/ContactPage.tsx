@@ -103,7 +103,7 @@ export default function ContactPage() {
                     <button
                         type="submit"
                         disabled={status === 'sending'}
-                        className="w-full py-3 bg-teal-500 hover:bg-teal-600 rounded-lg text-white font-medium transition"
+                        className="w-full py-3 bg-teal-500 hover:bg-teal-600 rounded-lg text-white font-medium transition hover:cursor-pointer"
                     >
                         {status === 'sending' ? 'Sending...' : 'Send Message'}
                     </button>

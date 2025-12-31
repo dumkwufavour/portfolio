@@ -29,7 +29,7 @@ export default function HomePage() {
     {
       Icon: Settings,
       title: 'Mechatronics Engineer',
-      desc: 'Develops intelligent systems where software meets hardware — embedded to automation.',
+      desc: 'Brings a mechatronics foundation and deep passion for intelligent physical systems and embedded development.',
       link: '/mechatronics',
     },
   ];
@@ -69,15 +69,35 @@ export default function HomePage() {
         Favour Isioma Dumkwu
       </motion.h1>
 
-      {/* Tagline */}
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 0.7 }}
-        className="mt-6 text-center text-lg md:text-xl max-w-2xl text-gray-300 z-10 text-shadow-lg"
-      >
-        Helping teams ship secure, scalable software with deep skills in backend, cloud, data, and automation.
-      </motion.p>
+      {/* Entry Intro Paragraphs */}
+      <div className="mt-8 max-w-3xl text-center space-y-6 z-10">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="text-lg md:text-xl leading-relaxed text-gray-300"
+        >
+          I build systems that bridge the gap between the physical and digital worlds, turning real-world sensors into real-time decisions that create impact.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="text-lg md:text-xl leading-relaxed text-gray-300"
+        >
+          With a strong mechatronics foundation and a genuine passion for embedded systems, I design automated pipelines processing millions of signals, engineer scalable applications and secure infrastructure, and create intelligent connections between physical devices and digital platforms.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          className="text-lg md:text-xl leading-relaxed text-gray-300"
+        >
+          I’m a full-stack builder driven by integration, automation, and meaningful outcomes.
+        </motion.p>
+      </div>
 
       {/* Card section */}
       <motion.div

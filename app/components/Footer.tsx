@@ -78,6 +78,16 @@ export default function Footer() {
                     />
                 </div> */}
 
+                {/* Notification Section */}
+                <div className="mt-10 text-center text-sm text-gray-200">
+                    <p>
+                        I'm constantly updating this site with new projects and insights, check back often! Have suggestions to make it even better? I&apos;d love to hear them. Reach out via my{' '}
+                        <Link href="/contact" className="text-cyan-300 hover:text-cyan-100 underline transition duration-300">
+                            contact page
+                        </Link> or gmail.
+                    </p>
+                </div>
+
                 {/* Copyright Section */}
                 <div className="mt-6 text-center text-sm text-gray-200">
                     <p>&copy; {new Date().getFullYear()} Favour Isioma Dumkwu. All rights reserved.</p>
