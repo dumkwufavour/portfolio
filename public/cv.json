@@ -3,7 +3,9 @@
     "title": "Data Engineer & Full-Stack Software Engineer",
     "email": "favourson71@gmail.com",
     "website": "favourdumkwu.com",
-    "portfolio_dashboards": "favourdumkwu.com/data/dashboards",
+    "data_dashboards": "favourdumkwu.com/data/dashboards",
+    "software_projects": "favourdumkwu.com/software/projects",
+    "linkedin": "linkedin.com/in/favour-dumkwu",
     "github": "github.com/dumkwufavour",
     "personal_statement": "Data Engineer and Full-Stack Software Engineer with 7+ years in data analytics and 8+ years in software engineering. Expertise in designing automated data pipelines, optimizing databases, building analytical dashboards, and developing scalable full-stack applications. Delivered high-impact solutions across NGO, EdTech, research, sustainability, and FMCG sectors, supporting projects worth over $7M and initiatives reaching 20,000+ households. Proficient in Python, Node.js, Next.js, SQL/NoSQL databases, ETL processes, API development, cloud infrastructure, and modern web technologies for secure, performant systems.",
     "experience": [
