@@ -4,7 +4,7 @@ import { ReactNode, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 interface CardProps {
-    icon: () => ReactNode;
+    icon?: () => ReactNode;  // optional function
     title: string;
     description?: string;
     delay?: number;
@@ -30,7 +30,7 @@ export default function Card({
         const x = e.clientX - left;
         const y = e.clientY - top;
 
-        const rotateX = ((y / height) - 0.5) * 8; // adjust tilt depth here
+        const rotateX = ((y / height) - 0.5) * 8;
         const rotateY = ((x / width) - 0.5) * -8;
 
         card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;

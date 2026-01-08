@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { FaPython, FaChartBar, FaDatabase, FaRobot, FaSearch } from 'react-icons/fa';
 
 export default function DataPage() {
-    // Generate nodes for network
     const nodes = React.useMemo(() => {
         const arr = [];
         for (let i = 0; i < 20; i++) {
@@ -21,7 +20,6 @@ export default function DataPage() {
         return arr;
     }, []);
 
-    // Generate edges between nodes
     const edges = React.useMemo(() => {
         const conns = [];
         for (let i = 0; i < nodes.length; i++) {
@@ -29,15 +27,12 @@ export default function DataPage() {
                 const dx = nodes[i].x - nodes[j].x;
                 const dy = nodes[i].y - nodes[j].y;
                 const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 30) {
-                    conns.push([nodes[i], nodes[j]]);
-                }
+                if (dist < 30) conns.push([nodes[i], nodes[j]]);
             }
         }
         return conns;
     }, [nodes]);
 
-    // Bar chart data
     const bars = React.useMemo(() => {
         return Array.from({ length: 30 }).map(() => ({
             height: 10 + Math.random() * 30,
@@ -49,8 +44,6 @@ export default function DataPage() {
         <section className="bg-grid-animate relative bg-slate-950 text-white px-4 md:px-10 py-20 overflow-hidden">
             {/* BACKGROUND ANIMATIONS */}
             <div className="absolute inset-0 z-0 pointer-events-none">
-
-                {/* Subtle pulsing bar chart */}
                 <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex space-x-1 opacity-20">
                     {bars.map((bar, i) => (
                         <motion.div
@@ -69,7 +62,6 @@ export default function DataPage() {
                     ))}
                 </div>
 
-                {/* Floating glowing data dots */}
                 <div className="absolute inset-0">
                     {Array.from({ length: 40 }).map((_, i) => (
                         <span
@@ -87,13 +79,7 @@ export default function DataPage() {
                     ))}
                 </div>
 
-                {/* Animated network of connecting dots */}
-                <svg
-                    className="absolute inset-0 w-full h-full pointer-events-none"
-                    viewBox="0 0 100 100"
-                    preserveAspectRatio="xMidYMid meet"
-                >
-                    {/* Edges */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
                     {edges.map(([nodeA, nodeB], idx) => (
                         <line
                             key={idx}
@@ -107,7 +93,6 @@ export default function DataPage() {
                             style={{ animationDelay: `${(idx % 10) * 0.2}s` }}
                         />
                     ))}
-                    {/* Nodes */}
                     {nodes.map((node) => (
                         <circle
                             key={node.id}
@@ -121,9 +106,7 @@ export default function DataPage() {
                     ))}
                 </svg>
 
-                {/* Scanning horizontal line */}
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-30 animate-scanLine" />
-
             </div>
 
             {/* MAIN CONTENT */}
@@ -136,14 +119,14 @@ export default function DataPage() {
                 >
                     My Data Analysis & Data Science Journey
                 </motion.h2>
-                
+
                 <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
                     className="text-lg md:text-xl text-cyan-100/80 text-center"
                 >
-                    From collecting raw data on the field to transforming it into business insights, my data journey has been grounded in impact. With every dataset, I&apos;ve moved closer to the heart of decision-making, automating processes, improving accuracy, and unlocking value through analytics.
+                    Over the years, I&apos;ve explored the full spectrum of data work, from raw collection to actionable insights. Along the way, I&apos;ve built pipelines, dashboards, and automated systems that help teams make smarter decisions. I also enjoy blending frontend and backend work to deliver full-stack data solutions that are intuitive and effective.
                 </motion.p>
 
                 {/* ICONS */}
@@ -165,23 +148,19 @@ export default function DataPage() {
                     {[
                         {
                             delay: 0,
-                            content: `My journey began at <span class="text-cyan-400 font-medium">Ipsos Nigeria</span>, where I worked on field and CATI surveys. I ensured over 95% data accuracy through strict validation protocols and improved respondent engagement. I also contributed to optimizing data collection processes by structuring the data storage for easier downstream analysis.`
+                            content: `It all started with hands-on data collection and surveys. I learned the importance of accuracy, validation, and structured storage. I realized early that cleaning data is just as important as collecting it, and automating repetitive tasks can save huge amounts of time.`
                         },
                         {
                             delay: 0.2,
-                            content: `At <span class="text-cyan-400 font-medium">MCDS</span>, I transitioned into a technical analyst role where I led data encoding automation using Python, standardized survey results for better comparison, and optimized data queries across both SQL and NoSQL databases. I also contributed to integrating APIs to streamline data ingestion and analysis.`
+                            content: `As I progressed, I started writing Python scripts to clean and standardize data, connecting SQL and NoSQL databases, and automating routine analysis. It was exciting to see raw numbers turn into clear, actionable insights.`
                         },
                         {
                             delay: 0.4,
-                            content: `At <span class="text-cyan-400 font-medium">GBF (Growing Businesses Foundation)</span>, I took a leadership role in managing national-scale data operations. I oversaw the collection and cleaning of over 10,000 survey responses, developed dynamic dashboards in Looker Studio, and provided analytical insights that shaped stakeholder decisions and funding strategies.
-              <br/><br/>
-              I also led the development of a <span class="text-cyan-400 font-medium">data collection and analysis tool</span> that integrated with Google Sheets and Looker Studio, allowing for real-time data visualization and reporting. This tool significantly reduced the time spent on manual data entry and reporting, enabling the team to focus on strategic analysis.
-              <br/><br/>
-              Additionally, I developed an <span class="text-cyan-400 font-medium">automated system using web scraping and NLP</span> to collect publicly available contact details from organizational websites. Using <code class="text-white bg-slate-800 px-1 py-0.5 rounded">BeautifulSoup</code>, <code class="text-white bg-slate-800 px-1 py-0.5 rounded">spaCy</code>, and <code class="text-white bg-slate-800 px-1 py-0.5 rounded">regex</code>, I enhanced outreach strategies and streamlined partner data collection into Excel.`
+                            content: `I also began creating full-stack tools-dashboards, reporting systems, and automated partner data pipelines. Using web scraping, NLP, and dynamic visualization, I built systems that could talk to each other and present data in real-time. It felt like giving data a voice.`
                         },
                         {
                             delay: 0.6,
-                            content: `Today, I continue to harness data to tell stories and drive meaningful action. With tools like Python, SQL, Power BI, and Looker Studio, I transform raw information into insights that help organizations make confident, data-informed decisions.`
+                            content: `Now, I focus on designing solutions that people can actually use interactive dashboards, analytics platforms, and automated pipelines. My work blends frontend, backend, and data engineering to make data not just accessible, but impactful. The journey never really ends, I’m always exploring new ways to help data tell its story.`
                         }
                     ].map((block, i) => (
                         <motion.div
@@ -211,7 +190,6 @@ export default function DataPage() {
                         View My Dashboards →
                     </Link>
                 </motion.div>
-
             </div>
 
             {/* CSS Animations */}
@@ -229,31 +207,15 @@ export default function DataPage() {
           50% { opacity: 1; }
         }
         @keyframes scanLine {
-          0% {
-            transform: translateX(-100%);
-            opacity: 0.3;
-          }
-          50% {
-            opacity: 0.7;
-          }
-          100% {
-            transform: translateX(100%);
-            opacity: 0.3;
-          }
+          0% { transform: translateX(-100%); opacity: 0.3; }
+          50% { opacity: 0.7; }
+          100% { transform: translateX(100%); opacity: 0.3; }
         }
 
-        .animate-pulseEdge {
-          animation: pulseEdge 3s ease-in-out infinite;
-        }
-        .animate-pulseNode {
-          animation: pulseNode 4s ease-in-out infinite;
-        }
-        .animate-scanLine {
-          animation: scanLine 5s linear infinite;
-        }
+        .animate-pulseEdge { animation: pulseEdge 3s ease-in-out infinite; }
+        .animate-pulseNode { animation: pulseNode 4s ease-in-out infinite; }
+        .animate-scanLine { animation: scanLine 5s linear infinite; }
       `}</style>
         </section>
     );
 }
-
-//

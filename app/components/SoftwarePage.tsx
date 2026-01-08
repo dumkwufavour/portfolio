@@ -1,11 +1,8 @@
 'use client';
 
-
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaCode, FaServer, FaCogs, FaLock, FaTools } from 'react-icons/fa';
-
-
 
 export default function SoftwarePage() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -39,7 +36,6 @@ export default function SoftwarePage() {
               top: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 5}s`,
               animationDuration: `${3 + Math.random() * 4}s`,
-              userSelect: 'none',
             }}
           >
             {Math.round(Math.random())}
@@ -72,19 +68,21 @@ export default function SoftwarePage() {
             My Software Engineering Journey
           </motion.h2>
 
+          {/* Intro Paragraph */}
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
             className="text-lg md:text-xl text-gray-300 text-center"
           >
-            From building scalable backend systems to designing secure infrastructure, my software engineering path has been driven by performance, maintainability, and user impact. Each role sharpened my ability to solve real-world problems through clean, modular code.
+            Over the years, I’ve contributed to building scalable systems, designing secure backend infrastructures, and crafting interactive web experiences. My work spans from backend development to full-stack projects, including some frontend projects that integrate full backend functionality.
             <br />
             <span className="inline-block mt-4 text-white font-medium bg-cyan-400 px-2 mx-auto rounded-md">
-              Scroll Down to see some projects
+              Scroll down to see some projects
             </span>
           </motion.p>
 
+          {/* Tech Icons */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 mt-10 justify-items-center">
             {[FaCode, FaServer, FaCogs, FaLock, FaTools].map((Icon, index) => (
               <motion.div
@@ -98,35 +96,35 @@ export default function SoftwarePage() {
             ))}
           </div>
 
-          {/* Timeline/Story */}
+          {/* Timeline / Story */}
           <div className="space-y-16 mt-12 text-xl leading-relaxed text-gray-300">
             {[
               {
-                company: 'TopUniverse Africa',
-                text: `I joined TopUniverse to help scale their learning platform. I rebuilt parts of the backend from scratch using Node.js and MongoDB, introduced proper authentication flows, and designed APIs that powered real-time student experiences. It taught me how to write reliable systems under real-world constraints.`,
+                role: 'Backend & API Development',
+                text: `I’ve spent a lot of time building backend systems that just work—handling secure authentication, managing data efficiently, and powering real-time features. It's satisfying to see apps stay reliable and fast, even with many users interacting at once.`
               },
               {
-                company: 'Betakopa',
-                text: `At Betakopa, I focused on speed and system reliability. I led performance tuning, implemented caching with Redis, and helped reduce deployment time through smarter CI/CD pipelines. It was a crash course in DevOps meets backend engineering.`,
+                role: 'DevOps & Deployment',
+                text: `Deployment doesn’t have to be stressful. I set up CI/CD pipelines, automated deployments, containerized apps, and caching strategies so that going live feels smooth and predictable. Watching everything just flow into production is oddly rewarding.`
               },
               {
-                company: 'SearchOver',
-                text: `This was all about microservices and intelligent APIs. I built search algorithms with FastAPI and Flask, handled messy data integrations, and containerized everything for scalable deployment. It pushed me to think more about architecture and less about one-off fixes.`,
+                role: 'Full-Stack Frontend Projects',
+                text: `While I often showcase frontend projects, many of them actually bridge the gap into full-stack territory. I love building interactive interfaces that talk to robust backends, so users get a seamless experience from end to end.`
               },
               {
-                company: 'GBF',
-                text: `GBF challenged me to build tools that people actually use daily. I created an HR management platform from scratch, complete with authentication, data visualization, and QR profile systems. Seeing my code impact internal operations was deeply rewarding.`,
-              },
-            ].map(({ company, text }, idx) => (
+                role: 'Data Handling & Visualization',
+                text: `Data can be messy, but I enjoy making sense of it. I’ve built dashboards and tools that present complex datasets clearly, helping decision-makers actually understand the story behind the numbers.`
+              }
+            ].map(({ role, text }, idx) => (
               <motion.div
-                key={company}
+                key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.2 }}
               >
                 <p>
-                  <span className="text-cyan-400 font-medium">{company}</span>: {text}
+                  <span className="text-cyan-400 font-medium">{role}</span>: {text}
                 </p>
               </motion.div>
             ))}
@@ -139,7 +137,7 @@ export default function SoftwarePage() {
                 whileTap={{ scale: 0.95 }}
                 className="relative inline-block px-6 py-3 font-semibold text-white group bg-cyan-500 rounded-lg shadow-lg hover:bg-cyan-600 transition-all duration-300"
               >
-                View Backend Project
+                View Backend Projects
               </motion.a>
 
               {/* Frontend Button */}
@@ -149,93 +147,45 @@ export default function SoftwarePage() {
                 whileTap={{ scale: 0.95 }}
                 className="relative inline-block px-6 py-3 font-semibold text-white group bg-cyan-500 rounded-lg shadow-lg hover:bg-cyan-600 transition-all duration-300"
               >
-                View Frontend Project
+                View Frontend / Full-Stack Projects
               </motion.a>
             </div>
           </div>
         </div>
 
         <style jsx global>{`
-        @keyframes float {
-          0% {
-            transform: translateY(0);
-            opacity: 0.3;
+          @keyframes float {
+            0% { transform: translateY(0); opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
           }
-          50% {
-            opacity: 1;
+          .animate-binary { animation-name: float; animation-iteration-count: infinite; animation-timing-function: linear; }
+          @keyframes pulseBar {
+            0%, 100% { transform: scaleY(1); opacity: 0.6; }
+            50% { transform: scaleY(2); opacity: 1; }
           }
-          100% {
-            transform: translateY(-100vh);
-            opacity: 0;
+          .animate-pulse-bar { animation: pulseBar 1.5s infinite ease-in-out; transform-origin: bottom; }
+          .glitch { position: relative; color: #22d3ee; }
+          .glitch::before,
+          .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
           }
-        }
-        .animate-binary {
-          animation-name: float;
-          animation-iteration-count: infinite;
-          animation-timing-function: linear;
-        }
-        @keyframes pulseBar {
-          0%,
-          100% {
-            transform: scaleY(1);
-            opacity: 0.6;
+          .glitch::before { text-shadow: 2px 0 red; animation: glitch 2s infinite linear alternate-reverse; top: 0; }
+          .glitch::after { text-shadow: -2px 0 blue; animation: glitch 3s infinite linear alternate-reverse; top: 0; }
+          @keyframes glitch {
+            0% { clip: rect(0, 9999px, 0, 0); }
+            5% { clip: rect(0, 9999px, 50px, 0); }
+            10% { clip: rect(50px, 9999px, 100px, 0); }
+            15% { clip: rect(0, 9999px, 0, 0); }
+            100% { clip: rect(0, 9999px, 0, 0); }
           }
-          50% {
-            transform: scaleY(2);
-            opacity: 1;
-          }
-        }
-        .animate-pulse-bar {
-          animation: pulseBar 1.5s infinite ease-in-out;
-          transform-origin: bottom;
-        }
-        /* Glitch effect */
-        .glitch {
-          position: relative;
-          color: #22d3ee;
-        }
-        .glitch::before,
-        .glitch::after {
-          content: attr(data-text);
-          position: absolute;
-          left: 0;
-          width: 100%;
-          overflow: hidden;
-          clip: rect(0, 900px, 0, 0);
-        }
-        .glitch::before {
-          text-shadow: 2px 0 red;
-          animation: glitch 2s infinite linear alternate-reverse;
-          top: 0;
-        }
-        .glitch::after {
-          text-shadow: -2px 0 blue;
-          animation: glitch 3s infinite linear alternate-reverse;
-          top: 0;
-        }
-        @keyframes glitch {
-          0% {
-            clip: rect(0, 9999px, 0, 0);
-          }
-          5% {
-            clip: rect(0, 9999px, 50px, 0);
-          }
-          10% {
-            clip: rect(50px, 9999px, 100px, 0);
-          }
-          15% {
-            clip: rect(0, 9999px, 0, 0);
-          }
-          100% {
-            clip: rect(0, 9999px, 0, 0);
-          }
-        }
-      `}</style>
+        `}</style>
       </section>
-
-
-
-      {/* JSON-LD Structured Data */}
     </main>
   );
 }
