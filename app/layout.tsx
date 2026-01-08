@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     siteName: "Favour Dumkwu Portfolio",
     images: [
       {
-        url: "https://www.favourdumkwu.com/Favour.png",
+        url: "https://www.favourdumkwu.com/Favour.ico",
         width: 1200,
         height: 630,
         alt: "Favour Dumkwu Portfolio Preview",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     description:
       "Explore projects and experience from Favour Dumkwu — Software Engineer, Data Scientist & Cloud Engineer.",
     creator: "@dumkwu_favour",
-    images: ["https://www.favourdumkwu.com/Favour.png"],
+    images: ["https://www.favourdumkwu.com/Favour.ico"],
   },
 
   verification: {
