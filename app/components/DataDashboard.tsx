@@ -39,7 +39,9 @@ export default function DataDashboard() {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-center text-cyan-100/80 text-lg max-w-3xl mx-auto"
                 >
-                    Explore some of the data dashboards I&apos;ve created using Looker Studio. More dashboards will be added soon. Some I&apos;ve already worked on are being prepared for public viewing.
+                    Explore a selection of data dashboards I&apos;ve built using Looker Studio.<br />
+                    Additional dashboards will be added soon. Please note that some projects I&apos;ve completed
+                    cannot be shared publicly due to strict confidentiality agreements with previous clients and employers.
                 </motion.p>
 
                 {/* Dashboard Cards with Dividers */}
