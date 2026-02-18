@@ -2,7 +2,7 @@ export type ChatRole = "user" | "assistant";
 
 export interface ChatMessage {
   id: string;
-  role: ChatRole;
+  role: "user" | "assistant";
   content: string;
   ts: number;
 }

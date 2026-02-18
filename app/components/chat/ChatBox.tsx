@@ -11,30 +11,48 @@ export default function ChatBox() {
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [input, setInput] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [providerInfo, setProviderInfo] = useState<{ provider?: string; model?: string }>({});
 
     const endRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Scroll to bottom on new messages
-    const scrollToBottom = () => {
+    // Scroll to bottom on new messages or loading state change
+    useEffect(() => {
         endRef.current?.scrollIntoView({ behavior: "smooth" });
-    };
-    useEffect(scrollToBottom, [messages, isLoading]);
+    }, [messages, isLoading]);
 
-    // Transform text: preserve all paragraphs exactly
-    const formatMessage = (text: string) => {
-        // Replace all consecutive newlines with two newlines for Markdown
-        return text.replace(/\n{1,}/g, "\n\n");
-    };
+    // Load chat history from localStorage on mount
+    useEffect(() => {
+        const saved = localStorage.getItem("chat-history");
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved) as ChatMessage[];
+                setMessages(parsed);
+            } catch (e) {
+                console.warn("Failed to parse saved chat history:", e);
+            }
+        }
+    }, []);
 
+    // Save chat history (debounced)
+    useEffect(() => {
+        if (messages.length === 0) return;
+        const timer = setTimeout(() => {
+            localStorage.setItem("chat-history", JSON.stringify(messages));
+        }, 800);
+        return () => clearTimeout(timer);
+    }, [messages]);
 
-    // Send message (from input or suggestion)
     const sendMessage = async (text?: string) => {
         const content = text || input.trim();
         if (!content || isLoading) return;
 
+        setError(null);
+        setIsLoading(true);
+
         const userMsg: ChatMessage = {
-            id: Math.random().toString(36).substring(2, 10), // fallback for UUID
+            id: crypto.randomUUID(),
             role: "user",
             content,
             ts: Date.now(),
@@ -43,92 +61,121 @@ export default function ChatBox() {
         const updatedMessages = [...messages, userMsg];
         setMessages(updatedMessages);
         setInput("");
-        setIsLoading(true);
 
-        const assistantId = Math.random().toString(36).substring(2, 10);
-        setMessages([
-            ...updatedMessages,
+        // Add placeholder assistant message
+        const assistantId = crypto.randomUUID();
+        setMessages((prev) => [
+            ...prev,
             { id: assistantId, role: "assistant", content: "", ts: Date.now() },
         ]);
 
         try {
+            // Clean messages for API (remove id/ts)
+            const payloadMessages = updatedMessages.map((msg) => ({
+                role: msg.role,
+                content: msg.content,
+            }));
+
             const res = await fetch("/api/chat", {
                 method: "POST",
-                body: JSON.stringify({ messages: updatedMessages }),
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ messages: payloadMessages }),
             });
 
+            if (!res.ok) {
+                const errText = await res.text().catch(() => "Unknown error");
+                throw new Error(`API error ${res.status}: ${errText}`);
+            }
+
+            // Capture provider/model from headers
+            const provider = res.headers.get("X-AI-Provider") || undefined;
+            const model = res.headers.get("X-AI-Model") || undefined;
+            setProviderInfo({ provider, model });
+
             const reader = res.body?.getReader();
+            if (!reader) throw new Error("No readable stream");
+
             const decoder = new TextDecoder();
+            let buffer = "";
 
             while (true) {
-                const { done, value } = await reader!.read();
+                const { done, value } = await reader.read();
                 if (done) break;
 
-                const chunk = decoder.decode(value);
+                buffer += decoder.decode(value, { stream: true });
                 setMessages((prev) =>
                     prev.map((m) =>
-                        m.id === assistantId
-                            ? { ...m, content: m.content + chunk }
-                            : m
+                        m.id === assistantId ? { ...m, content: buffer } : m
                     )
                 );
             }
+        } catch (err: any) {
+            console.error("Chat error:", err);
+            let msg = "Failed to get response. ";
+            if (err.message.includes("quota")) msg += "Quota exceeded on provider.";
+            if (err.message.includes("balance")) msg += "Provider has insufficient balance.";
+            if (err.message.includes("No endpoints")) msg += "Selected model unavailable.";
+            if (err.message.includes("unsupported")) msg += "Invalid message format.";
+            setError(msg + " Retrying in 5 seconds...");
+
+            // Auto-retry once
+            setTimeout(() => {
+                setError(null);
+                sendMessage(content);
+            }, 5000);
         } finally {
             setIsLoading(false);
             inputRef.current?.focus();
         }
     };
 
-    // Regenerate last AI response
-    const regenerate = () => {
-        const lastUser = [...messages].reverse().find((m) => m.role === "user");
-        if (lastUser) sendMessage(lastUser.content);
-    };
-
     return (
         <div className="flex flex-col h-screen w-full">
             <ChatHeader />
 
-            {/* Scrollable chat */}
             <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-900">
-                <div className="mx-auto w-full max-w-full sm:max-w-screen-lg px-2 sm:px-4 py-4 flex flex-col">
+                <div className="mx-auto w-full max-w-4xl px-4 py-6 flex flex-col">
                     {messages.length === 0 ? (
-                        <div className="grid grid-cols-1 gap-4">
-                            <ChatSuggestions onSelect={sendMessage} />
-                        </div>
+                        <ChatSuggestions onSelect={sendMessage} />
                     ) : (
-                        <MessageList
-                            messages={messages.map((m) => ({
-                                ...m,
-                                content: formatMessage(m.content),
-                            }))}
-                            isLoading={isLoading}
-                            endRef={endRef}
-                            scrollRef={endRef}
-                            onCopy={(text) => {
-                                if (typeof navigator !== "undefined" && navigator.clipboard) {
-                                    navigator.clipboard.writeText(text).catch((err) => {
-                                        console.error("Failed to copy:", err);
-                                    });
-                                } else {
-                                    console.warn("Clipboard API not available");
-                                }
-                            }}
-                        />
+                        <>
+                            <MessageList
+                                messages={messages}
+                                isLoading={isLoading}
+                                endRef={endRef}
+                                onCopy={(text) => navigator.clipboard.writeText(text).catch(console.error)}
+                            />
+
+                            {/* Provider badge */}
+                            {/* {providerInfo.provider && messages.length > 0 && (
+                                <div className="text-center text-xs text-slate-500 mt-3 italic">
+                                    Generated by {providerInfo.provider} • {providerInfo.model || "model"}
+                                </div>
+                            )} */}
+
+                            {/* Error display */}
+                            {error && (
+                                <div className="text-center text-red-600 dark:text-red-400 mt-4 p-3 bg-red-50 dark:bg-red-950/30 rounded-lg">
+                                    {error}
+                                </div>
+                            )}
+                        </>
                     )}
                     <div ref={endRef} />
                 </div>
             </div>
 
-            {/* Input */}
             <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 sticky bottom-0 z-50">
-                <div className="mx-auto w-full max-w-full sm:max-w-screen-lg px-2 sm:px-4 py-3">
+                <div className="mx-auto max-w-4xl px-4 py-3">
                     <ChatInput
                         input={input}
                         setInput={setInput}
                         isLoading={isLoading}
                         onSend={() => sendMessage()}
-                        onRegenerate={regenerate}
+                        onRegenerate={() => {
+                            const lastUser = [...messages].reverse().find((m) => m.role === "user");
+                            if (lastUser) sendMessage(lastUser.content);
+                        }}
                         inputRef={inputRef}
                         hasMessages={messages.length > 0}
                     />

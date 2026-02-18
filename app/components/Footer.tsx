@@ -1,96 +1,96 @@
 'use client';
 
 import React from 'react';
-import { FaGithub, FaLinkedin, FaMailBulk, FaWhatsapp } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
 import Link from 'next/link';
-// import Image from 'next/image';
+import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 export default function Footer() {
+    const currentYear = new Date().getFullYear();
+
     return (
-        <footer className="bg-gradient-to-r from-teal-500 to-sky-500 text-white py-12">
+        <footer className="bg-slate-950 border-t border-slate-800 py-16">
             <div className="max-w-7xl mx-auto px-6">
-                {/* Contact Info Section */}
-                <div className="flex flex-col items-center md:flex-row justify-between space-y-6 md:space-y-0">
-                    <div className="flex flex-col items-center space-y-3">
-                        <p className="flex items-center gap-2 text-lg">
-                            <FaMailBulk size={40} className="bg-transparent backdrop-blur-md shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full px-2" />
-                            <Link
+                <div className="flex flex-col md:flex-row justify-between items-center gap-10">
+
+                    {/* Contact Information */}
+                    <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+                        <p className="text-sm text-slate-400">Get in touch</p>
+
+                        <div className="space-y-2">
+                            <a
                                 href="mailto:favourson71@gmail.com"
-                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2 transition duration-600"
+                                className="block text-lg text-white hover:text-cyan-400 transition-colors duration-300"
                             >
                                 favourson71@gmail.com
-                            </Link>
-                        </p>
-                        <p className="flex items-center gap-2 text-lg">
-                            <Link
-                                href=" https://wa.me/message/E7DOG6FOPCJ3H1 "
-                                target="_blank">
-                                <FaWhatsapp size={40} className="bg-transparent backdrop-blur-md shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-2 transition duration-600" />
-                            </Link>
-                            <Link
+                            </a>
+
+                            <a
                                 href="tel:+2349132728654"
-                                className="hover:text-sky-200 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-2 transition duration-600"
+                                className="block text-lg text-white hover:text-cyan-400 transition-colors duration-300"
                             >
-                                +234-913-272-8654
-                            </Link>
-                        </p>
+                                +234 913 272 8654
+                            </a>
+                        </div>
                     </div>
 
-                    {/* Social Media Links */}
-                    <div className="flex gap-6 text-xl">
+                    {/* Social Links */}
+                    <div className="flex gap-8">
                         <Link
                             href="https://linkedin.com/in/favour-dumkwu"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 p-5 rounded-full"
+                            className="text-slate-400 hover:text-white transition-colors duration-300 text-3xl"
+                            aria-label="LinkedIn"
                         >
                             <FaLinkedin />
                         </Link>
+
                         <Link
                             href="https://github.com/dumkwufavour"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md border shadow-slate-900/100 border-cyan-500/100 rounded-full p-5"
+                            className="text-slate-400 hover:text-white transition-colors duration-300 text-3xl"
+                            aria-label="GitHub"
                         >
                             <FaGithub />
                         </Link>
+
                         <Link
                             href="https://x.com/dumkwu_favour/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white hover:text-sky-200 transition-colors duration-600 bg-transparent backdrop-blur-md opacity-95 shadow-md shadow-slate-900/100 border border-cyan-500/100 rounded-full p-5"
+                            className="text-slate-400 hover:text-white transition-colors duration-300 text-3xl"
+                            aria-label="X (Twitter)"
                         >
                             <FaXTwitter />
+                        </Link>
+
+                        <Link
+                            href="https://wa.me/2349132728654"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-slate-400 hover:text-white transition-colors duration-300 text-3xl"
+                            aria-label="WhatsApp"
+                        >
+                            <FaWhatsapp />
                         </Link>
                     </div>
                 </div>
 
-                {/* WhatsApp QR Code */}
-                {/* <div className="mt-10 flex flex-col items-center">
-                    <p className="mb-2 text-sm text-white/80">Scan to chat on WhatsApp</p>
-                    <Image
-                        src="/WhatsApp Image 2025-07-31 at 02.26.30_5b9edd99.jpg" // Update this path if needed
-                        alt="WhatsApp QR Code"
-                        width={120}
-                        height={120}
-                        className="rounded-lg border border-cyan-400/50 shadow-md shadow-slate-900/70 backdrop-blur-sm"
-                    />
-                </div> */}
-
-                {/* Notification Section */}
-                <div className="mt-10 text-center text-sm text-gray-200">
+                {/* Bottom Bar */}
+                <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
                     <p>
-                        I'm constantly updating this site with new projects and insights, check back often! Have suggestions to make it even better? I&apos;d love to hear them. Reach out via my{' '}
-                        <Link href="/contact" className="text-cyan-300 hover:text-cyan-100 underline transition duration-300">
-                            contact page
-                        </Link> or gmail.
+                        &copy; {currentYear} Favour Isioma Dumkwu.
                     </p>
-                </div>
 
-                {/* Copyright Section */}
-                <div className="mt-6 text-center text-sm text-gray-200">
-                    <p>&copy; {new Date().getFullYear()} Favour Isioma Dumkwu. All rights reserved.</p>
+                    {/* <p className="flex items-center gap-1.5">
+                        Built with Next.js • Tailwind CSS • Framer Motion
+                    </p> */}
+
+                    <p>
+                        All rights reserved.
+                    </p>
                 </div>
             </div>
         </footer>

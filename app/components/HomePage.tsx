@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Code, Database, Cloud, Settings } from 'lucide-react';
+import { Code, Database, Cloud, Server } from 'lucide-react'; // Replaced Settings with Server for DevOps feel
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -10,145 +10,158 @@ export default function HomePage() {
   const cardData = [
     {
       Icon: Code,
-      title: 'Software Engineer',
-      desc: 'Builds reliable, high-performance web apps with clean architecture.',
+      title: 'Backend Software Engineer',
+      desc: 'Building high-performance, scalable APIs and services with clean, maintainable architecture.',
       link: '/software',
     },
     {
       Icon: Database,
-      title: 'Data Analyst & Engineer',
-      desc: 'Designs clean pipelines and delivers actionable insights with Python, SQL, and ML.',
+      title: 'Data Engineer & Analyst',
+      desc: 'Designing automated pipelines, ETL processes, and analytics platforms delivering actionable insights.',
       link: '/data',
     },
     {
       Icon: Cloud,
-      title: 'DevOps & Cloud Engineer',
-      desc: 'Deploys secure, automated infrastructure using Docker, CI/CD, and cloud-native tools.',
+      title: 'Cloud & DevOps Engineer',
+      desc: 'Architecting secure, automated cloud infrastructure with Docker, CI/CD, and GCP/AWS.',
       link: '/cloud',
     },
     {
-      Icon: Settings,
-      title: 'Mechatronics Engineer',
-      desc: 'Brings a mechatronics foundation and deep passion for intelligent physical systems and embedded development.',
+      Icon: Server,
+      title: 'Systems Integration',
+      desc: 'Creating reliable end-to-end solutions connecting data, APIs, cloud, and intelligent features.',
       link: '/mechatronics',
     },
   ];
 
   return (
-    <main className="relative min-h-screen bg-grid-animate text-white px-6 py-20 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-gray-950 via-gray-900 to-slate-800">
-      {/* Dotted background */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle,_1px,_transparent_1px)] bg-[length:20px_20px] opacity-10 pointer-events-none" />
+    <main className="relative min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-slate-900 text-white px-6 py-24 flex flex-col items-center justify-center overflow-hidden">
+      {/* Subtle background grid */}
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_rgba(34,211,238,0.06)_1px,_transparent_1px)] bg-[length:32px_32px] pointer-events-none" />
 
-      {/* Glow backgrounds */}
-      <div className="absolute top-[-10%] left-[-10%] w-[300px] h-[300px] bg-cyan-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[300px] h-[300px] bg-teal-500 rounded-full blur-3xl opacity-20 animate-pulse z-0"></div>
+      {/* Glow orbs - toned down opacity */}
+      <div className="absolute top-[-15%] left-[-15%] w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
+      <div className="absolute bottom-[-15%] right-[-15%] w-[400px] h-[400px] bg-teal-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
 
-      {/* Profile image */}
+      {/* Profile image - slightly larger, cleaner shadow */}
       <motion.div
-        initial={{ opacity: 0, y: -40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="w-90 h-90 rounded-full overflow-hidden mb-6 border-4 border-cyan-500 shadow-cyan-500/35 shadow-lg z-10"
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, ease: [0.215, 0.61, 0.355, 1] }}
+        className="relative w-70 h-70 md:w-100 md:h-100 rounded-full overflow-hidden mb-8 border-4 border-cyan-500/40 shadow-2xl shadow-cyan-500/20 z-10"
       >
         <Image
           src="/Favour.png"
-          height={1000}
-          width={1000}
-          alt="Dumkwu Isioma Favour"
-          className="object-cover w-full h-full"
+          fill
+          alt="Favour Dumkwu"
+          className="object-cover"
+          priority
         />
       </motion.div>
 
-      {/* Name */}
+      {/* Name - gradient refined */}
       <motion.h1
-        initial={{ opacity: 0, y: -40 }}
+        initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="text-5xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-500 z-10 text-shadow-lg  "
+        transition={{ duration: 0.9, ease: [0.215, 0.61, 0.355, 1] }}
+        className="text-5xl md:text-7xl font-extrabold text-center tracking-tight bg-gradient-to-r from-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent z-10"
       >
-        Favour Isioma Dumkwu
+        Favour Dumkwu
       </motion.h1>
 
-      {/* Entry Intro Paragraphs */}
-      <div className="mt-8 max-w-3xl text-center space-y-6 z-10">
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          className="text-lg md:text-xl leading-relaxed text-gray-300"
-        >
-          I build systems that bridge the gap between the physical and digital worlds, turning real-world sensors into real-time decisions that create impact.
-        </motion.p>
+      {/* Professional tagline */}
+      <motion.p
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+        className="mt-4 text-xl md:text-2xl font-medium text-cyan-200/90 text-center max-w-2xl z-10"
+      >
+        Data Engineer • Backend Developer • Cloud & Systems Architect
+      </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="text-lg md:text-xl leading-relaxed text-gray-300"
-        >
-          With a strong mechatronics foundation and a genuine passion for embedded systems, I design automated pipelines processing millions of signals, engineer scalable applications and secure infrastructure, and create intelligent connections between physical devices and digital platforms.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
-          className="text-lg md:text-xl leading-relaxed text-gray-300"
-        >
-          I’m a full-stack builder driven by integration, automation, and meaningful outcomes.
-        </motion.p>
-      </div>
-
-      {/* Card section */}
+      {/* Intro paragraphs – staggered, clean */}
       <motion.div
+        className="mt-12 max-w-3xl text-center space-y-6 z-10"
         initial="hidden"
         animate="visible"
         variants={{
-          hidden: { opacity: 0, y: 50 },
+          hidden: { opacity: 0 },
           visible: {
             opacity: 1,
-            y: 0,
-            transition: { delayChildren: 0.4, staggerChildren: 0.2 },
+            transition: { staggerChildren: 0.25, delayChildren: 0.5 },
           },
         }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14 w-full max-w-4xl z-10"
+      >
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 30 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } },
+          }}
+          className="text-lg md:text-xl leading-relaxed text-gray-200 font-medium"
+        >
+          Building scalable backend systems, intelligent data pipelines, and cloud-native infrastructure that drive real business value and efficiency.
+        </motion.p>
+
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 30 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } },
+          }}
+          className="text-base md:text-lg leading-relaxed text-gray-300"
+        >
+          Specializing in Python, Node.js/TypeScript, FastAPI, Docker, CI/CD, GCP/AWS, SQL/NoSQL, and ML integrations — I create reliable, high-throughput solutions for processing large-scale data and enabling real-time decisions.
+        </motion.p>
+
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 30 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } },
+          }}
+          className="text-base md:text-lg leading-relaxed italic font-medium text-cyan-300/80 mt-4"
+        >
+          Open to senior engineering roles, freelance projects, and strategic collaborations.
+        </motion.p>
+      </motion.div>
+
+      {/* Cards – cleaner, more professional */}
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 w-full max-w-6xl z-10"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: { opacity: 0 },
+          visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.15, delayChildren: 1.0 },
+          },
+        }}
       >
         {cardData.map(({ Icon, title, desc, link }, i) => (
-          <Link key={i} href={link} className="group">
+          <Link key={i} href={link} className="group block">
             <motion.div
               variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0 },
+                hidden: { opacity: 0, y: 25 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.7 } },
               }}
               whileHover={{
-                scale: 1.02,
-                rotate: 0.3,
-                transition: { type: 'spring', stiffness: 300 },
+                y: -6,
+                scale: 1.03,
+                boxShadow: '0 20px 40px -10px rgba(34, 211, 238, 0.25)',
+                transition: { type: 'spring', stiffness: 400, damping: 20 },
               }}
-              whileTap={{ scale: 0.97 }}
-              className="flex items-start gap-4 p-6 rounded-xl bg-transparent backdrop-blur-[4px] shadow-2xl border-2 border-slate-900/50 transition-all duration-300 hover:shadow-cyan-500/50"
+              className="h-full p-6 rounded-2xl bg-slate-900/60 backdrop-blur-md border border-slate-700/60 hover:border-cyan-500/40 transition-all duration-300 shadow-xl shadow-black/30"
             >
-              <div className="p-2 rounded-full bg-slate-800 group-hover:bg-cyan-500 transition duration-300 shadow-inner shadow-slate-700">
-                <Icon size={28} className="text-cyan-400 group-hover:text-white transition duration-300" />
-              </div>
-
-              <div className="flex-1">
-                <h3 className="text-xl font-semibold text-white group-hover:text-cyan-400 transition duration-300 relative">
-                  {title}
-                  <span className="block h-[2px] w-0 bg-cyan-400 group-hover:w-full transition-all duration-300 mt-1" />
-                </h3>
-                <p className="text-gray-400 text-sm mt-1">{desc}</p>
-
-                <div className="mt-4 text-sm text-cyan-400 flex items-center gap-1">
-                  <span>View more</span>
-                  <motion.span
-                    initial={{ x: 0 }}
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
-                  >
-                    →
-                  </motion.span>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="p-3 rounded-lg bg-cyan-950/50 group-hover:bg-cyan-900/60 transition-colors">
+                  <Icon size={32} className="text-cyan-400 group-hover:text-cyan-300 transition-colors" />
                 </div>
+                <h3 className="text-xl font-semibold text-white group-hover:text-cyan-300 transition-colors">
+                  {title}
+                </h3>
+              </div>
+              <p className="text-gray-400 text-sm leading-relaxed mb-4">{desc}</p>
+              <div className="text-sm text-cyan-400 font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                Explore <span className="text-base">→</span>
               </div>
             </motion.div>
           </Link>

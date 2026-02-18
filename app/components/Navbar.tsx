@@ -1,23 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
+    const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 10);
-        };
-
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 768); // Tailwind's md breakpoint
-        };
+        const handleScroll = () => setScrolled(window.scrollY > 10);
+        const handleResize = () => setIsMobile(window.innerWidth < 768);
 
         handleScroll();
         handleResize();
@@ -32,9 +29,15 @@ export default function Navbar() {
 
     const toggleMenu = () => setIsOpen(!isOpen);
 
+    const navLinks = [
+        { name: 'Home', href: '/' },
+        { name: 'About', href: '/about' },
+        { name: 'Contact', href: '/contact' },
+        { name: 'AiChat', href: '/chatbox' },
+    ];
+
     const showGlass =
-        (!isMobile && true) || // always glass on desktop
-        (isMobile && scrolled); // only glass on scroll for mobile
+        (!isMobile && true) || (isMobile && scrolled);
 
     return (
         <AnimatePresence>
@@ -48,44 +51,43 @@ export default function Navbar() {
                     transition: { duration: 0.3, ease: 'easeInOut' },
                 }}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 rounded-4xl px-4 py-3 md:px-6 md:py-4
-                    ${showGlass
+          ${showGlass
                         ? 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-slate-900/100'
                         : 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-white/15'
-                    }
-                `}
+                    }`}
             >
                 <nav className="flex items-center justify-between max-w-7xl mx-auto">
                     <Link href="/" className="text-white text-2xl font-semibold hover:text-cyan-300 transition-colors">
                         Favour Dumkwu
                     </Link>
 
+                    {/* Desktop Menu */}
                     <div className="hidden md:flex gap-8">
-                        <Link
-                            href="/about"
-                            className="text-white hover:text-cyan-300 text-lg transition duration-300 transform hover:scale-105"
-                        >
-                            About
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="text-white hover:text-cyan-300 text-lg transition duration-300 transform hover:scale-105"
-                        >
-                            Contact
-                        </Link>
-                        <Link
-                            href="/chatbox"
-                            className="text-white hover:text-cyan-300 text-lg transition duration-300 transform hover:scale-105"
-                        >
-                            AiChat
-                        </Link>
+                        {navLinks.map((link) => (
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                className={`text-lg transition duration-300 transform hover:scale-105 ${pathname === link.href
+                                        ? 'text-cyan-300 font-medium'
+                                        : 'text-white hover:text-cyan-300'
+                                    }`}
+                            >
+                                {link.name}
+                            </Link>
+                        ))}
                     </div>
 
-                    <button onClick={toggleMenu} className="md:hidden text-white transition duration-600">
+                    {/* Mobile Menu Button */}
+                    <button
+                        onClick={toggleMenu}
+                        className="md:hidden text-white transition duration-300 hover:text-cyan-300 hover:cursor-pointer"
+                        aria-label="Toggle menu"
+                    >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
                 </nav>
 
-                {/* Mobile Dropdown Menu */}
+                {/* Mobile Dropdown */}
                 <AnimatePresence>
                     {isOpen && (
                         <motion.div
@@ -95,42 +97,26 @@ export default function Navbar() {
                                 opacity: 1,
                                 y: 0,
                                 scale: 1,
-                                transition: {
-                                    type: "spring",
-                                    stiffness: 260,
-                                    damping: 60
-                                }
+                                transition: { type: 'spring', stiffness: 260, damping: 60 },
                             }}
                             exit={{
                                 opacity: 0,
                                 y: -15,
                                 scale: 0.98,
-                                transition: {
-                                    duration: 0.5,
-                                    ease: "easeInOut"
-                                }
+                                transition: { duration: 0.5, ease: 'easeInOut' },
                             }}
                             className="md:hidden mt-2 rounded-b-lg p-4 backdrop-blur-lg shadow-lg bg-slate-900/85 border border-white/10"
                         >
                             <motion.div
-                                className="flex flex-col items-center gap-3"
+                                className="flex flex-col items-center gap-4"
                                 initial="hidden"
                                 animate="show"
                                 variants={{
-                                    hidden: { opacity: 0, y: 10 },
-                                    show: {
-                                        opacity: 1,
-                                        y: 0,
-                                        transition: { staggerChildren: 0.4 }
-                                    }
+                                    hidden: { opacity: 0 },
+                                    show: { opacity: 1, transition: { staggerChildren: 0.1 } },
                                 }}
                             >
-                                {[
-                                    { name: "Home", href: "/" },
-                                    { name: "About", href: "/about" },
-                                    { name: "Contact", href: "/contact" },
-                                    { name: "AiChat", href: "/chatbox" }
-                                ].map((link) => (
+                                {navLinks.map((link) => (
                                     <motion.div
                                         key={link.name}
                                         variants={{
@@ -140,7 +126,10 @@ export default function Navbar() {
                                     >
                                         <Link
                                             href={link.href}
-                                            className="text-white text-lg hover:text-cyan-300 transition transform hover:scale-105"
+                                            className={`text-lg transition duration-300 ${pathname === link.href
+                                                    ? 'text-cyan-300 font-medium'
+                                                    : 'text-white hover:text-cyan-300'
+                                                }`}
                                             onClick={toggleMenu}
                                         >
                                             {link.name}

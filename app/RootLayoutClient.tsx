@@ -1,58 +1,36 @@
 'use client';
 
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { motion } from 'framer-motion';
+import { Suspense } from 'react'; // ← add this
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Loading from './loading';
-import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import Loading from './loading'; // your loading component
 
 export default function RootLayoutClient({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        let isMounted = true;
-        setLoading(true);
-
-        const timer = setTimeout(() => {
-            if (isMounted) setLoading(false);
-        }, 3000); // Simulated 3-second delay
-
-        // Optional: Scroll to top on route change
-        window.scrollTo(0, 0);
-
-        return () => {
-            isMounted = false;
-            clearTimeout(timer);
-        };
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }, [pathname]);
 
     return (
-        <AnimatePresence mode="wait">
-            {loading ? (
-                <motion.div
-                    key="loading"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <Loading />
-                </motion.div>
-            ) : (
-                <motion.div
-                    key={pathname}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <Navbar />
-                    {children}
-                    <Footer />
-                </motion.div>
-            )}
-        </AnimatePresence>
+        <motion.div
+            key={pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            className="min-h-screen flex flex-col bg-slate-950 text-white"
+        >
+            <Navbar />
+
+            {/* Wrap children in Suspense */}
+            <Suspense fallback={<Loading />}>
+                <main className="flex-grow">{children}</main>
+            </Suspense>
+
+            <Footer />
+        </motion.div>
     );
 }
