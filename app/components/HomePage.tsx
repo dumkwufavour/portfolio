@@ -9,16 +9,16 @@ import React from 'react';
 export default function HomePage() {
   const cardData = [
     {
+      Icon: Database,
+      title: 'Data Analyst & Engineer',
+      desc: 'Designing automated pipelines, ETL processes, and analytics platforms delivering actionable insights.',
+      link: '/data',
+    },
+    {
       Icon: Code,
       title: 'Backend Software Engineer',
       desc: 'Building high-performance, scalable APIs and services with clean, maintainable architecture.',
       link: '/software',
-    },
-    {
-      Icon: Database,
-      title: 'Data Engineer & Analyst',
-      desc: 'Designing automated pipelines, ETL processes, and analytics platforms delivering actionable insights.',
-      link: '/data',
     },
     {
       Icon: Cloud,
@@ -35,13 +35,13 @@ export default function HomePage() {
   ];
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-slate-900 text-white px-6 py-24 flex flex-col items-center justify-center overflow-hidden">
+    <main className="relative min-h-screen bg-linear-to-br from-gray-950 via-gray-900 to-slate-900 text-white px-6 py-24 flex flex-col items-center justify-center overflow-hidden">
       {/* Subtle background grid */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_rgba(34,211,238,0.06)_1px,_transparent_1px)] bg-[length:32px_32px] pointer-events-none" />
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.06)_1px,transparent_1px)] bg-size-[32px_32px] pointer-events-none" />
 
       {/* Glow orbs - toned down opacity */}
-      <div className="absolute top-[-15%] left-[-15%] w-[400px] h-[400px] bg-cyan-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
-      <div className="absolute bottom-[-15%] right-[-15%] w-[400px] h-[400px] bg-teal-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
+      <div className="absolute top-[-15%] left-[-15%] w-100 h-100 bg-cyan-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
+      <div className="absolute bottom-[-15%] right-[-15%] w-100 h-100 bg-teal-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
 
       {/* Profile image - slightly larger, cleaner shadow */}
       <motion.div
@@ -64,7 +64,7 @@ export default function HomePage() {
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.215, 0.61, 0.355, 1] }}
-        className="text-5xl md:text-7xl font-extrabold text-center tracking-tight bg-gradient-to-r from-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent z-10"
+        className="text-5xl md:text-7xl font-extrabold text-center tracking-tight bg-linear-to-r from-cyan-300 via-teal-300 to-cyan-400 bg-clip-text text-transparent z-10"
       >
         Favour Dumkwu
       </motion.h1>
@@ -76,7 +76,7 @@ export default function HomePage() {
         transition={{ delay: 0.3, duration: 0.8 }}
         className="mt-4 text-xl md:text-2xl font-medium text-cyan-200/90 text-center max-w-2xl z-10"
       >
-        Data Engineer • Backend Developer • Cloud & Systems Architect
+        Data Science • Backend Developer • Cloud & Systems Architect
       </motion.p>
 
       {/* Intro paragraphs – staggered, clean */}
@@ -99,7 +99,7 @@ export default function HomePage() {
           }}
           className="text-lg md:text-xl leading-relaxed text-gray-200 font-medium"
         >
-          Building scalable backend systems, intelligent data pipelines, and cloud-native infrastructure that drive real business value and efficiency.
+          Building intelligent data pipelines, scalable analytics platforms, and cloud-native infrastructure that turn large-scale data into real-time insights and business value.
         </motion.p>
 
         <motion.p
@@ -109,7 +109,16 @@ export default function HomePage() {
           }}
           className="text-base md:text-lg leading-relaxed text-gray-300"
         >
-          Specializing in Python, Node.js/TypeScript, FastAPI, Docker, CI/CD, GCP/AWS, SQL/NoSQL, and ML integrations — I create reliable, high-throughput solutions for processing large-scale data and enabling real-time decisions.
+          Specializing in Python, SQL/NoSQL, Excel, LookerStudio, Colab, Google Sheet, Node.js/TypeScript, FastAPI, Docker, CI/CD, GCP/AWS, and ML integrations.
+        </motion.p>
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 30 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.215, 0.61, 0.355, 1] } },
+          }}
+          className="text-base md:text-lg leading-relaxed text-gray-300"
+        >
+          I create reliable, high-throughput solutions for processing large-scale data and enabling real-time decisions.
         </motion.p>
 
         <motion.p
@@ -119,7 +128,7 @@ export default function HomePage() {
           }}
           className="text-base md:text-lg leading-relaxed italic font-medium text-cyan-300/80 mt-4"
         >
-          Open to senior engineering roles, freelance projects, and strategic collaborations.
+          Open to Data roles, software engineering roles, freelance projects, and strategic collaborations.
         </motion.p>
       </motion.div>
 

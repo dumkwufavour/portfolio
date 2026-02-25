@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, cubicBezier } from 'framer-motion';
-import { FaLaptopCode, FaDatabase, FaCloud, FaRobot, FaCogs } from 'react-icons/fa';
+import { FaDatabase, FaRobot, FaLaptopCode, FaCloud, FaCogs } from 'react-icons/fa';
 import React from 'react';
 
 const easeOut = cubicBezier(0.215, 0.61, 0.355, 1);
@@ -38,17 +38,17 @@ const iconVariants = {
         transition: {
             duration: 0.7,
             ease: easeOut,
-            delay: i * 0.12 + 0.6, // delayed after text
+            delay: i * 0.12 + 0.6,
         },
     }),
 };
 
 export default function About() {
     const icons = [
-        { Icon: FaLaptopCode, label: 'Engineering' },
         { Icon: FaDatabase, label: 'Data' },
+        { Icon: FaRobot, label: 'AI & ML' },
+        { Icon: FaLaptopCode, label: 'Engineering' },
         { Icon: FaCloud, label: 'Cloud' },
-        { Icon: FaRobot, label: 'Automation' },
         { Icon: FaCogs, label: 'Systems' },
     ];
 
@@ -62,7 +62,7 @@ export default function About() {
                     transition={{ duration: 0.9, ease: [0.215, 0.61, 0.355, 1] }}
                     className="text-4xl md:text-5xl font-bold text-teal-400"
                 >
-                    About Me
+                    My Story
                 </motion.h2>
 
                 <motion.div
@@ -76,39 +76,38 @@ export default function About() {
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        I'm a Data Engineer and Software Systems Architect with 7+ years of hands-on experience designing automated pipelines, scalable backend solutions, and analytical platforms that transform complex data into measurable business and social outcomes.
+                        It all started with a simple fascination: how can hidden patterns in messy, real-world data tell stories that actually change things? Over the past 7+ years, that question has pulled me deep into the world of data analysis and engineering across FMCG brands, life-changing sustainability projects, healthcare missions, development initiatives, and EdTech communities right here in Nigeria and beyond.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        My data analysis and engineering skills have consistently driven significant improvements across diverse organizations in FMCG, sustainability, healthcare, development, and EdTech. By optimizing ETL processes, integrating APIs, refining databases, and building real-time monitoring systems with Python, SQL, Power BI, Looker Studio, MongoDB/PostgreSQL, and modern web tools (Next.js/TypeScript, Express.js, Flask), I've delivered efficiency gains, cost reductions, and revenue growth for high-stakes initiatives.
+                        I've spent countless nights cleaning, exploring, and modeling massive datasets, quarterly batches of 15k–35k survey responses, over 2.5 million transactions, logistics for thousands of tons of materials. The payoff? Turning raw chaos into clear, actionable clarity. I slashed data processing time by 65%, cut annual cloud costs by ₦4.2M with optimized schemas, reduced manual data gathering by 60% through smart ETL pipelines, improved survey response rates from 42% to 62% (saving significant fieldwork costs), and powered a 28% sales volume increase for a major consumer brand relaunch with precise insights.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        Key impacts include reducing data processing time by 65% on quarterly pipelines handling 15k–35k survey responses and 2.5M+ transactions (MCDS), cutting annual cloud costs by ₦4.2M through optimized MongoDB schemas, slashing manual data sourcing by 60% with custom web-scraping ETL pipelines (Circular Economy Innovation Partnership), boosting response rates from 42% to 62% and saving clients ₦18–25M per project in fieldwork costs (Ipsos Nigeria), and driving a 28% volume increase for PZ Cussons' Mamador brand relaunch through integrated consumer insights and analytics.
+                        Along the way, I've crafted dashboards that executives at global foundations, leading brands, and health organizations actually rely on. I've optimized supply chains handling 25,000+ metric tons with secure, blockchain-backed tracking. These aren't just stats, they've fueled initiatives worth over $7M annually and positively impacted 20,000+ households.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        These enhancements—from executive dashboards used by the Gates Foundation, PZ Cussons leadership, Guinness, Coca-Cola Foundation, and GAIN Health, to blockchain-enabled MERL systems optimizing logistics for 25,000+ metric tons of plastic—have supported projects worth over $7M in annual revenue and initiatives reaching 20,000+ households. My recent certifications in MLOps for Generative AI, Backend Engineering, and AWS cloud technologies further strengthen my ability to build intelligent, scalable, future-ready systems.
+                        Behind the scenes, my software engineering roots keep everything running smoothly: scalable backends, cloud-native infrastructure on GCP/AWS, Dockerized services, CI/CD flows, FastAPI, Next.js/TypeScript, and more. Data doesn't just sit there, it flows, it learns, it decides.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed font-medium text-teal-300/90 max-w-4xl mx-auto"
                     >
-                        Hi, I'm Favour Dumkwu — passionate about turning data into decisive advantage. Open to senior data engineering, backend development, AI integration, and cloud/DevOps roles, as well as impactful freelance and consulting opportunities.
+                        Hi, I'm Favour Dumkwu. I love turning hidden signals into decisive, AI-powered advantage, whether that's saving costs, lifting communities, or building the next intelligent system. If you're working on bold data, AI/ML, MLOps, backend, or cloud challenges, let's talk. I'm open to senior roles, impactful consulting, and collaborations that move the needle.
                     </motion.p>
                 </motion.div>
 
-                {/* Animated & Interactive Icons – appear after text */}
                 <motion.div
                     className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mt-16 justify-items-center"
                     initial="hidden"

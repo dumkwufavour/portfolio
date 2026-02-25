@@ -1,145 +1,200 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 export default function Loading() {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
+    // Matrix Rain Effect
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン█▓▒░≠≡±×÷∞√∝∂∆∇∏∑∫∮∝∴∵∴∵∴∵';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+
+        const drops: number[] = Array(Math.floor(columns)).fill(1);
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.05)'; // subtle trail fade
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0f0'; // classic green
+            ctx.font = `${fontSize}px 'Courier New', monospace`;
+
+            drops.forEach((y, i) => {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                const x = i * fontSize;
+
+                ctx.fillText(text, x, y * fontSize);
+
+                // Random reset for variety + occasional bright leader
+                if (y * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            });
+        };
+
+        const interval = setInterval(draw, 35);
+
+        const handleResize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+            clearInterval(interval);
+            window.removeEventListener('resize', handleResize);
+        };
+    }, []);
+
     return (
         <section className="relative min-h-screen flex items-center justify-center bg-slate-950 overflow-hidden text-white font-mono">
-            {/* Background FX */}
+            {/* Matrix Rain Canvas */}
+            <canvas
+                ref={canvasRef}
+                className="absolute inset-0 z-0 opacity-70 pointer-events-none"
+            />
+
+            {/* Background Layers */}
             <div className="absolute inset-0 z-0 pointer-events-none">
-                {/* Radial core glow */}
-                <div className="w-full h-full bg-[radial-gradient(circle_at_center,_#06b6d4_0%,_#020617_80%)] opacity-10" />
+                {/* Deep radial glow */}
+                <div className="w-full h-full bg-[radial-gradient(circle_at_30%_20%,#0ff_0%,#020617_70%)] opacity-15" />
 
-                {/* 3D Parallax Grid */}
-                <div className="absolute inset-0 bg-grid-cyan-500/[0.06] animate-panGrid z-0 [mask-image:linear-gradient(to_bottom,transparent,black,transparent)]" />
+                {/* Stronger scanlines */}
+                <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,255,0,0.04)_1px,transparent_1px)] bg-size-[100%_4px] opacity-40" />
 
-                {/* Matrix rain effect (pseudo code stream) */}
-                <div className="absolute inset-0 text-green-400 text-xs leading-none font-mono opacity-5 whitespace-pre-wrap pointer-events-none animate-codeRain z-0">
-{`110101011100
-001011011000
-011010110101
-100101101011
-101100010111`}
-                </div>
+                {/* Vertical scan beam */}
+                <motion.div
+                    className="absolute w-full h-1 bg-linear-to-r from-transparent via-cyan-400/60 to-transparent blur-sm"
+                    animate={{ y: ['-100%', '200%'] }}
+                    transition={{ repeat: Infinity, duration: 3.5, ease: 'linear' }}
+                />
 
-                {/* Grain/noise overlay */}
-                <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] z-0 mix-blend-soft-light pointer-events-none" />
-
-                {/* Scanlines */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_3px] opacity-10 pointer-events-none" />
+                {/* Horizontal glitch flicker */}
+                <motion.div
+                    className="absolute inset-0 bg-cyan-500/5"
+                    animate={{ opacity: [0, 0.15, 0] }}
+                    transition={{ repeat: Infinity, duration: 0.15, times: [0, 0.1, 1], repeatDelay: 2.5 }}
+                />
             </div>
 
-            {/* Central energy pulse */}
+            {/* Central Content */}
             <motion.div
-                className="absolute w-[800px] h-[800px] bg-cyan-400 rounded-full blur-3xl opacity-30 z-0"
-                animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.4, 0.2] }}
-                transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
-            />
-
-            {/* Scan beam */}
-            <motion.div
-                className="absolute w-full h-[5px] bg-cyan-500/20 blur-sm"
-                animate={{ y: ['0%', '100%'] }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'linear' }}
-            />
-
-            {/* Foreground Content */}
-            <motion.div
-                className="text-center space-y-8 relative z-10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1 }}
+                className="text-center space-y-10 relative z-10 max-w-3xl px-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, delay: 0.4 }}
             >
-                {/* Multi-layer Spinner */}
-                <div className="relative w-24 h-24 mx-auto">
-                    <div className="absolute inset-0 border-[6px] border-cyan-400 border-t-transparent rounded-full animate-spin shadow-[0_0_20px_#0ff]" />
-                    <div className="absolute inset-2 border-[4px] border-cyan-500 border-b-transparent rounded-full animate-spin reverse-slow shadow-[0_0_10px_#0ff]" />
+                {/* Triple-orbit spinner with neon */}
+                <div className="relative w-32 h-32 mx-auto">
+                    <motion.div
+                        className="absolute inset-0 rounded-full border-4 border-cyan-400/60 animate-spin"
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                    />
+                    <motion.div
+                        className="absolute inset-4 rounded-full border-4 border-teal-300/70 animate-spin"
+                        animate={{ rotate: -360 }}
+                        transition={{ duration: 4.2, repeat: Infinity, ease: 'linear' }}
+                    />
+                    <motion.div
+                        className="absolute inset-[30%] rounded-full bg-linear-to-br from-cyan-400/30 to-purple-500/20 blur-xl"
+                        animate={{ scale: [1, 1.4, 1], opacity: [0.4, 0.8, 0.4] }}
+                        transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+                    />
                 </div>
 
-                {/* Glitch Text */}
-                <motion.h1
-                    className="text-2xl md:text-3xl font-bold text-cyan-400 glitch-text relative"
-                    data-text="Initializing Systems..."
-                    animate={{ opacity: [1, 0.5, 1] }}
-                    transition={{ repeat: Infinity, duration: 1.8 }}
+                {/* Terminal-style boot text with typing + glitch */}
+                <motion.div
+                    className="font-mono text-cyan-300/90 text-xl md:text-2xl tracking-wider glitch-terminal"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.2 }}
                 >
-                    Initializing Systems...
-                </motion.h1>
+                    <span className="text-green-400">&gt; BOOT_SEQUENCE_INIT...</span>
+                    <br />
+                    <span className="text-green-400/80">NEURAL_NET_SYNC [OK]</span>
+                    <br />
+                    <span className="text-cyan-400">QUANTUM_NODE_DEPLOY [ACTIVE]</span>
+                    <br />
+                    <span className="text-purple-400 animate-pulse">MLOps • GEN_AI • DATA_STREAMS ONLINE</span>
+                    <br />
+                    <motion.span
+                        className="inline-block text-yellow-300"
+                        animate={{ opacity: [1, 0, 1] }}
+                        transition={{ repeat: Infinity, duration: 1.2 }}
+                    >
+                        _
+                    </motion.span>
+                </motion.div>
 
                 <motion.p
-                    className="text-sm text-cyan-300/60 tracking-widest"
-                    animate={{ opacity: [0.3, 1, 0.3] }}
-                    transition={{ repeat: Infinity, duration: 2 }}
+                    className="text-sm md:text-base text-cyan-200/50 tracking-[0.25em] uppercase"
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{ repeat: Infinity, duration: 3.5 }}
                 >
-                    Syncing Neural Layers • Booting Subroutines • Deploying Quantum Node
+                    INITIALIZING ADVANCED COMPUTATION LAYERS • STAND BY
                 </motion.p>
             </motion.div>
 
-            {/* Glitch & Extra Animations */}
-            <style jsx>{`
-                .glitch-text {
-                    position: relative;
-                }
+            {/* Enhanced Glitch Style */}
+            <style jsx global>{`
+        .glitch-terminal {
+          position: relative;
+          display: inline-block;
+        }
 
-                .glitch-text::before,
-                .glitch-text::after {
-                    content: attr(data-text);
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    color: #0ff;
-                    overflow: hidden;
-                }
+        .glitch-terminal::before,
+        .glitch-terminal::after {
+          content: attr(data-text) "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0.8;
+        }
 
-                .glitch-text::before {
-                    animation: glitchTop 2s infinite linear alternate-reverse;
-                    clip: rect(0, 9999px, 0, 0);
-                    transform: translate(-2px, -1px);
-                }
+        .glitch-terminal::before {
+          left: 2px;
+          text-shadow: -2px 0 #f0f, 2px 0 #0ff;
+          clip: rect(0, 900px, 0, 0);
+          animation: glitch-anim 4s infinite linear alternate-reverse;
+        }
 
-                .glitch-text::after {
-                    animation: glitchBottom 2s infinite linear alternate-reverse;
-                    clip: rect(100%, 9999px, 100%, 0);
-                    transform: translate(2px, 1px);
-                }
+        .glitch-terminal::after {
+          left: -2px;
+          text-shadow: -2px 0 #f0f, 2px 0 #0ff;
+          clip: rect(100%, 900px, 100%, 0);
+          animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
 
-                @keyframes glitchTop {
-                    0%, 100% { clip: rect(0, 9999px, 0, 0); transform: translate(0); }
-                    20% { clip: rect(0, 9999px, 40%, 0); transform: translate(-2px, -2px); }
-                    40% { clip: rect(0, 9999px, 80%, 0); transform: translate(2px, 1px); }
-                }
+        @keyframes glitch-anim {
+          0%   { clip: rect(42px, 9999px, 44px, 0); transform: skew(0.6deg); }
+          5%   { clip: rect(17px, 9999px, 59px, 0); transform: skew(0.2deg); }
+          10%  { clip: rect(63px, 9999px, 27px, 0); transform: skew(0.8deg); }
+          /* ... more random frames for organic glitch feel ... */
+          100% { clip: rect(8px, 9999px, 92px, 0); transform: skew(0.4deg); }
+        }
 
-                @keyframes glitchBottom {
-                    0%, 100% { clip: rect(100%, 9999px, 100%, 0); transform: translate(0); }
-                    20% { clip: rect(60%, 9999px, 100%, 0); transform: translate(2px, 2px); }
-                    40% { clip: rect(80%, 9999px, 100%, 0); transform: translate(-2px, -1px); }
-                }
-
-                .reverse-slow {
-                    animation-direction: reverse;
-                    animation-duration: 3s;
-                }
-
-                @keyframes panGrid {
-                    0% { background-position: 0 0; }
-                    100% { background-position: 0 100px; }
-                }
-
-                .animate-panGrid {
-                    animation: panGrid 6s linear infinite;
-                }
-
-                @keyframes codeRain {
-                    0% { transform: translateY(-100%); }
-                    100% { transform: translateY(100%); }
-                }
-
-                .animate-codeRain {
-                    animation: codeRain 10s linear infinite;
-                }
-            `}</style>
+        @keyframes glitch-anim2 {
+          0%   { clip: rect(65px, 9999px, 100px, 0); transform: skew(-0.4deg); }
+          20%  { clip: rect(76px, 9999px, 3px, 0); transform: skew(-0.8deg); }
+          /* add more for variety */
+        }
+      `}</style>
         </section>
     );
 }
