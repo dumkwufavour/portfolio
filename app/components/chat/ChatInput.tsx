@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCw, Send } from "lucide-react";
-import { RefObject } from "react";
+import { RefObject, KeyboardEvent } from "react";
 
 interface Props {
     input: string;
@@ -9,7 +9,7 @@ interface Props {
     isLoading: boolean;
     onSend: () => void;
     onRegenerate: () => void;
-    inputRef: RefObject<HTMLInputElement | null>;
+    inputRef: RefObject<HTMLTextAreaElement | null>;
     hasMessages: boolean;
 }
 
@@ -22,14 +22,35 @@ export default function ChatInput({
     inputRef,
     hasMessages,
 }: Props) {
+    const isMobile =
+        typeof window !== "undefined" &&
+        /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+        if (isLoading) return;
+
+        // On mobile: Enter always creates new line
+        if (isMobile) return;
+
+        // Desktop behavior
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            if (input.trim()) {
+                onSend();
+            }
+        }
+    };
+
     return (
         <div className="border-t p-4 bg-white dark:bg-slate-900">
             <form
                 onSubmit={(e) => {
                     e.preventDefault();
-                    onSend();
+                    if (input.trim()) {
+                        onSend();
+                    }
                 }}
-                className="flex gap-3"
+                className="flex gap-3 items-end"
             >
                 {hasMessages && (
                     <button
@@ -42,19 +63,21 @@ export default function ChatInput({
                     </button>
                 )}
 
-                <input
+                <textarea
                     ref={inputRef}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    rows={1}
                     placeholder="Ask about Favour's experience..."
-                    className="flex-1 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm shadow-inner"
                     disabled={isLoading}
+                    className="flex-1 resize-none px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm shadow-inner"
                 />
 
                 <button
                     type="submit"
                     disabled={isLoading || !input.trim()}
-                    className="px-6 py-3 rounded-xl font-medium bg-linear-to-r from-blue-200 to-blue-700 text-white shadow-md hover:from-blue-700 hover:to-blue-200 disabled:opacity-50 transition-all flex items-center gap-2 hover:cursor-pointer"
+                    className="px-6 py-3 rounded-xl font-medium bg-linear-to-r from-blue-500 to-blue-700 text-white shadow-md hover:opacity-90 disabled:opacity-50 transition-all flex items-center gap-2 hover:cursor-pointer"
                 >
                     <Send className="w-4 h-4" />
                     Send

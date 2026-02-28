@@ -16,7 +16,7 @@ export default function ChatBox() {
     const [providerInfo, setProviderInfo] = useState<{ provider?: string; model?: string }>({});
 
     const endRef = useRef<HTMLDivElement>(null);
-    const inputRef = useRef<HTMLInputElement>(null);
+    const inputRef = useRef<HTMLTextAreaElement>(null);
 
     // Scroll to bottom
     useEffect(() => {
