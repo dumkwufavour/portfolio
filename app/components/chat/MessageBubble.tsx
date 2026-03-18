@@ -54,7 +54,7 @@ export default function MessageBubble({
                     )}
 
                     {/* Message Body */}
-                    <div className="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">
+                    <div className="whitespace-break-spaces text-sm sm:text-base leading-relaxed">
                         {isUser ? (
                             <div>{message.content}</div>
                         ) : (
@@ -71,7 +71,7 @@ export default function MessageBubble({
                     <button
                         onClick={handleCopy}
                         aria-label="Copy message content"
-                        className={`absolute top-2 right-2 z-20 p-2 rounded-lg bg-slate-800/80 dark:bg-slate-700/80 hover:bg-slate-700 dark:hover:bg-slate-600 text-slate-300 hover:text-white transition-opacity duration-200 opacity-60 sm:opacity-0 group-hover/message:opacity-100 active:scale-95`}
+                        className={`absolute top-2 right-2 z-20 p-2 rounded-lg bg-slate-800/80 dark:bg-slate-700/80 hover:cursor-pointer hover:bg-slate-700 dark:hover:bg-slate-600 text-slate-300 hover:text-white transition-opacity duration-200 opacity-60 sm:opacity-0 group-hover/message:opacity-100 active:scale-95`}
                     >
                         <Copy className="w-4 h-4" />
                     </button>

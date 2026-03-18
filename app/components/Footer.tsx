@@ -18,19 +18,19 @@ export default function Footer() {
                         <p className="text-sm text-slate-400">Get in touch</p>
 
                         <div className="space-y-2">
-                            <a
+                            <Link
                                 href="mailto:favourson71@gmail.com"
                                 className="block text-lg text-white hover:text-cyan-400 transition-colors duration-300"
                             >
                                 favourson71@gmail.com
-                            </a>
+                            </Link>
 
-                            <a
+                            {/* <Link
                                 href="tel:+2349132728654"
                                 className="block text-lg text-white hover:text-cyan-400 transition-colors duration-300"
                             >
                                 +234 913 272 8654
-                            </a>
+                            </Link> */}
                         </div>
                     </div>
 
@@ -66,7 +66,7 @@ export default function Footer() {
                             <FaXTwitter />
                         </Link>
 
-                        <Link
+                        {/* <Link
                             href="https://wa.me/2349132728654"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -74,14 +74,14 @@ export default function Footer() {
                             aria-label="WhatsApp"
                         >
                             <FaWhatsapp />
-                        </Link>
+                        </Link> */}
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
                 <div className="mt-16 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
                     <p>
-                        &copy; {currentYear} Favour Isioma Dumkwu.
+                        &copy; {currentYear} Favour Dumkwu.
                     </p>
 
                     {/* <p className="flex items-center gap-1.5">
