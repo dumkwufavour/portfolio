@@ -2,6 +2,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { buildContext } from "@/lib/buildContext";
+import { sendDiscord } from "@/lib/discord";
+import { log } from "@/lib/logger";
 
 // Round-robin tracking
 let lastSuccessfulProviderIndex = -1;
@@ -34,15 +36,13 @@ function isRateLimited(providerName: string): boolean {
         return false;
     }
 
-    if (state.count >= limit.rpm) {
-        return true;
-    }
+    if (state.count >= limit.rpm) return true;
 
     state.count++;
     return false;
 }
 
-// Providers list (same as before)
+// Providers
 const providers = [
     {
         name: "Groq",
@@ -79,6 +79,8 @@ const providers = [
 ];
 
 export async function POST(req: NextRequest) {
+    const requestId = crypto.randomUUID();
+
     try {
         const { messages } = await req.json();
         const dynamicContext = await buildContext();
@@ -113,11 +115,11 @@ Key guidelines:
 - End responses to visitors with: "Would that be all? Feel free to ask if you want to know more about My Boss's work or how he can help with your project"
 - Tone: Professional yet warm, confident, approachable, and proudly loyal to My Boss.
 
-You are not My Boss — you are his trusted AI assistant.`; // your full prompt
+You are not My Boss — you are his trusted AI assistant.`;
 
         let attemptCount = 0;
         let currentIndex = (lastSuccessfulProviderIndex + 1) % providers.length;
-
+        const attempts: any[] = [];
         let lastError: any = null;
 
         while (attemptCount < providers.length) {
@@ -125,13 +127,19 @@ You are not My Boss — you are his trusted AI assistant.`; // your full prompt
             attemptCount++;
 
             if (isRateLimited(provider.name)) {
-                console.log(`[Rate Limit] Skipping ${provider.name}`);
+                const rateLimitInfo = { requestId, provider: provider.name, attempt: attemptCount };
+                log({ level: "WARN", message: "Provider rate-limited, skipping", meta: rateLimitInfo });
+                await sendDiscord(`⚠️ Rate-limited:\n\`\`\`json\n${JSON.stringify(rateLimitInfo, null, 2)}\n\`\`\``);
                 currentIndex = (currentIndex + 1) % providers.length;
                 continue;
             }
 
+            const start = Date.now();
+
             try {
-                console.log(`[Chat] Trying ${provider.name} (${provider.model})`);
+                const tryInfo = { requestId, provider: provider.name, model: provider.model, attempt: attemptCount };
+                log({ level: "INFO", message: "Trying provider", meta: tryInfo });
+                await sendDiscord(`💬 Trying provider:\n\`\`\`json\n${JSON.stringify(tryInfo, null, 2)}\n\`\`\``);
 
                 const stream = await provider.client.chat.completions.create({
                     model: provider.model,
@@ -139,6 +147,12 @@ You are not My Boss — you are his trusted AI assistant.`; // your full prompt
                     temperature: 0.7,
                     messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
                 });
+
+                const duration = Date.now() - start;
+                const successInfo = { ...tryInfo, duration };
+
+                log({ level: "INFO", message: "Provider succeeded", meta: successInfo });
+                await sendDiscord(`✅ Provider succeeded:\n\`\`\`json\n${JSON.stringify(successInfo, null, 2)}\n\`\`\``);
 
                 lastSuccessfulProviderIndex = currentIndex;
 
@@ -167,18 +181,32 @@ You are not My Boss — you are his trusted AI assistant.`; // your full prompt
                     },
                 });
             } catch (err: any) {
-                console.error(`[Chat] ${provider.name} failed:`, err.message);
+                const duration = Date.now() - start;
+                const failInfo = { requestId, provider: provider.name, model: provider.model, attempt: attemptCount, duration, error: err.message };
+                log({ level: "ERROR", message: "Provider failed", meta: failInfo });
+                attempts.push(failInfo);
+                await sendDiscord(`❌ Provider failed:\n\`\`\`json\n${JSON.stringify(failInfo, null, 2)}\n\`\`\``);
                 lastError = err;
                 currentIndex = (currentIndex + 1) % providers.length;
             }
         }
 
+        // All providers failed
+        const lastUserMessage = messages[messages.length - 1]?.content;
+        const failureSummary = { requestId, lastUserMessage, attempts, time: new Date().toISOString() };
+
+        log({ level: "ERROR", message: "All providers failed", meta: failureSummary });
+        await sendDiscord(`❌ AI SYSTEM FAILURE:\n\`\`\`json\n${JSON.stringify(failureSummary, null, 2)}\n\`\`\``);
+
         return NextResponse.json(
             { error: "All available AI providers are currently limited or unavailable." },
             { status: 503 }
         );
-    } catch (error) {
-        console.error("Chat API error:", error);
+    } catch (error: any) {
+        const errorInfo = { requestId, error: error.message };
+        log({ level: "ERROR", message: "Internal server error", meta: errorInfo });
+        await sendDiscord(`❌ Internal server error:\n\`\`\`json\n${JSON.stringify(errorInfo, null, 2)}\n\`\`\``);
+
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
     }
 }
