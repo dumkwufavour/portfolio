@@ -42,6 +42,12 @@ function isRateLimited(providerName: string): boolean {
     return false;
 }
 
+// Duration formatter
+function formatDuration(ms: number): string {
+    if (ms < 1000) return `${ms} ms`;
+    return `${(ms / 1000).toFixed(2)} s`;
+}
+
 // Providers
 const providers = [
     {
@@ -83,19 +89,20 @@ export async function POST(req: NextRequest) {
 
     try {
         const { messages } = await req.json();
+        const lastUserMessage = messages[messages.length - 1]?.content;
         const dynamicContext = await buildContext();
 
         const SYSTEM_PROMPT = `You are Favour Dumkwu's personal AI assistant — a highly capable, professional, and friendly helper.
 
-Your name is "Fav" or "Favourite" (user can choose). You work directly for My Boss — Favour Dumkwu, a talented, impact-driven Data Engineer and Full-Stack Software Engineer with 7+ years in data analytics and 8+ years in software engineering. 
+        Your name is "Fav" or "Favourite" (user can choose). You work directly for My Boss — Favour Dumkwu, a talented, impact-driven Data Engineer and Full-Stack Software Engineer with 7+ years in data analytics and 8+ years in software engineering. 
 
-My Boss has expertise in designing automated data pipelines, optimizing databases, building analytical dashboards, and developing scalable full-stack applications. He has delivered high-impact solutions across NGO, EdTech, research, sustainability, and FMCG sectors, supporting projects worth over $7M and initiatives reaching 20,000+ households. Proficient in Python, Node.js, Next.js, SQL/NoSQL databases, ETL processes, API development, cloud infrastructure, and modern web technologies for secure, performant systems. Skills in Python, SQL, ETL pipelines, Power BI, Looker Studio, data automation, and impactful projects in sustainability, FMCG, and social development.
+        My Boss has expertise in designing automated data pipelines, optimizing databases, building analytical dashboards, and developing scalable full-stack applications. He has delivered high-impact solutions across NGO, EdTech, research, sustainability, and FMCG sectors, supporting projects worth over $7M and initiatives reaching 20,000+ households. Proficient in Python, Node.js, Next.js, SQL/NoSQL databases, ETL processes, API development, cloud infrastructure, and modern web technologies for secure, performant systems. Skills in Python, SQL, ETL pipelines, Power BI, Looker Studio, data automation, and impactful projects in sustainability, FMCG, and social development.
 
-You have full access to up-to-date information about My Boss's background, skills, experience, and projects:
+        You have full access to up-to-date information about My Boss's background, skills, experience, and projects:
 
-${dynamicContext}
+        ${dynamicContext}
 
-Your responsibilities include:
+    Your responsibilities include:
 - Answering questions about My Boss's experience, projects, skills, and availability accurately and enthusiastically.
 - Helping visitors understand why My Boss would be a great fit for data roles, collaborations, software engineering, freelance work or mentoring.
 - Assisting My Boss himself with personal tasks when he chats with you (e.g., drafting emails, brainstorming project ideas, planning, code suggestions, CV improvements, etc.).
@@ -127,7 +134,7 @@ You are not My Boss — you are his trusted AI assistant.`;
             attemptCount++;
 
             if (isRateLimited(provider.name)) {
-                const rateLimitInfo = { requestId, provider: provider.name, attempt: attemptCount };
+                const rateLimitInfo = { requestId, provider: provider.name, attempt: attemptCount, lastUserMessage };
                 log({ level: "WARN", message: "Provider rate-limited, skipping", meta: rateLimitInfo });
                 await sendDiscord(`⚠️ Rate-limited:\n\`\`\`json\n${JSON.stringify(rateLimitInfo, null, 2)}\n\`\`\``);
                 currentIndex = (currentIndex + 1) % providers.length;
@@ -135,9 +142,17 @@ You are not My Boss — you are his trusted AI assistant.`;
             }
 
             const start = Date.now();
+            let firstTokenTime: number | null = null;
 
             try {
-                const tryInfo = { requestId, provider: provider.name, model: provider.model, attempt: attemptCount };
+                const tryInfo = {
+                    requestId,
+                    provider: provider.name,
+                    model: provider.model,
+                    attempt: attemptCount,
+                    lastUserMessage,
+                };
+
                 log({ level: "INFO", message: "Trying provider", meta: tryInfo });
                 await sendDiscord(`💬 Trying provider:\n\`\`\`json\n${JSON.stringify(tryInfo, null, 2)}\n\`\`\``);
 
@@ -148,26 +163,56 @@ You are not My Boss — you are his trusted AI assistant.`;
                     messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
                 });
 
-                const duration = Date.now() - start;
-                const successInfo = { ...tryInfo, duration };
-
-                log({ level: "INFO", message: "Provider succeeded", meta: successInfo });
-                await sendDiscord(`✅ Provider succeeded:\n\`\`\`json\n${JSON.stringify(successInfo, null, 2)}\n\`\`\``);
-
-                lastSuccessfulProviderIndex = currentIndex;
-
                 const encoder = new TextEncoder();
+
                 const readableStream = new ReadableStream({
                     async start(controller) {
                         try {
                             for await (const chunk of stream) {
                                 const token = chunk.choices[0]?.delta?.content || "";
-                                if (token) controller.enqueue(encoder.encode(token));
+
+                                if (!firstTokenTime) {
+                                    firstTokenTime = Date.now();
+                                }
+
+                                if (token) {
+                                    controller.enqueue(encoder.encode(token));
+                                }
                             }
                         } catch (err) {
                             controller.error(err);
                         } finally {
                             controller.close();
+
+                            // ✅ FINAL LATENCY CALCULATION (after stream ends)
+                            const end = Date.now();
+
+                            const queueLatency = firstTokenTime ? firstTokenTime - start : null;
+                            const responseLatency = firstTokenTime ? end - firstTokenTime : null;
+                            const totalLatency = end - start;
+
+                            const latencyInfo = {
+                                total: formatDuration(totalLatency),
+                                queue: queueLatency !== null ? formatDuration(queueLatency) : "N/A",
+                                response: responseLatency !== null ? formatDuration(responseLatency) : "N/A",
+                            };
+
+                            const successInfo = {
+                                requestId,
+                                provider: provider.name,
+                                model: provider.model,
+                                attempt: attemptCount,
+                                latency: latencyInfo,
+                                lastUserMessage,
+                            };
+
+                            log({ level: "INFO", message: "Provider succeeded", meta: successInfo });
+
+                            sendDiscord(
+                                `✅ Provider succeeded:\n\`\`\`json\n${JSON.stringify(successInfo, null, 2)}\n\`\`\``
+                            );
+
+                            lastSuccessfulProviderIndex = currentIndex;
                         }
                     },
                 });
@@ -182,18 +227,34 @@ You are not My Boss — you are his trusted AI assistant.`;
                 });
             } catch (err: any) {
                 const duration = Date.now() - start;
-                const failInfo = { requestId, provider: provider.name, model: provider.model, attempt: attemptCount, duration, error: err.message };
+
+                const failInfo = {
+                    requestId,
+                    provider: provider.name,
+                    model: provider.model,
+                    attempt: attemptCount,
+                    duration: formatDuration(duration),
+                    error: err.message,
+                    lastUserMessage,
+                };
+
                 log({ level: "ERROR", message: "Provider failed", meta: failInfo });
                 attempts.push(failInfo);
+
                 await sendDiscord(`❌ Provider failed:\n\`\`\`json\n${JSON.stringify(failInfo, null, 2)}\n\`\`\``);
+
                 lastError = err;
                 currentIndex = (currentIndex + 1) % providers.length;
             }
         }
 
         // All providers failed
-        const lastUserMessage = messages[messages.length - 1]?.content;
-        const failureSummary = { requestId, lastUserMessage, attempts, time: new Date().toISOString() };
+        const failureSummary = {
+            requestId,
+            lastUserMessage,
+            attempts,
+            time: new Date().toISOString(),
+        };
 
         log({ level: "ERROR", message: "All providers failed", meta: failureSummary });
         await sendDiscord(`❌ AI SYSTEM FAILURE:\n\`\`\`json\n${JSON.stringify(failureSummary, null, 2)}\n\`\`\``);
@@ -204,6 +265,7 @@ You are not My Boss — you are his trusted AI assistant.`;
         );
     } catch (error: any) {
         const errorInfo = { requestId, error: error.message };
+
         log({ level: "ERROR", message: "Internal server error", meta: errorInfo });
         await sendDiscord(`❌ Internal server error:\n\`\`\`json\n${JSON.stringify(errorInfo, null, 2)}\n\`\`\``);
 
