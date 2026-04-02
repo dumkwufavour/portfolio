@@ -16,9 +16,6 @@ export default function ChatHeader() {
 
                 <div className="flex flex-col min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="font-semibold text-lg sm:text-xl tracking-tight text-white">
-                            Favour Dumkwu
-                        </h2>
                         <span className="text-xs px-2.5 py-1 bg-teal-500/10 text-teal-400 rounded-md font-medium whitespace-nowrap">
                             AI Assistant
                         </span>
