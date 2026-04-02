@@ -27,7 +27,7 @@ export default function RootLayoutClient({ children }: { children: React.ReactNo
 
             {/* Wrap children in Suspense */}
             <Suspense fallback={<Loading />}>
-                <main className="flex-grow">{children}</main>
+                <main className="grow">{children}</main>
             </Suspense>
 
             <Footer />

@@ -1,7 +1,7 @@
 'use client';
 
 import { backendProjects } from '@/utils/projectcard';
-import Card from './ui/Card';
+import Card from '../ui/Card';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';

@@ -5,6 +5,7 @@ import { Code, Database, Cloud, Server } from 'lucide-react'; // Replaced Settin
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import FeaturedAppearances from '../Featured_Appearances';
 
 export default function HomePage() {
   const cardData = [
@@ -76,7 +77,7 @@ export default function HomePage() {
         transition={{ delay: 0.3, duration: 0.8 }}
         className="mt-4 text-xl md:text-2xl font-medium text-cyan-200/90 text-center max-w-2xl z-10"
       >
-        Data Science • Backend Developer • Cloud & Systems Architect
+        Data Science • Software Engineering • Cloud & Systems Architect
       </motion.p>
 
       {/* Intro paragraphs – staggered, clean */}

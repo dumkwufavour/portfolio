@@ -52,7 +52,7 @@ export default function Navbar() {
                 }}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 rounded-4xl px-4 py-3 md:px-6 md:py-4
           ${showGlass
-                        ? 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-slate-900/100'
+                        ? 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-slate-900'
                         : 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-white/15'
                     }`}
             >

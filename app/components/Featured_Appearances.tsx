@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion'; // Assuming Framer Motion is installed/used elsewhere on your site
+import Link from 'next/link';
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -68,14 +69,14 @@ export default function FeaturedAppearances() {
                                 </p>
                                 {/* Optional: Add links if available */}
                                 <div className="mt-4 flex gap-4">
-                                    <a
+                                    <Link
                                         href="https://drive.google.com/file/d/1eeYsxhrl9AyD-T6jhPdrbf-AYYnzf7gD/view" // Or event page/LinkedIn post
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-teal-400 hover:text-teal-300 underline text-sm"
                                     >
                                         View Flyer
-                                    </a>
+                                    </Link>
                                     {/* Add more if you have event photos, video, or LinkedIn post */}
                                 </div>
                             </div>

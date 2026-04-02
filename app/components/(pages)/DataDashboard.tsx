@@ -21,7 +21,7 @@ export default function DataDashboard() {
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="text-4xl md:text-5xl font-bold text-center bg-gradient-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent"
+                    className="text-4xl md:text-5xl font-bold text-center bg-linear-to-r from-cyan-400 to-teal-400 bg-clip-text text-transparent"
                 >
                     Data Dashboards
                 </motion.h1>
@@ -61,7 +61,7 @@ export default function DataDashboard() {
 
                                 <p className="text-cyan-100/70">{dataProjects.desc}</p>
 
-                                <div className="aspect-[9/16] md:aspect-[16/9] rounded-lg overflow-hidden border border-cyan-700">
+                                <div className="aspect-9/16 md:aspect-video rounded-lg overflow-hidden border border-cyan-700">
                                     <iframe
                                         src={dataProjects.url}
                                         className="w-full h-full"

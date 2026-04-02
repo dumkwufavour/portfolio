@@ -45,15 +45,15 @@ const iconVariants = {
 
 export default function About() {
     const icons = [
-        { Icon: FaDatabase, label: 'Data' },
-        { Icon: FaRobot, label: 'AI & ML' },
-        { Icon: FaLaptopCode, label: 'Engineering' },
-        { Icon: FaCloud, label: 'Cloud' },
-        { Icon: FaCogs, label: 'Systems' },
+        { Icon: FaDatabase, label: 'Data Engineering' },
+        { Icon: FaRobot, label: 'AI & Automation' },
+        { Icon: FaLaptopCode, label: 'Software Engineering' },
+        { Icon: FaCloud, label: 'Cloud & DevOps' },
+        { Icon: FaCogs, label: 'Systems Integration' },
     ];
 
     return (
-        <section className="bg-grid-animate bg-slate-950 text-white py-20 px-6">
+        <section className="bg-slate-950 text-white py-20 px-6">
             <div className="max-w-5xl mx-auto text-center space-y-10">
                 <motion.h2
                     initial={{ opacity: 0, y: -40 }}
@@ -70,44 +70,55 @@ export default function About() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
-                    className="space-y-7"
+                    className="space-y-8"
                 >
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        It all started with a simple fascination: how can hidden patterns in messy, real-world data tell stories that actually change things? Over the past 7+ years, that question has pulled me deep into the world of data analysis and engineering across FMCG brands, life-changing sustainability projects, healthcare missions, development initiatives, and EdTech communities right here in Nigeria and beyond.
+                        It started with Mechatronics Engineering, learning how sensors, actuators, and code come together to make machines intelligent.
+                        That systems-thinking mindset eventually led me to data. I became obsessed with one question:
+                        <span className="text-teal-300">How can we turn messy, real-world data into stories that drive real change?</span>
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        I've spent countless nights cleaning, exploring, and modeling massive datasets, quarterly batches of 15k–35k survey responses, over 2.5 million transactions, logistics for thousands of tons of materials. The payoff? Turning raw chaos into clear, actionable clarity. I slashed data processing time by 65%, cut annual cloud costs by ₦4.2M with optimized schemas, reduced manual data gathering by 60% through smart ETL pipelines, improved survey response rates from 42% to 62% (saving significant fieldwork costs), and powered a 28% sales volume increase for a major consumer brand relaunch with precise insights.
+                        Over the past 7+ years in Nigeria and beyond, I&apos;ve worked across FMCG, sustainability, and EdTech.
+                        I&apos;ve cleaned and analyzed massive datasets, from 15k–35k quarterly survey responses to over 2.5 million transactions and logistics for thousands of tons of materials.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        Along the way, I've crafted dashboards that executives at global foundations, leading brands, and health organizations actually rely on. I've optimized supply chains handling 25,000+ metric tons with secure, blockchain-backed tracking. These aren't just stats, they've fueled initiatives worth over $7M annually and positively impacted 20,000+ households.
+                        The results speak for themselves: I reduced data processing time by <span className="text-emerald-400 font-medium">65%</span>,
+                        cut annual cloud costs by <span className="text-emerald-400 font-medium">₦4.2M</span>, automated manual processes to save 60% in fieldwork costs,
+                        boosted survey response rates from 42% to 62%, and delivered insights that helped drive a <span className="text-emerald-400 font-medium">28% sales increase</span> for a major brand relaunch.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed text-gray-300 max-w-4xl mx-auto"
                     >
-                        Behind the scenes, my software engineering roots keep everything running smoothly: scalable backends, cloud-native infrastructure on GCP/AWS, Dockerized services, CI/CD flows, FastAPI, Next.js/TypeScript, and more. Data doesn't just sit there, it flows, it learns, it decides.
+                        Today, I build end-to-end solutions, robust ETL pipelines with Airflow, scalable backends with FastAPI and Node.js,
+                        cloud-native infrastructure on GCP/AWS, real-time dashboards, and intelligent automation systems.
+                        My mechatronics roots still shape how I approach every project: making complex systems reliable, integrated, and impactful.
                     </motion.p>
 
                     <motion.p
                         variants={textVariants}
                         className="text-lg md:text-xl leading-relaxed font-medium text-teal-300/90 max-w-4xl mx-auto"
                     >
-                        Hi, I'm Favour Dumkwu. I love turning hidden signals into decisive, AI-powered advantage, whether that's saving costs, lifting communities, or building the next intelligent system. If you're working on bold data, AI/ML, MLOps, backend, or cloud challenges, let's talk. I'm open to senior roles, impactful consulting, and collaborations that move the needle.
+                        Hi, I&apos;m Favour Dumkwu.
+                        I love turning hidden signals in data into decisive, AI-powered advantage, whether it&apos;s saving costs, optimizing supply chains,
+                        or building tools that improve lives across Africa.
+                        I&apos;m currently open to senior roles, impactful consulting, and collaborations in data engineering, MLOps, backend systems, and cloud architecture.
                     </motion.p>
                 </motion.div>
 
+                {/* Updated icon labels for better clarity */}
                 <motion.div
                     className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mt-16 justify-items-center"
                     initial="hidden"
@@ -126,7 +137,7 @@ export default function About() {
                             }}
                             className="flex flex-col items-center text-center bg-slate-900/60 backdrop-blur-sm rounded-xl p-5 shadow-lg border border-slate-800/50 hover:border-teal-500/40 transition-all duration-300 cursor-pointer"
                         >
-                            <Icon className="text-teal-400 text-5xl mb-3 drop-shadow-md group-hover:text-white transition-colors duration-300" />
+                            <Icon className="text-teal-400 text-5xl mb-3 drop-shadow-md" />
                             <span className="text-sm font-medium text-gray-300 tracking-wide">{label}</span>
                         </motion.div>
                     ))}

@@ -4,7 +4,7 @@ import "./globals.css";
 import RootLayoutClient from "./RootLayoutClient";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import StructuredData from "./components/StructuredData";
+import StructuredData from "./components/(pages)/StructuredData";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -1,5 +1,5 @@
 import React from 'react'
-import FrontendPage from '@/app/components/FrontendPage';
+import FrontendPage from '@/app/components/(pages)/FrontendPage';
 
 export default function page() {
   return (

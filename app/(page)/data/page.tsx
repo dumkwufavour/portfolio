@@ -1,6 +1,6 @@
 // app/data/page.tsx
 import type { Metadata } from "next";
-import DataPage from "../../components/DataPage";
+import DataPage from "../../components/(pages)/DataPage";
 import { dataProjects } from "@/utils/datacards";
 import { generatePageMetadata } from "@/utils/seo";
 
