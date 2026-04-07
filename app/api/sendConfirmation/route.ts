@@ -29,7 +29,8 @@ export async function POST(req: Request) {
                     <p>I have received your message and will review it carefully. You can expect a response from me as soon as possible, typically within 1–2 business days.</p>
                     
                     <p>Best regards,<br>
-                    <strong>Favour Dumkwu</strong></p>
+                    <strong>Favour Dumkwu</strong><br/></p>
+                    <p>https://favourdumkwu.com</p>
                 </div>
             `,
         });

@@ -12,20 +12,22 @@ import Link from 'next/link';
 export default function ContactPage() {
     const formRef = useRef<HTMLFormElement>(null);
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+
         setStatus('sending');
+        setErrorMessage(null);
 
         const form = formRef.current!;
         const user_name = form['user_name'].value;
         const user_email = form['user_email'].value;
         const message = form['message'].value;
 
-        //Get reCAPTCHA token
-        const token = await grecaptcha.execute(process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!, { action: 'submit' });
-
         try {
+            console.log('Sending request to /api/sendEmail');
+
             const resSend = await fetch('/api/sendEmail', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -38,14 +40,24 @@ export default function ContactPage() {
                 body: JSON.stringify({ user_name, user_email }),
             });
 
+            const sendData = await resSend.json();
+            const confirmData = await resConfirm.json();
+
             if (resSend.ok && resConfirm.ok) {
                 setStatus('sent');
                 form.reset();
             } else {
                 setStatus('error');
+                setErrorMessage(
+                    sendData.error ||
+                    confirmData.error ||
+                    'Something went wrong. Please try again.'
+                );
             }
-        } catch {
+        } catch (err) {
+            console.error('Fetch error:', err);
             setStatus('error');
+            setErrorMessage('Network error. Please try again.');
         }
     };
 
@@ -71,7 +83,7 @@ export default function ContactPage() {
                     className="space-y-6 bg-slate-900 p-6 rounded-xl shadow-lg"
                 >
                     <div>
-                        <label className="block mb-2 text-sm text-gray-400">Your Name</label>
+                        <label className="block mb-2 text-sm text-gray-400">Your Name*</label>
                         <input
                             type="text"
                             name="user_name"
@@ -81,7 +93,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                        <label className="block mb-2 text-sm text-gray-400">Your Email</label>
+                        <label className="block mb-2 text-sm text-gray-400">Your Email*</label>
                         <input
                             type="email"
                             name="user_email"
@@ -91,7 +103,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                        <label className="block mb-2 text-sm text-gray-400">Message / Feedback</label>
+                        <label className="block mb-2 text-sm text-gray-400">Message / Feedback*</label>
                         <textarea
                             name="message"
                             rows={5}
@@ -139,3 +151,7 @@ export default function ContactPage() {
         </section>
     );
 }
+function setErrorMessage(arg0: null) {
+    throw new Error('Function not implemented.');
+}
+
