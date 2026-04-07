@@ -1,37 +1,68 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useNotification } from "@/hooks/useNotification";
-import { NOTIFICATION } from "@/lib/notification";
+import { motion, AnimatePresence } from "framer-motion";
+import { useNotificationQueue } from "@/hooks/useNotification";
+import { useRef } from "react";
 
 export default function NotificationBanner() {
-    const { show, close } = useNotification();
+    const { current, goNext } = useNotificationQueue();
+    const startX = useRef(0);
 
-    if (!show) return null;
+    const handleTouchStart = (e: React.TouchEvent) => {
+        startX.current = e.touches[0].clientX;
+    };
+
+    const handleTouchEnd = (e: React.TouchEvent) => {
+        const endX = e.changedTouches[0].clientX;
+
+        const diff = startX.current - endX;
+
+        // 👈 swipe left threshold
+        if (diff > 60) {
+            goNext();
+        }
+    };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] sm:w-auto"
-        >
-            <div className="bg-slate-900 border border-teal-500 text-white px-4 sm:px-5 py-3 rounded-xl shadow-lg flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-
-                {/* Message */}
-                <p className="text-sm leading-snug text-center sm:text-left">
-                    {NOTIFICATION.message}
-                </p>
-
-                {/* Close button */}
-                <button
-                    onClick={close}
-                    className="self-end sm:self-auto text-gray-400 hover:text-white text-sm hover:cursor-pointer px-2 py-1"
-                    aria-label="Close notification"
+        <AnimatePresence>
+            {current && (
+                <motion.div
+                    key={current.id}
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] sm:w-auto"
                 >
-                    ✕
-                </button>
+                    <div
+                        onTouchStart={handleTouchStart}
+                        onTouchEnd={handleTouchEnd}
+                        className="bg-slate-900 border border-teal-500 text-white px-4 py-3 rounded-xl shadow-lg flex items-center justify-between gap-4"
+                    >
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full">
 
-            </div>
-        </motion.div>
+                            <p className="text-sm text-center sm:text-left">
+                                {current.message}
+                            </p>
+
+                            {current.action && (
+                                <a
+                                    href={current.action.href}
+                                    className="w-full sm:w-auto text-center text-sm px-4 py-2 rounded-md bg-teal-600 hover:bg-teal-500 transition">
+                                    {current.action.label}
+                                </a>
+                            )}
+
+                        </div>
+
+                        <button
+                            onClick={goNext}
+                            className="text-gray-400 hover:text-white text-sm px-2"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                </motion.div>
+            )}
+        </AnimatePresence>
     );
 }
