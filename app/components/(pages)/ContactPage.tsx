@@ -5,8 +5,7 @@ import React, { useRef, useState } from 'react';
 // Declare grecaptcha as a global variable
 declare const grecaptcha: any;
 import { motion } from 'framer-motion';
-import { FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { FaXTwitter } from "react-icons/fa6";
+import { FaXTwitter, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 import Link from 'next/link';
 
 export default function ContactPage() {

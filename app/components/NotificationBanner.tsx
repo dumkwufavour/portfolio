@@ -3,6 +3,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useNotificationQueue } from "@/hooks/useNotification";
 import { useRef } from "react";
+import { X } from "lucide-react";
+import Link from "next/link";
 
 export default function NotificationBanner() {
     const { current, goNext } = useNotificationQueue();
@@ -45,20 +47,20 @@ export default function NotificationBanner() {
                             </p>
 
                             {current.action && (
-                                <a
+                                <Link
                                     href={current.action.href}
                                     className="w-full sm:w-auto text-center text-sm px-4 py-2 rounded-md bg-teal-600 hover:bg-teal-500 transition">
                                     {current.action.label}
-                                </a>
+                                </Link>
                             )}
 
                         </div>
 
                         <button
                             onClick={goNext}
-                            className="text-gray-400 hover:text-white text-sm px-2"
+                            className="text-gray-400 hover:bg-white text-sm p-2 hover:text-gray-800 rounded transition hover:cursor-pointer"
                         >
-                            ✕
+                            <X size={16} />
                         </button>
                     </div>
                 </motion.div>

@@ -36,8 +36,7 @@ export default function Navbar() {
         { name: 'AiChat', href: '/chatbox' },
     ];
 
-    const showGlass =
-        (!isMobile && true) || (isMobile && scrolled);
+    const showGlass = (!isMobile && true) || (isMobile && scrolled);
 
     return (
         <AnimatePresence>
@@ -51,25 +50,32 @@ export default function Navbar() {
                     transition: { duration: 0.3, ease: 'easeInOut' },
                 }}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 rounded-4xl px-4 py-3 md:px-6 md:py-4
-          ${showGlass
+                    ${showGlass
                         ? 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-slate-900'
                         : 'bg-transparent backdrop-blur-[2px] opacity-95 shadow-lg border border-white/15'
                     }`}
             >
-                <nav className="flex items-center justify-between max-w-7xl mx-auto">
-                    <Link href="/" className="text-white text-2xl font-semibold hover:text-cyan-300 transition-colors">
-                        Favour Dumkwu
-                    </Link>
+                <nav className="flex items-center justify-between max-w-7xl mx-auto relative">
+
+                    {/* Logo - Left on Desktop, Center on Mobile */}
+                    <div className="md:static absolute left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0">
+                        <Link
+                            href="/"
+                            className="text-white text-2xl font-semibold hover:text-cyan-300 transition-colors whitespace-nowrap"
+                        >
+                            Favour Dumkwu
+                        </Link>
+                    </div>
 
                     {/* Desktop Menu */}
-                    <div className="hidden md:flex gap-8">
+                    <div className="hidden md:flex gap-8 ml-auto">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
                                 className={`text-lg transition duration-300 transform hover:scale-105 ${pathname === link.href
-                                        ? 'text-cyan-300 font-medium'
-                                        : 'text-white hover:text-cyan-300'
+                                    ? 'text-cyan-300 font-medium'
+                                    : 'text-white hover:text-cyan-300'
                                     }`}
                             >
                                 {link.name}
@@ -77,10 +83,10 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* Mobile Menu Button */}
+                    {/* Mobile Menu Button - Always on the right */}
                     <button
                         onClick={toggleMenu}
-                        className="md:hidden text-white transition duration-300 hover:text-cyan-300 hover:cursor-pointer"
+                        className="md:hidden text-white transition duration-300 hover:text-cyan-300 z-10"
                         aria-label="Toggle menu"
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -127,8 +133,8 @@ export default function Navbar() {
                                         <Link
                                             href={link.href}
                                             className={`text-lg transition duration-300 ${pathname === link.href
-                                                    ? 'text-cyan-300 font-medium'
-                                                    : 'text-white hover:text-cyan-300'
+                                                ? 'text-cyan-300 font-medium'
+                                                : 'text-white hover:text-cyan-300'
                                                 }`}
                                             onClick={toggleMenu}
                                         >

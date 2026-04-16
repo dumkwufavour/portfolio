@@ -11,25 +11,25 @@ const SUGGESTIONS = [
     {
         icon: User,
         title: "Who is Favour?",
-        prompt: "Tell me about Favour's background, mechatronics journey, and professional experience",
+        prompt: "Tell me about Favour's background",
         color: "text-teal-500"
     },
     {
         icon: Award,
         title: "Technical Skills",
-        prompt: "What are Favour's strongest skills across software engineering, cloud, data science, DevOps, and mechatronics?",
+        prompt: "What are Favour's strongest skills?",
         color: "text-cyan-500"
     },
     {
         icon: FolderOpen,
         title: "Recent Projects",
-        prompt: "Can you show me Favour's most recent or impactful projects in data, backend, and automation?",
+        prompt: "Can you show me Favour's most recent or impactful project(s)?",
         color: "text-violet-500"
     },
     {
         icon: Sparkles,
         title: "Why Work With Favour?",
-        prompt: "Why should someone hire or collaborate with Favour? What makes him stand out?",
+        prompt: "Why should someone hire or collaborate with Favour?",
         color: "text-amber-500"
     },
 ];
