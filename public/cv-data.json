@@ -14,7 +14,24 @@
             "SQL",
             "ETL Pipelines",
             "Data Modeling",
-            "API Integration"
+            "API Integration",
+            "Cloud Platforms (GCP, AWS)",
+            "Containerization (Docker, Kubernetes)",
+            "Infrastructure as Code (Terraform)",
+            "Data Warehousing (BigQuery, Redshift)",
+            "Database Optimization (PostgreSQL, MongoDB)",
+            "Data Quality & Validation",
+            "Version Control (Git)",
+            "Agile Methodologies",
+            "Test-Driven Development (TDD)",
+            "Monitoring & Logging (Sentry, Prometheus)",
+            "Data Security & Compliance",
+            "airflow",
+            "python scripting",
+            "pyspark",
+            "dbt",
+            "snowflake",
+            "databricks"
         ],
         "visualization_reporting": [
             "Power BI",
@@ -25,7 +42,11 @@
         "automation": [
             "Python Scripting",
             "REST APIs",
-            "Google Apps Script"
+            "Google Apps Script",
+            "Workflow Automation",
+            "Data Cleaning & Transformation",
+            "Deployment Automation (CI/CD)",
+            "Monitoring & Alerting Automation"
         ],
         "survey_tools": [
             "Kobo Toolbox",

@@ -53,10 +53,10 @@ const RAW_NOTIFICATIONS: Omit<NotificationItem, "version" | "enabled">[] = [
         message: "Testimonials now available! Check out what others are saying about my work, scroll down to see them.",
         durationMs: 10000,
         durationDays: 10,
-        action: {
-            label: "Try it out",
-            href: "/chatbox",
-        },
+        // action: {
+        //     label: "Try it out",
+        //     href: "/chatbox",
+        // },
         id: undefined
     },
     // {
