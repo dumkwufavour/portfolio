@@ -78,7 +78,7 @@ export default function About() {
                     >
                         It started with Mechatronics Engineering, learning how sensors, actuators, and code come together to make machines intelligent.
                         That systems-thinking mindset eventually led me to data. I became obsessed with one question:
-                        <span className="text-teal-300">How can we turn messy, real-world data into stories that drive real change?</span>
+                        <span className="text-teal-300"> How can we turn messy, real-world data into stories that drive real change?</span>
                     </motion.p>
 
                     <motion.p

@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fa';
 import {
     SiPandas, SiNumpy, SiScikitlearn, SiTensorflow,
-    SiApacheairflow, SiTableau, SiPostgresql
+    SiApacheairflow, SiPostgresql
 } from 'react-icons/si';
 
 export default function DataPage() {
@@ -54,11 +54,11 @@ export default function DataPage() {
         { Icon: SiNumpy, label: "NumPy", category: "Numerical Computing" },
         { Icon: SiScikitlearn, label: "Scikit-learn", category: "Machine Learning" },
         { Icon: SiTensorflow, label: "TensorFlow", category: "Deep Learning" },
-        { Icon: FaDatabase, label: "SQL / PostgreSQL", category: "Databases" },
+        { Icon: FaDatabase, label: "SQL & PostgreSQL", category: "Databases" },
         { Icon: FaTable, label: "ETL Pipelines", category: "Data Engineering" },
         { Icon: SiApacheairflow, label: "Apache Airflow", category: "Orchestration" },
         { Icon: FaChartBar, label: "Data Visualization", category: "Storytelling" },
-        { Icon: SiTableau, label: "Tableau / Power BI", category: "BI Tools" },
+        { Icon: SiPostgresql, label: "PostgreSQL", category: "Databases" },
         { Icon: FaBrain, label: "Statistical Analysis", category: "Analytics" },
         { Icon: FaCloud, label: "Cloud Data (GCP/AWS)", category: "Infrastructure" },
     ];

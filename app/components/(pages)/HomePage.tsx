@@ -41,8 +41,8 @@ export default function HomePage() {
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.06)_1px,transparent_1px)] bg-size-[32px_32px] pointer-events-none" />
 
       {/* Glow orbs - toned down opacity */}
-      <div className="absolute top-[-15%] left-[-15%] w-100 h-100 bg-cyan-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
-      <div className="absolute bottom-[-15%] right-[-15%] w-100 h-100 bg-teal-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
+      {/* <div className="absolute top-[-15%] left-[-15%] w-100 h-100 bg-cyan-600/10 rounded-full blur-3xl animate-pulse-slow z-0" />
+      <div className="absolute bottom-[-15%] right-[-15%] w-100 h-100 bg-teal-600/10 rounded-full blur-3xl animate-pulse-slow z-0" /> */}
 
       {/* Profile image - slightly larger, cleaner shadow */}
       <motion.div
@@ -54,6 +54,7 @@ export default function HomePage() {
         <Image
           src="/Favour.png"
           fill
+          sizes=''
           alt="Favour Dumkwu"
           className="object-cover"
           priority
@@ -75,7 +76,7 @@ export default function HomePage() {
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.8 }}
-        className="mt-4 text-xl md:text-2xl font-medium text-cyan-200/90 text-center max-w-2xl z-10"
+        className="mt-4 text-xl md:text-2xl font-medium text-cyan-200/90 text-center max-w-full z-10"
       >
         Data Science • Software Engineering • Cloud & Systems Architect
       </motion.p>

@@ -27,12 +27,17 @@ export default function Navbar() {
         };
     }, []);
 
+    useEffect(() => {
+        setIsOpen(false);
+    }, [pathname]);
+
     const toggleMenu = () => setIsOpen(!isOpen);
 
     const navLinks = [
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
         { name: 'Contact', href: '/contact' },
+        { name: 'Project', href: '/project' },
         { name: 'AiChat', href: '/chatbox' },
     ];
 
@@ -86,7 +91,7 @@ export default function Navbar() {
                     {/* Mobile Menu Button - Always on the right */}
                     <button
                         onClick={toggleMenu}
-                        className="md:hidden text-white transition duration-300 hover:text-cyan-300 z-10"
+                        className="md:hidden text-white transition duration-300 hover:text-cyan-300 z-10 hover:scale-110 p-2 hover:cursor-pointer "
                         aria-label="Toggle menu"
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -111,28 +116,30 @@ export default function Navbar() {
                                 scale: 0.98,
                                 transition: { duration: 0.5, ease: 'easeInOut' },
                             }}
-                            className="md:hidden mt-2 rounded-b-lg p-4 backdrop-blur-lg shadow-lg bg-slate-900/85 border border-white/10"
+                            className="md:hidden fixed left-0 right-0 mt-2 mx-4 rounded-2xl p-6 
+                       backdrop-blur-xl shadow-2xl bg-slate-900/95 border border-white/10"
+                        // ^ mx-4 gives nice breathing room on sides while staying almost full-width
                         >
                             <motion.div
-                                className="flex flex-col items-center gap-4"
+                                className="flex flex-col items-center gap-6 text-lg"
                                 initial="hidden"
                                 animate="show"
                                 variants={{
                                     hidden: { opacity: 0 },
-                                    show: { opacity: 1, transition: { staggerChildren: 0.1 } },
+                                    show: { opacity: 1, transition: { staggerChildren: 0.08 } },
                                 }}
                             >
                                 {navLinks.map((link) => (
                                     <motion.div
                                         key={link.name}
                                         variants={{
-                                            hidden: { opacity: 0, y: 10 },
+                                            hidden: { opacity: 0, y: 12 },
                                             show: { opacity: 1, y: 0 },
                                         }}
                                     >
                                         <Link
                                             href={link.href}
-                                            className={`text-lg transition duration-300 ${pathname === link.href
+                                            className={`transition duration-300 ${pathname === link.href
                                                 ? 'text-cyan-300 font-medium'
                                                 : 'text-white hover:text-cyan-300'
                                                 }`}

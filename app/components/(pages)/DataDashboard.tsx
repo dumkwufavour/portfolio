@@ -66,7 +66,7 @@ export default function DataDashboard() {
                                         src={dataProjects.url}
                                         className="w-full h-full"
                                         loading="lazy"
-                                        frameBorder="0"
+                                        // frameBorder="0"
                                         allowFullScreen
                                         sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                                     />

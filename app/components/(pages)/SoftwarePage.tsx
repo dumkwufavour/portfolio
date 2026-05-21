@@ -30,7 +30,7 @@ export default function SoftwarePage() {
     { Icon: FaPython, label: "Python", category: "Backend" },
     { Icon: FaReact, label: "React / Next.js", category: "Frontend" },
     { Icon: SiTypescript, label: "TypeScript", category: "Language" },
-    { Icon: FaDatabase, label: "PostgreSQL", category: "Database" },
+    { Icon: FaDatabase, label: "SQL / PostgreSQL", category: "Database" },
     { Icon: SiMongodb, label: "MongoDB", category: "Database" },
     { Icon: SiRedis, label: "Redis", category: "Caching" },
     { Icon: FaDocker, label: "Docker", category: "DevOps" },
