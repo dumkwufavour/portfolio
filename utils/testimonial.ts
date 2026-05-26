@@ -179,7 +179,7 @@ export const testimonials = [
         rating: 5,
         company: "INICIO Insights",
         featured: false,
-        icon: Workflow,
+        icon: BarChart3,
         image: "/testimonials/samuel_oluwatobiloba.jpg",
         paragraphs: [
             "I have had the pleasure of working closely with Favour Dumkwu, and I can confidently say he is an exceptional Data Analyst with strong analystical and problem-solving skills.",
