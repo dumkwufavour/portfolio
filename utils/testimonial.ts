@@ -172,4 +172,22 @@ export const testimonials = [
         tags: ["Software Engineering", "Analytical Thinking", "Collaboration", "Problem Solving"],
         customBg: "bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950",
     },
+
+    {
+        name: "Samuel Oluwatobiloba",
+        role: "Data Analyst",
+        rating: 5,
+        company: "INICIO Insights",
+        featured: false,
+        icon: Workflow,
+        image: "/testimonials/samuel_oluwatobiloba.jpg",
+        paragraphs: [
+            "I have had the pleasure of working closely with Favour Dumkwu, and I can confidently say he is an exceptional Data Analyst with strong analystical and problem-solving skills.",
+            "His ability to handle responsibilities effectively, work collaboratively with teams, and consistently deliver quality results makes him an outstanding professional.",
+            "Favour Dumkwu demonstrates strong problem-solving skills, excellent communication, and great attitude towards work.",
+            "I highly recommend Favour to any organization looking for a skilled and dedicated Data Analyst."
+        ],
+        tags: ["Software Engineering", "Analytical Thinking", "Collaboration", "Problem Solving"],
+        customBg: "bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950",
+    },
 ];
