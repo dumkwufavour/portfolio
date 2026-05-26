@@ -151,7 +151,7 @@ export const testimonials = [
         customBg: "bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950",
     },
 
-    
+
     {
         name: "Michael Chen",
         role: "Software Engineering Team Lead",
@@ -187,7 +187,7 @@ export const testimonials = [
             "Favour Dumkwu demonstrates strong problem-solving skills, excellent communication, and great attitude towards work.",
             "I highly recommend Favour to any organization looking for a skilled and dedicated Data Analyst."
         ],
-        tags: ["Software Engineering", "Analytical Thinking", "Collaboration", "Problem Solving"],
+        tags: ["Data Analysis", "Problem Solving", "Team Collaboration", "Professionalism"],
         customBg: "bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950",
     },
 ];
