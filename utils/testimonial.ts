@@ -161,13 +161,13 @@ export const testimonials = [
         icon: Workflow,
         image: "/testimonials/michael_chen.jpg",
         paragraphs: [
-            "Favour is one of those people who naturally combines technical skill with strong problem-solving ability. While working with him as a data analyst, I was consistently impressed by how quickly he could understand complex requirements and turn them into practical, well-executed solutions.",
+            "Favour is one of those rare teammates who blends technical skill with sharp problem-solving instincts. Working with him in his role as a data analyst, I was impressed by how quickly he could break down complex requirements and turn them into clear, practical solutions.",
 
-            "He approaches his work with a high level of ownership and professionalism. Whether it was handling data, supporting operations, or contributing to technical discussions, and because he has a software engineering background, he always brought thoughtful ideas and paid close attention to the details that others often overlook.",
+            "What stood out most was how he used his software engineering background to go beyond the typical analyst role. He helped streamline our data pipelines, automated repetitive tasks, and contributed ideas that made our engineering discussions stronger. Those contributions saved the team time and improved the quality of our work.",
 
-            "I appreciate mostly his willingness to learn and improve continuously. He adapts fast, communicates clearly and honestly, and works well with different teams and stakeholders, which makes him someone people genuinely enjoy collaborating with.",
+            "Favour brings a real sense of ownership to everything he does. He’s honest, detail-oriented, communicates openly, and adapts quickly to new challenges. People enjoy collaborating with him because he’s thoughtful, approachable, and always willing to learn.",
 
-            "Favour has the mindset and discipline needed to succeed in fast-paced technology environments, and I believe he has a very promising future ahead in software and data-driven roles."
+            "He has the mindset and discipline to thrive in fast-paced tech environments, and I’m confident he has a bright future ahead in both software and data-driven roles."
         ],
         tags: ["Software Engineering", "Analytical Thinking", "Collaboration", "Problem Solving"],
         customBg: "bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950",
