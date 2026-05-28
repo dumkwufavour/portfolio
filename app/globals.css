@@ -1,32 +1,99 @@
 @import "tailwindcss";
 
+/* =========================
+   THEME TOKENS
+========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050816;
+  --foreground: #e5e7eb;
+
+  --primary: #22d3ee; /* cyan */
+  --secondary: #6366f1; /* indigo */
+  --muted: #94a3b8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Optional system fallback */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #0f172a;
   }
 }
 
+
+/* =========================
+   BASE STYLES
+========================= */
 body {
-  background-image: radial-gradient(#444cf7 1.7px, #040422 1.7px);
-  background-size: 34px 34px;
-  animation: gridScroll 5s linear infinite;
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   margin: 0;
   padding: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans, ui-sans-serif, system-ui);
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   SUBTLE CYBER GRID BACKGROUND
+========================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+
+  animation: gridMove 18s linear infinite;
+}
+
+/* soft vignette glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(34, 211, 238, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(99, 102, 241, 0.08),
+      transparent 40%
+    );
+}
+
+/* grid movement */
+@keyframes gridMove {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(60px);
+  }
+}
+
+/* =========================
+   TYPING ANIMATION (FIXED)
+========================= */
+.animate-typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--primary);
+
+  animation:
+    typing 3.5s steps(40) forwards,
+    blink 0.8s infinite;
 }
 
 @keyframes typing {
@@ -38,66 +105,53 @@ body {
   }
 }
 
-.animate-typing {
-  width: 0;
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 4s steps(40) forwards;
-}
-
-
-.bg-grid {
-  background-color: #e5e5f7;
-  opacity: 1;
-  background-image: radial-gradient(
-    #444cf7 1.7000000000000002px,
-    #040422 1.7000000000000002px
-  );
-  background-size: 34px 34px;
-}
-
-@keyframes gridScroll {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 34px 34px;
+@keyframes blink {
+  50% {
+    border-color: transparent;
   }
 }
 
-.bg-grid-animate {
-  background-image: radial-gradient(#444cf7 1.7px, #040422 1.7px);
-  background-size: 34px 34px;
-  animation: gridScroll 5s linear infinite;
-}
-
-@keyframes light-border {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
+/* =========================
+   GLOW BADGE (REFINED)
+========================= */
 .glow-badge {
   position: relative;
-  z-index: 0;
-  overflow: hidden;
+  isolation: isolate;
 }
 
 .glow-badge::before {
   content: "";
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: conic-gradient(from 0deg, cyan, teal, cyan);
+  inset: -2px;
   z-index: -1;
-  animation: light-border 2s linear infinite;
-  border-radius: 9999px;
-  filter: blur(3px);
-  mask-image: radial-gradient(circle, white 60%, transparent 100%);
+
+  background: conic-gradient(
+    from 180deg,
+    var(--primary),
+    var(--secondary),
+    var(--primary)
+  );
+
+  border-radius: inherit;
+  filter: blur(6px);
+  opacity: 0.7;
+
+  animation: spinGlow 3s linear infinite;
+}
+
+@keyframes spinGlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================
+   UTILITY BACKGROUND (OPTIONAL)
+========================= */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+
+  background-size: 60px 60px;
 }
