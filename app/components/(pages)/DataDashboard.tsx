@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { BarChart2 } from 'lucide-react';
 import { dataProjects } from "@/utils/datacards";
 
+
 export default function DataDashboard() {
     const [isMobile, setIsMobile] = useState(false);
 

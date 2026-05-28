@@ -2,6 +2,7 @@
 
 import { motion, cubicBezier } from 'framer-motion';
 import { FaDatabase, FaRobot, FaLaptopCode, FaCloud, FaCogs } from 'react-icons/fa';
+import SectionWrapper from "../ui/SectionWrapper";
 import React from 'react';
 
 const easeOut = cubicBezier(0.215, 0.61, 0.355, 1);
@@ -53,7 +54,7 @@ export default function About() {
     ];
 
     return (
-        <section className="bg-slate-950 text-white py-20 px-6">
+        <SectionWrapper>
             <div className="max-w-5xl mx-auto text-center space-y-10">
                 <motion.h2
                     initial={{ opacity: 0, y: -40 }}
@@ -143,6 +144,6 @@ export default function About() {
                     ))}
                 </motion.div>
             </div>
-        </section>
+        </SectionWrapper>
     );
 }

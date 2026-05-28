@@ -52,9 +52,9 @@ export default function HomePage() {
         className="relative w-70 h-70 md:w-100 md:h-100 rounded-full overflow-hidden mb-8 border-4 border-cyan-500/40 shadow-2xl shadow-cyan-500/20 z-10"
       >
         <Image
-          src="/Favour.png"
+          src="/new_favour.jpg"
           fill
-          sizes=''
+          sizes="(max-width: 768px) 280px, (max-width: 1200px) 400px, 400px"
           alt="Favour Dumkwu"
           className="object-cover"
           priority

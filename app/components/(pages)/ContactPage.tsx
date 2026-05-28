@@ -7,6 +7,7 @@ declare const grecaptcha: any;
 import { motion } from 'framer-motion';
 import { FaXTwitter, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 import Link from 'next/link';
+import SectionWrapper from '../ui/SectionWrapper';
 
 export default function ContactPage() {
     const formRef = useRef<HTMLFormElement>(null);
@@ -61,7 +62,7 @@ export default function ContactPage() {
     };
 
     return (
-        <section className="bg-grid-animate bg-slate-950 text-white px-6 py-20">
+        <SectionWrapper>
             <div className="max-w-3xl mx-auto">
                 <motion.h2
                     initial={{ opacity: 0, y: -30 }}
@@ -147,7 +148,7 @@ export default function ContactPage() {
                     </div>
                 </div>
             </div>
-        </section>
+        </SectionWrapper>
     );
 }
 function setErrorMessage(arg0: null) {
