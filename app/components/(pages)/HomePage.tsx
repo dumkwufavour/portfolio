@@ -94,7 +94,7 @@ export default function HomePage() {
       hover:border-cyan-400/50
       hover:bg-slate-900/70
       transition-all duration-300
-      shadow-lg shadow-black/20
+      shadow-xl shadow-black/50
     "
         >
           <FaGithub

@@ -69,7 +69,7 @@ export default function FrontendPage() {
 
                             {/* Title & Intro */}
                             <div className="text-center space-y-3">
-                                <h1 className="text-4xl md:text-5xl font-bold bg-linear-to-r from-cyan-400 to-teal-400 text-transparent bg-clip-text">
+                                <h1 className="text-4xl md:text-5xl font-bold bg-linear-to-r from-cyan-400 to-teal-400 text-transparent bg-clip-text py-2">
                                     {project.title}
                                 </h1>
                                 <p className="text-lg text-white/90 max-w-3xl mx-auto">{project.description}</p>
