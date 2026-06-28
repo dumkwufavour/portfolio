@@ -88,11 +88,11 @@ export default function HomePage() {
       flex items-center gap-3 
       px-5 py-3 
       rounded-full
-      bg-slate-900/70
+      bg-slate-800/80
       backdrop-blur-md
       border border-slate-700/60
       hover:border-cyan-400/50
-      hover:bg-slate-800/80
+      hover:bg-slate-900/70
       transition-all duration-300
       shadow-lg shadow-black/20
     "
@@ -106,7 +106,7 @@ export default function HomePage() {
       "
           />
 
-          <span className="text-sm md:text-base text-gray-200 font-medium">
+          <span className="text-xl md:text-xl text-gray-200 font-medium">
             github.com/dumkwufavour
           </span>
 
