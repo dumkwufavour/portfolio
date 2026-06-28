@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Code, Database, Cloud, Server } from 'lucide-react'; // Replaced Settings with Server for DevOps feel
 import Image from 'next/image';
 import Link from 'next/link';
+import { FaGithub } from 'react-icons/fa';
 import React from 'react';
 import FeaturedAppearances from '../Featured_Appearances';
 
@@ -71,6 +72,55 @@ export default function HomePage() {
         Favour Dumkwu
       </motion.h1>
 
+
+      {/* GitHub Profile */}
+      <motion.a
+        href="https://github.com/dumkwufavour"
+        target="_blank"
+        rel="noopener noreferrer"
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.7 }}
+        className="mt-5 z-10 group"
+      >
+        <div
+          className="
+      flex items-center gap-3 
+      px-5 py-3 
+      rounded-full
+      bg-slate-900/70
+      backdrop-blur-md
+      border border-slate-700/60
+      hover:border-cyan-400/50
+      hover:bg-slate-800/80
+      transition-all duration-300
+      shadow-lg shadow-black/20
+    "
+        >
+          <FaGithub
+            size={22}
+            className="
+        text-cyan-400 
+        group-hover:text-cyan-300
+        transition-colors
+      "
+          />
+
+          <span className="text-sm md:text-base text-gray-200 font-medium">
+            github.com/dumkwufavour
+          </span>
+
+          <span
+            className="
+        text-cyan-400 
+        group-hover:translate-x-1
+        transition-transform
+      "
+          >
+            →
+          </span>
+        </div>
+      </motion.a>
       {/* Professional tagline */}
       <motion.p
         initial={{ opacity: 0, y: -20 }}
