@@ -11,6 +11,7 @@ export default function TestimonialsPage() {
 
                 {/* HEADER */}
                 <motion.div
+                    id="testimonials"
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
@@ -52,7 +53,7 @@ export default function TestimonialsPage() {
                                 </div>
 
                                 <div className="flex items-center gap-6 mb-6">
-                                    
+
                                     {/* Image */}
                                     {item.image && (
                                         <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-cyan-400/30 shadow-lg shrink-0">

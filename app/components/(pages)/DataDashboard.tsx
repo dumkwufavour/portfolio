@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart2 } from 'lucide-react';
+import { BarChart2, ExternalLink } from 'lucide-react';
 import { dataProjects } from "@/utils/datacards";
-
 
 export default function DataDashboard() {
     const [isMobile, setIsMobile] = useState(false);
@@ -40,9 +39,13 @@ export default function DataDashboard() {
                     transition={{ duration: 0.6, delay: 0.2 }}
                     className="text-center text-cyan-100/80 text-lg max-w-3xl mx-auto"
                 >
-                    Explore a selection of data dashboards I&apos;ve built using Looker Studio.<br />
-                    Additional dashboards will be added soon. Please note that some projects I&apos;ve completed
-                    cannot be shared publicly due to strict confidentiality agreements with previous clients and employers.
+                    Explore a selection of data dashboards I've built using Looker Studio.
+                    <br />
+                    Additional dashboards will be added soon. Please note that some projects I've completed cannot be shared publicly due to strict confidentiality agreements with previous clients and employers.
+                    <br />
+                    <span className="block mt-4 text-cyan-200/70 text-base">
+                        Dashboards are embedded from Looker Studio and may take a few seconds to load. For a better viewing experience, you can also click the <strong>Explore Dashboard</strong> button on each card to open it in a new tab.
+                    </span>
                 </motion.p>
 
                 {/* Dashboard Cards with Dividers */}
@@ -71,6 +74,18 @@ export default function DataDashboard() {
                                         allowFullScreen
                                         sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                                     />
+                                </div>
+
+                                <div className="flex justify-end">
+                                    <a
+                                        href={dataProjects.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 rounded-xl border border-cyan-500 bg-cyan-500/10 px-5 py-2.5 text-cyan-300 transition-all duration-300 hover:bg-cyan-500 hover:text-slate-950"
+                                    >
+                                        <ExternalLink className="w-4 h-4" />
+                                        Explore Dashboard
+                                    </a>
                                 </div>
                             </motion.div>
 
