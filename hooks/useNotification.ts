@@ -79,7 +79,7 @@ export function useNotificationQueue() {
         const now = Date.now();
 
         const valid = NOTIFICATIONS.filter((n) => {
-            const seenAt = localStorage.getItem(STORAGE_PREFIX + n.id);
+            const seenAt = localStorage.getItem(STORAGE_PREFIX + String(n.id));
 
             const expired =
                 seenAt &&
@@ -97,7 +97,7 @@ export function useNotificationQueue() {
         if (!current) return;
 
         localStorage.setItem(
-            STORAGE_PREFIX + current.id,
+            STORAGE_PREFIX + String(current.id),
             Date.now().toString()
         );
 
