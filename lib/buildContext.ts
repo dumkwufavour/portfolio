@@ -112,7 +112,7 @@ Live examples and case studies are available on https://favourdumkwu.com
 
     // ==================== FINAL COMBINED CONTEXT ====================
     return `
-Favour Dumkwu is a versatile Software Engineer with a strong background in Mechatronics Engineering, Data Engineering, Backend Development, Cloud Infrastructure, and Systems Integration.
+Favour Dumkwu is a versatile Software Engineer with a strong background in Mechatronics Engineering, Data Engineering, Backend Development, Cloud Infrastructure, Data Science and Systems Integration.
 
 ${cvContext}
 

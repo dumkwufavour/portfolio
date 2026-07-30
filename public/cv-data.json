@@ -1,135 +1,232 @@
 {
-    "personal": {
-        "name": "Favour Isioma Dumkwu",
-        "location": "Lagos, Nigeria",
-        "email": "favourson71@gmail.com",
-        "portfolio": "https://favourdumkwu.com",
-        "data_portfolio": "https://favourdumkwu.com/data",
-        "linkedin": "https://linkedin.com/in/favour-dumkwu"
-    },
-    "summary": "Impact-driven Data Analyst & Data Engineer with 8 years of experience turning raw data into actionable insights and scalable systems. Skilled in Python, SQL, ETL workflows, and data visualization with a strong record of improving reporting speed, accuracy, and decision-making efficiency.",
-    "core_skills": {
-        "data_engineering": [
-            "Python (Pandas, NumPy)",
-            "SQL",
-            "ETL Pipelines",
-            "Data Modeling",
-            "API Integration",
-            "Cloud Platforms (GCP, AWS)",
-            "Containerization (Docker, Kubernetes)",
-            "Infrastructure as Code (Terraform)",
-            "Data Warehousing (BigQuery, Redshift)",
-            "Database Optimization (PostgreSQL, MongoDB)",
-            "Data Quality & Validation",
-            "Version Control (Git)",
-            "Agile Methodologies",
-            "Test-Driven Development (TDD)",
-            "Monitoring & Logging (Sentry, Prometheus)",
-            "Data Security & Compliance",
-            "airflow",
-            "python scripting",
-            "pyspark",
-            "dbt",
-            "snowflake",
-            "databricks"
-        ],
-        "visualization_reporting": [
-            "Power BI",
-            "Looker Studio",
-            "Excel",
-            "Google Sheets"
-        ],
-        "automation": [
-            "Python Scripting",
-            "REST APIs",
-            "Google Apps Script",
-            "Workflow Automation",
-            "Data Cleaning & Transformation",
-            "Deployment Automation (CI/CD)",
-            "Monitoring & Alerting Automation"
-        ],
-        "survey_tools": [
-            "Kobo Toolbox",
-            "Google Forms",
-            "Zoho"
-        ],
-        "databases": [
-            "PostgreSQL",
-            "MySQL",
-            "MongoDB"
-        ],
-        "version_control": [
-            "Git",
-            "GitHub"
-        ],
-        "web_development": [
-            "Next.js (TypeScript)",
-            "Express.js",
-            "Flask"
-        ]
-    },
+    "name": "Favour Dumkwu",
+    "title": "Technology Lead | Data Engineer | Full-Stack Software Engineer | Data Scientist | Cloud Engineer",
+    "email": "favourson71@gmail.com",
+    "website": "favourdumkwu.com",
+    "data_dashboards": "favourdumkwu.com/data/dashboards",
+    "software_projects": "favourdumkwu.com/software/projects",
+    "linkedin": "linkedin.com/in/favour-dumkwu",
+    "github": "github.com/dumkwufavour",
+    "personal_statement": "Technology Lead, Data Engineer, and Full-Stack Software Engineer with 8+ years of experience designing scalable software systems, enterprise data platforms, analytics solutions, and digital transformation initiatives. Experienced in building internal technology systems, automated data pipelines, business intelligence platforms, cloud infrastructure, and AI-driven solutions that support strategic decision-making and operational efficiency. Delivered technology solutions across NGO, EdTech, research, sustainability, and FMCG sectors, supporting projects worth over $7M and initiatives reaching 30,000+ beneficiaries. Skilled in Python, SQL, TypeScript, Node.js, Next.js, cloud technologies, ETL architecture, database optimization, API development, and modern software engineering practices.",
     "experience": [
         {
-            "company": "GBF (Growing Businesses Foundation)",
-            "role": "Data Analyst / IT Specialist",
-            "location": "Remote - Lagos, Nigeria",
-            "dates": "Jan 2025 - Present",
+            "role": "Technology Lead | Lead Data Analyst",
+            "company": "Growing Businesses Foundation (GBF) – NGO",
+            "dates": "January 2025 - Present",
             "achievements": [
-                "Analyzed and managed 10,000+ survey responses from Google Forms and Kobo Toolbox.",
-                "Automated data cleaning and transformation using Python, reducing manual effort by 40%.",
-                "Designed real-time dashboards in Looker Studio for seamless KPI tracking.",
-                "Built Employee Management System (Next.js + Express.js) with JWT authentication and role-based access.",
-                "Implemented features like digital ID cards, QR codes, and responsive staff profiles."
+                "Spearhead enterprise technology and data strategy, aligning systems, analytics, software solutions, and digital transformation initiatives with organizational goals and partner requirements, strengthening operational efficiency and funding competitiveness.",
+                "Established the organization's first formal technology roadmap and enterprise architecture standards as principal technical advisor to executive leadership, driving adoption of 4 new tools that modernized infrastructure, improved scalability, interoperability, and operational resilience.",
+                "Architected and developed scalable internal applications, workflow automation systems, and management information platforms using modern web technologies, improving operational visibility and reducing manual administrative processes.",
+                "Designed secure full-stack applications using Next.js, TypeScript, Express.js, PostgreSQL, and REST APIs, implementing authentication, role-based access control, database optimization, and modular software architecture.",
+                "Direct monitoring and analysis of 100% analytics across 6 programs, managing 20+ datasets and translating insights into actionable recommendations that informed program strategy, resource allocation, and executive decision-making.",
+                "Designed and deployed an enterprise Monitoring, Evaluation, and Learning (M&E) system that standardized impact measurement across programs, improving reporting speed by 4x through automated pipelines, validation frameworks, and optimized data models.",
+                "Built and deployed 10+ executive Looker Studio dashboards automating KPI monitoring and partnership reporting, reducing reporting turnaround time by 95% while providing real-time program performance visibility.",
+                "Managed a blockchain-enabled MERL system handling high-volume recovery logistics data exceeding 25,000 metric tons, ensuring data integrity, efficient querying, and streamlined reporting workflows.",
+                "Architected enterprise data infrastructure, governance policies, validation frameworks, baseline-endline reporting systems, and BI solutions from the ground up, enabling scalable analytics capabilities for programs serving 30,000+ beneficiaries.",
+                "Established software engineering practices including version control workflows, application documentation, reusable components, deployment processes, and technical standards to improve maintainability and scalability."
             ]
         },
         {
-            "company": "Circular Economy Innovation Partnership (CEIP)",
-            "role": "Data Analyst & Project Support (Contract)",
-            "location": "Hybrid - Ikoyi, Lagos",
-            "dates": "Dec 2024 - Feb 2025",
+            "role": "Data Engineer | Full-Stack Developer",
+            "company": "Circular Economy Innovation Partnership",
+            "dates": "December 2024 - February 2025",
             "achievements": [
-                "Developed custom ETL pipeline for web scraping and SQL ingestion.",
-                "Conducted exploratory data analysis (EDA) for informal sector insights.",
-                "Created interactive dashboards in Google Sheets & Looker Studio, reducing reporting time by 40%.",
-                "Supported project coordination and reporting for stakeholders."
+                "Led development of integrated analytical datasets by designing ETL workflows and scalable data pipelines that consolidated fragmented informal sector data, reducing manual processing by 60% while improving data reliability.",
+                "Built automated data extraction and processing workflows using Python, APIs, and web scraping technologies to collect, transform, and structure complex datasets for analytics and reporting.",
+                "Performed exploratory data analysis and statistical analysis on large-scale waste-flow datasets, identifying trends and insights that informed policy development and operational strategy.",
+                "Developed real-time dashboards and performance reporting systems that enabled donors, government stakeholders, and project teams to monitor KPIs and make data-driven decisions.",
+                "Established standardized data documentation practices with project managers, improving data consistency across technical and non-technical teams and reducing dependency on manual interpretation by 40%.",
+                "Applied statistical modeling, exploratory data analysis, and clustering techniques to analyze multi-source datasets covering 3,700+ informal waste workers and recovery operations, identifying trends in material flows, income patterns, and operational challenges that informed stakeholder mapping and policy recommendations.",
+                "Developed machine learning and predictive analytics models using Python, Pandas, NumPy, and Scikit-learn on 10,000+ structured and unstructured records, applying feature engineering and model evaluation techniques to identify key patterns and improve forecasting accuracy for operational and strategic decision-making."
             ]
         },
         {
+            "role": "Data Engineer | Backend Engineer",
             "company": "MCDS (Market Concept Decision Support)",
-            "role": "Data Engineer / Analyst",
-            "location": "Hybrid - Ikeja, Lagos",
-            "dates": "Apr 2022 - Nov 2024",
+            "dates": "April 2022 - November 2024",
             "achievements": [
-                "Automated ETL pipelines for survey and transaction data, improving processing time by 65%.",
-                "Integrated third-party APIs to enrich datasets and reporting quality.",
-                "Optimized MongoDB schema design, improving query performance and reducing costs.",
-                "Built Power BI and Excel dashboards for real-time KPI monitoring."
+                "Designed and maintained scalable ETL pipelines processing 15k–35k survey responses and 2.5M+ transactional records quarterly, leveraging optimized workflows, parallel processing, and data partitioning strategies to reduce processing time by 65%.",
+                "Architected high-throughput data ingestion and processing workflows integrating structured and semi-structured data sources using distributed computing principles, batch optimization strategies, and event-driven processing patterns.",
+                "Engineered MongoDB and relational data models across 20+ high-volume projects, improving query performance by 50–70% through indexing strategies, schema optimization, workload tuning, and efficient data access patterns while reducing annual cloud costs by ₦4.2M.",
+                "Developed backend services and RESTful APIs using Python, FastAPI, Node.js, and Express.js, integrating third-party systems and enabling scalable analytics applications.",
+                "Built resilient data pipelines integrating Nielsen audits, consumer responses, and live sales data from 5,600+ stores, enabling scalable analytics and accelerating business intelligence delivery that contributed to a 28% increase in business volume.",
+                "Automated enterprise data workflows, reporting pipelines, and KPI monitoring systems using modern data engineering practices to ensure reliable data availability, performance optimization, and executive decision support."
             ]
         },
         {
-            "company": "Ipsos Nigeria",
-            "role": "Field/Data Entry Specialist",
-            "location": "Remote - Ikeja, Lagos",
-            "dates": "Nov 2017 - Feb 2025",
+            "role": "Backend Engineer",
+            "company": "Top Universe Africa & Betakopa – EdTech",
+            "dates": "December 2022 - January 2024",
             "achievements": [
-                "Collected and validated survey data with 95% accuracy.",
-                "Processed and standardized responses for improved consistency.",
-                "Designed SQL/NoSQL storage solutions, improving data retrieval efficiency.",
-                "Introduced validation protocols, reducing dataset inconsistencies.",
-                "Optimized CATI processes, increasing response rates by 20%."
+                "Designed and developed scalable backend services and REST APIs using Node.js, Express.js, MongoDB, and TypeScript, supporting secure and maintainable application architecture.",
+                "Implemented authentication and authorization systems using JWT, Passport.js, Auth0, and role-based access control, improving application security and user management.",
+                "Optimized API performance by implementing Redis caching, database indexing, and query optimization strategies, reducing response latency by 30%.",
+                "Built automated testing workflows using Jest and Supertest, achieving 85% test coverage and improving software reliability.",
+                "Containerized applications using Docker and Kubernetes, automating deployments and reducing manual deployment processes by 70%.",
+                "Created OpenAPI/Swagger documentation and contributed to architecture reviews, technical documentation, and engineering best practices."
+            ]
+        },
+        {
+            "role": "Data Analyst",
+            "company": "Ipsos Nigeria",
+            "dates": "November 2017 - February 2025",
+            "achievements": [
+                "Managed and analyzed SQL databases containing over 500,000 records across nationwide consumer research programs.",
+                "Developed reusable SQL reports and analytical workflows supporting large-scale market research initiatives.",
+                "Cleaned, validated, and transformed datasets exceeding 25,000 records per project while maintaining 98% data accuracy.",
+                "Prepared dashboards, business intelligence reports, and executive insights for stakeholder decision-making.",
+                "Processed and validated over 120,000 consumer research responses across FMCG projects for brands including Coca-Cola, PepsiCo, Unilever, and Dangote.",
+                "Collaborated with project managers and technical teams to improve reporting efficiency, data quality, and analytical processes."
+            ]
+        }
+    ],
+    "data_science_projects": [
+        {
+            "name": "Predictive Analytics & Machine Learning Portfolio",
+            "description": "Developed end-to-end machine learning solutions covering data preprocessing, feature engineering, model development, evaluation, and deployment across business, social impact, and operational datasets.",
+            "technologies": [
+                "Python",
+                "Pandas",
+                "NumPy",
+                "Scikit-learn",
+                "TensorFlow",
+                "Matplotlib",
+                "Seaborn",
+                "Jupyter Notebook"
+            ],
+            "achievements": [
+                "Built predictive models using regression, classification, and clustering techniques to identify patterns, forecast outcomes, and support data-driven decision-making.",
+                "Designed reusable machine learning workflows covering data cleaning, feature selection, model training, hyperparameter optimization, and performance evaluation.",
+                "Applied statistical analysis and exploratory data analysis techniques to uncover trends, relationships, and actionable insights from complex datasets."
+            ]
+        },
+        {
+            "name": "Customer Churn Prediction System",
+            "description": "Built a machine learning classification model to identify customers at risk of churn and provide insights for retention strategies.",
+            "technologies": [
+                "Python",
+                "Pandas",
+                "Scikit-learn",
+                "Logistic Regression",
+                "Random Forest",
+                "XGBoost"
+            ],
+            "achievements": [
+                "Performed exploratory data analysis and identified key behavioral patterns influencing customer retention.",
+                "Engineered predictive features and trained multiple classification models to compare performance.",
+                "Evaluated models using accuracy, precision, recall, F1-score, and ROC-AUC metrics.",
+                "Created explainable model outputs to highlight major factors contributing to customer churn."
+            ]
+        },
+        {
+            "name": "Demand Forecasting & Time Series Analysis",
+            "description": "Developed forecasting models to predict future demand patterns and support inventory and operational planning.",
+            "technologies": [
+                "Python",
+                "Pandas",
+                "Statsmodels",
+                "Scikit-learn",
+                "Time Series Analysis"
+            ],
+            "achievements": [
+                "Analyzed historical sales and operational datasets to identify seasonality, trends, and demand patterns.",
+                "Implemented forecasting techniques including moving averages, regression models, and time-series forecasting approaches.",
+                "Built visualization dashboards to communicate forecast trends and business insights."
+            ]
+        },
+        {
+            "name": "Computer Vision Quality Inspection System",
+            "description": "Developed an AI-powered computer vision prototype for automated image classification and quality assessment.",
+            "technologies": [
+                "Python",
+                "TensorFlow",
+                "Keras",
+                "OpenCV",
+                "CNN"
+            ],
+            "achievements": [
+                "Built convolutional neural network models for image classification tasks.",
+                "Applied image preprocessing, augmentation, and model optimization techniques.",
+                "Evaluated model performance using validation datasets and classification metrics."
+            ]
+        },
+        {
+            "name": "Natural Language Processing Document Intelligence System",
+            "description": "Created NLP solutions for extracting insights and automating analysis from unstructured text data.",
+            "technologies": [
+                "Python",
+                "NLP",
+                "NLTK",
+                "Transformers",
+                "BERT"
+            ],
+            "achievements": [
+                "Processed and analyzed large text datasets using natural language processing techniques.",
+                "Implemented text classification, sentiment analysis, and information extraction workflows.",
+                "Explored transformer-based models for advanced language understanding tasks."
             ]
         }
     ],
     "education": [
         {
-            "institution": "Yaba College of Technology",
-            "degree": "ND in Mechatronics Engineering",
-            "expected_graduation": "2025"
+            "degree": "National Diploma Mechatronics Engineering",
+            "school": "Yaba College of Technology",
+            "year": "2025"
         }
     ],
     "certifications": [
-        "Professional in Data Science - Udemy (2023-2024)",
-        "Backend Engineering - Top Universe Africa (2021-2022)"
+        "Business Analysis (2025)",
+        "Google - Machine Learning Operations (MLOps) for Generative AI (2025)",
+        "Udemy - Data Science (2024)",
+        "Introduction to AWS (2023)",
+        "Job Roles in the Cloud (2023)",
+        "Top Universe Africa - Backend Engineering (2022)"
     ],
-    "references": "Available upon request"
+    "skills": [
+        "Software Engineering & Full-Stack Development: TypeScript, JavaScript, Python, Node.js, Express.js, Next.js (App Router), React.js, Tailwind CSS, REST APIs, GraphQL APIs, OpenAPI/Swagger",
+        "Data Science & Machine Learning: Machine Learning Algorithms, Predictive Modeling, Feature Engineering, Statistical Modeling, Regression, Classification, Clustering, Time Series Forecasting, Model Evaluation, Scikit-learn, TensorFlow, Deep Learning, Natural Language Processing",
+        "AI & Advanced Analytics: Artificial Intelligence Solutions, Generative AI Applications, Model Deployment, MLOps Fundamentals, Data Experimentation, Statistical Inference",
+        "Backend Engineering: API Development, Microservices Architecture, Authentication & Authorization, JWT, OAuth, RBAC, System Design, Performance Optimization",
+        "Data Engineering: ETL Pipelines, Data Transformation, Data Modeling, Data Validation, Data Quality Assurance, Workflow Automation, Apache Airflow",
+        "Programming & Analytics: Python (Pandas, NumPy, FastAPI, Flask), SQL, Statistical Analysis, Exploratory Data Analysis, Automation",
+        "Databases: PostgreSQL, MySQL, MongoDB, BigQuery, Snowflake, Redis, Database Design, Query Optimization, Indexing Strategies",
+        "Cloud & DevOps: Google Cloud Platform, GKE, Docker, Kubernetes, Terraform, Git, CI/CD, Infrastructure as Code",
+        "Business Intelligence & Visualization: Power BI, Looker Studio, Excel, Dashboard Development, KPI Development, Business Reporting, Data Storytelling",
+        "Testing & Monitoring: Jest, Supertest, Sentry, Prometheus, Grafana, Logging, Application Monitoring",
+        "Technology Strategy: Enterprise Architecture, Digital Transformation, Technology Roadmaps, Data Governance",
+        "Tools: Google Sheets, Google Apps Script, Kobo Toolbox, Zoho"
+    ],
+    "core_competencies": [
+        "Technology Leadership",
+        "Software Architecture",
+        "Full-Stack Development",
+        "Backend Engineering",
+        "Data Engineering",
+        "Business Intelligence",
+        "Data Platform Architecture",
+        "Dashboard Development",
+        "Data Governance",
+        "Data Quality Management",
+        "ETL Processes",
+        "Database Optimization",
+        "Cloud Architecture",
+        "DevOps Practices",
+        "KPI Development",
+        "Business Reporting",
+        "Digital Transformation",
+        "Stakeholder Communication",
+        "Cross-functional Collaboration",
+        "Problem Solving",
+        "Critical Thinking",
+        "Machine Learning",
+        "Predictive Analytics",
+        "Artificial Intelligence",
+        "Statistical Modeling",
+        "Feature Engineering",
+        "Model Evaluation",
+        "Deep Learning",
+        "Natural Language Processing",
+        "MLOps",
+        "Data Science"
+    ]
 }
