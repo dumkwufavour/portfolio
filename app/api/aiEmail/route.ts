@@ -4,10 +4,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { sendLeadEmail } from "@/lib/sendLeadEmail";
 import { rateLimiter } from "@/lib/rateLimiter";
 import { emailRateLimiter } from "@/lib/emailRateLimiter";
-import { Resend } from 'resend';
-
-// Add a fallback string so it passes Vercel's build checks safely
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 function getClientIp(req: Request) {
     const forwarded = req.headers.get("x-forwarded-for");
