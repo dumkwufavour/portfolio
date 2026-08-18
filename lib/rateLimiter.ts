@@ -1,26 +1,45 @@
 // lib/rateLimiter.ts
-const rateLimitWindowMs = 30 * 60 * 1000; // 30 minute
-const maxRequestsPerWindow = 5;
 
-const ipRequestMap = new Map<string, { count: number; lastRequest: number }>();
+import { Ratelimit } from "@upstash/ratelimit";
+import { redis } from "@/lib/redis";
 
-export function rateLimiter(ip: string): boolean {
-    const currentTime = Date.now();
-    const entry = ipRequestMap.get(ip);
+const rateLimiters = {
+    api: new Ratelimit({
+        redis,
+        limiter: Ratelimit.slidingWindow(5, "10 m"),
+        analytics: true,
+        prefix: "ratelimit:api",
+    }),
 
-    if (entry) {
-        if (currentTime - entry.lastRequest < rateLimitWindowMs) {
-            if (entry.count >= maxRequestsPerWindow) {
-                return false;
-            }
-            entry.count++;
-        } else {
-            entry.count = 1;
-            entry.lastRequest = currentTime;
-        }
-    } else {
-        ipRequestMap.set(ip, { count: 1, lastRequest: currentTime });
-    }
+    chat: new Ratelimit({
+        redis,
+        limiter: Ratelimit.slidingWindow(5, "10 m"),
+        analytics: true,
+        prefix: "ratelimit:chat",
+    }),
 
-    return true;
+    email: new Ratelimit({
+        redis,
+        limiter: Ratelimit.slidingWindow(5, "30 m"),
+        analytics: true,
+        prefix: "ratelimit:email",
+    }),
+};
+
+export type RateLimitType = keyof typeof rateLimiters;
+
+export async function rateLimiter(
+    identifier: string,
+    type: RateLimitType = "api"
+) {
+    const limiter = rateLimiters[type];
+
+    const result = await limiter.limit(identifier);
+
+    return {
+        success: result.success,
+        limit: result.limit,
+        remaining: result.remaining,
+        reset: result.reset,
+    };
 }

@@ -13,6 +13,8 @@
     "@emailjs/browser": "^4.4.1",
     "@next/third-parties": "^16.2.12",
     "@tsparticles/engine": "^4.3.2",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.2",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.43.0",
