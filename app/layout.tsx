@@ -102,8 +102,8 @@ export default function RootLayout({
           {children}
 
           {/* Google Analytics */}
-          {process.env.NEXT_PUBLIC_GA_ID && (
-            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+          {process.env.GA_ID && (
+            <GoogleAnalytics gaId={process.env.GA_ID} />
           )}
 
           {/* Vercel Analytics */}
