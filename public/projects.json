@@ -7,10 +7,10 @@
             "setup": "Install Python, configure your `.env` and `config.json`, and run the script manually or set it up as a Windows service. Make sure to check the detailed documentation included in the project before using the service script, it modifies files and is best handled by experienced users.",
             "github": "https://github.com/dumkwufavour/fileorg",
             "badges": [
-                "🧹 Auto Cleanup",
-                "⚠️ Expert Only",
-                "🪟 Windows Only",
-                "🧪 In Development"
+                "Auto Cleanup",
+                "Expert Only",
+                "Windows Only",
+                "In Development"
             ],
             "features": [
                 {
@@ -42,8 +42,8 @@
             "how": "Imagine you're running a business. You need to keep track of all your team members, what they do, their details, their photos, and how active they are. This backend system quietly runs behind the scenes, making sure all of that works smoothly. It checks who is allowed to do what, records every important action, and keeps everything clean and safe using smart design and secure coding.",
             "github": "https://github.com/dumkwufavour/EMS_Backend",
             "badges": [
-                "👥 Workforce Management",
-                "🧪 In Development"
+                "Workforce Management",
+                "In Development"
             ],
             "features": [
                 {
@@ -79,8 +79,8 @@
             "how": "Authorized admins log in to create or update events, register new members, or review attendance. The system uses secure tokens and rate limits to protect sensitive actions. Attendance data and change logs are recorded, ensuring transparency and providing insight into community involvement. While still in development, additional features from the private core version will be gradually integrated.",
             "github": "https://github.com/dumkwufavour/admin_dashboard_backend",
             "badges": [
-                "🌱 Community-Driven",
-                "🧪 In Development"
+                "Community-Driven",
+                "In Development"
             ],
             "features": [
                 {
@@ -112,11 +112,12 @@
             "description": "A personal coaching website for Coach Angel (Angel Ngele), focused on personal growth, leadership, communication skills, confidence building, and career development.",
             "vision": "Preparing your growth journey by empowering individuals with skills in communication, leadership, and personal development to achieve greater confidence and success.",
             "tech": "Built with modern web technologies (Next.js, React, optimized for performance and user experience).",
-            "website": "https://www.angelngele.com/",
+            "image": "/projectimage/coach_angel.png",
+            "website": "https://coachangel.vercel.app/",
             "badges": [
-                "🌱 Personal Growth",
-                "💬 Communication & Leadership",
-                "🚀 Career Coaching"
+                "Personal Growth",
+                "Communication & Leadership",
+                "Career Coaching"
             ],
             "features": [
                 {
@@ -142,10 +143,11 @@
             "description": "A modern, nature-inspired website for Green Minds Development Initiative (GMDI), designed to promote environmental sustainability and youth empowerment.",
             "vision": "This project supports the mission of Green Minds by providing a responsive, accessible, and engaging digital platform. The design captures the spirit of sustainability through color choices, iconography, and layout.",
             "tech": "Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.",
+            "image": "/projectimage/greenminds.png",
             "website": "https://greenminds-gmd.vercel.app/",
             "badges": [
-                "🌿 Sustainability",
-                "🎨 UI Focused"
+                "Sustainability",
+                "UI Focused"
             ],
             "features": [
                 {
@@ -170,12 +172,13 @@
             "title": "BeHonest.site",
             "description": "A real-time anonymous feedback and confession platform that enables open, honest communication in communities, workplaces, or personal circles.",
             "vision": "Speak Your Truth, Stay Anonymous – A safe space to express honestly, share feedback, rants, reviews, and collect anonymous responses without revealing identity.",
-            "tech": "A full-stack and deep software application built with modern web technologies for privacy, minimalist design, and seamless user experience. Features a public feed of categorized stories with engagement metrics.",
-            "website": "https://behonest.site",
+            "tech": "Built using Redis, MongoDB, Pusher for real-time messaging, Next.js and modern technologies for secure and anonymous messaging.",
+            "image": "/projectimage/behonest.png",
+            "website": "https://behonest-anonymous.vercel.app",
             "badges": [
-                "🗣️ Anonymous Expression",
-                "🌍 Community Feedback",
-                "🔒 Privacy Focused"
+                "Anonymous Expression",
+                "Community Feedback",
+                "Privacy Focused"
             ],
             "features": [
                 {

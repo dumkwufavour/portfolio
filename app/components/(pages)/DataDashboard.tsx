@@ -65,17 +65,6 @@ export default function DataDashboard() {
 
                                 <p className="text-cyan-100/70">{dataProjects.desc}</p>
 
-                                <div className="aspect-9/16 md:aspect-video rounded-lg overflow-hidden border border-cyan-700">
-                                    <iframe
-                                        src={dataProjects.url}
-                                        className="w-full h-full"
-                                        loading="lazy"
-                                        // frameBorder="0"
-                                        allowFullScreen
-                                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                                    />
-                                </div>
-
                                 <div className="flex justify-end">
                                     <a
                                         href={dataProjects.url}
@@ -86,6 +75,17 @@ export default function DataDashboard() {
                                         <ExternalLink className="w-4 h-4" />
                                         Explore Dashboard
                                     </a>
+                                </div>
+
+                                <div className="aspect-9/16 md:aspect-video rounded-lg overflow-hidden border border-cyan-700">
+                                    <iframe
+                                        src={dataProjects.url}
+                                        className="w-full h-full"
+                                        loading="lazy"
+                                        // frameBorder="0"
+                                        allowFullScreen
+                                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                                    />
                                 </div>
                             </motion.div>
 
