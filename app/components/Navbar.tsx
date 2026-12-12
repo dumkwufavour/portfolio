@@ -37,7 +37,8 @@ export default function Navbar() {
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
         { name: 'Contact', href: '/contact' },
-        { name: 'Project', href: '/project' },
+        { name: 'Data Projects', href: '/dataproject' },
+        {name: 'Software Projects', href: '/softwareproject'},
         { name: 'AiChat', href: '/chatbox' },
     ];
 
@@ -78,7 +79,7 @@ export default function Navbar() {
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className={`text-lg transition duration-300 transform hover:scale-105 ${pathname === link.href
+                                className={`text-lg border border-b-slate-400 px-2 bg-slate-800 rounded-full transition duration-300 transform hover:scale-105 ${pathname === link.href
                                     ? 'text-cyan-300 font-medium'
                                     : 'text-white hover:text-cyan-300'
                                     }`}

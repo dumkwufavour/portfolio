@@ -5,6 +5,7 @@ import Card from "../ui/Card";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaGlobe, FaLeaf, FaBolt, FaMobileAlt, FaComment, FaUsers } from "react-icons/fa";
+import Image from "next/image";
 
 interface Feature {
     title: string;
@@ -13,6 +14,7 @@ interface Feature {
 
 interface Project {
     title: string;
+    image: string;
     description: string;
     vision: string;
     tech: string;
@@ -75,14 +77,35 @@ export default function FrontendPage() {
                                 <p className="text-lg text-white/90 max-w-3xl mx-auto">{project.description}</p>
                             </div>
 
+                            <Image
+                                src={project.image}
+                                alt={`${project.title} preview`}
+                                width={1200}
+                                height={750}
+                                className="w-full h-auto rounded-xl object-cover"
+                            />
+
+                            {/* Website Link */}
+                            <div className="text-right mt-8">
+                                <Link
+                                    href={project.website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex gap-2 px-6 py-3 bg-white text-cyan-800 font-semibold rounded-xl hover:bg-cyan-300 hover:scale-[1.03] shadow-lg transition-all duration-300"
+                                >
+                                    <FaGlobe className="text-xl" />
+                                    Visit Website
+                                </Link>
+                            </div>
+
                             {/* Vision & Tech */}
                             <div className="text-center text-white/90 leading-relaxed space-y-10 max-w-4xl mx-auto">
                                 <div className="space-y-2">
-                                    <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">📌 Vision</h2>
+                                    <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">Vision</h2>
                                     <p className="text-base">{project.vision}</p>
                                 </div>
                                 <div className="space-y-2">
-                                    <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">🔧 Tech Stack</h2>
+                                    <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">Tech Stack</h2>
                                     <p className="text-base">{project.tech}</p>
                                 </div>
                             </div>
@@ -115,19 +138,6 @@ export default function FrontendPage() {
                                         />
                                     ))}
                                 </div>
-                            </div>
-
-                            {/* Website Link */}
-                            <div className="text-center mt-8">
-                                <Link
-                                    href={project.website}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-cyan-800 font-semibold rounded-xl hover:bg-cyan-300 hover:scale-[1.03] shadow-lg transition-all duration-300"
-                                >
-                                    <FaGlobe className="text-xl" />
-                                    Visit Website
-                                </Link>
                             </div>
 
                         </motion.section>

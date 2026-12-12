@@ -30,13 +30,13 @@ export default function BackendPage() {
                             <div className="text-center text-white/90 leading-relaxed space-y-10 max-w-4xl mx-auto">
                                 <div className="space-y-2">
                                     <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">
-                                        📌 {project.data.subheading1}
+                                        {project.data.subheading1}
                                     </h2>
                                     <p className="text-base">{project.data.subpara1}</p>
                                 </div>
                                 <div className="space-y-2">
                                     <h2 className="text-2xl sm:text-3xl font-semibold text-cyan-300">
-                                        🔧 {project.data.subheading2}
+                                        {project.data.subheading2}
                                     </h2>
                                     <p className="text-base">{project.data.subpara2}</p>
                                 </div>

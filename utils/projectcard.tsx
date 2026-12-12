@@ -1,21 +1,63 @@
 import { Server, ShieldCheck, Users, KeyRound, BarChart, Globe, Settings, Mail, FileText, ShieldAlert, Code, Leaf, Sparkles } from 'lucide-react';
 
+export const frontendProjects = [
+    {
+        data: {
+            title: 'Green Minds Initiative Website',
+            Para1: 'A modern, nature-inspired website for Green Minds Development Initiative (GMDI), designed to promote environmental sustainability and youth empowerment.',
+            subheading1: 'Vision & Purpose',
+            subpara1:
+                'This project supports the mission of Green Minds by providing a responsive, accessible, and engaging digital platform. The design captures the spirit of sustainability through color choices, iconography, and layout.',
+            subheading2: 'Tech & Implementation',
+            subpara2:
+                'Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.',
+        },
+        website: 'https://greenminds-gmd.vercel.app/',
+        image: "",
+        badges: ['Sustainability', 'UI Focused'],
+        customBg: 'bg-gradient-to-br from-slate-500 via-slate-600 to-black',
+        features: [
+            {
+                icon: () => <Leaf size={32} />,
+                title: 'Nature-Inspired Design',
+                description: 'Aesthetic inspired by natural tones and gradients to reflect the mission of environmental care.',
+            },
+            {
+                icon: () => <Sparkles size={32} />,
+                title: 'Framer Motion Effects',
+                description: 'Subtle, elegant animations bring the story, values, and partner logos to life.',
+            },
+            {
+                icon: () => <Globe size={32} />,
+                title: 'Responsive & Accessible',
+                description: 'Optimized for mobile, tablet, and desktop. Fully accessible and lightweight.',
+            },
+            {
+                icon: () => <Users size={32} />,
+                title: 'Team & Partner Highlights',
+                description: 'Animated partner list and rich storytelling of the organization’s journey.',
+            },
+        ],
+    }
+
+];
+
 
 export const backendProjects = [
     {
         data: {
             title: 'File Organization Project',
             Para1: 'A utility for automated file management featuring a Python script and a custom Windows service. It helps users maintain an organized workspace by sorting files into categories and optionally running in the background.',
-            subheading1: '📁 Overview',
+            subheading1: 'Overview',
             subpara1:
                 'This project includes two core tools: a Python script (`organize.py`) that categorizes files based on defined rules, and a Windows service (`fileorgwinservice.py`) that runs the script automatically at intervals. It’s perfect for maintaining an organized file system without manual effort.',
-            subheading2: '🛠️ Setup & Usage',
+            subheading2: 'Setup & Usage',
             subpara2:
                 'Install Python, configure your `.env` and `config.json`, and run the script manually or set it up as a Windows service. Make sure to check the detailed documentation included in the project before using the service script, it modifies files and is best handled by experienced users.',
         },
         github: 'https://github.com/dumkwufavour/fileorg',
         image: "",
-        badges: ['🧹 Auto Cleanup', '⚠️ Expert Only', '🪟 Windows Only', '🧪 In Development'],
+        badges: ['Auto Cleanup', 'Expert Only', 'Windows Only', 'In Development'],
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
             {
@@ -59,7 +101,7 @@ export const backendProjects = [
         },
         github: "https://github.com/dumkwufavour/EMS_Backend",
         image: "",
-        badges: ['👥 Workforce Management', '🧪 In Development'],
+        badges: ['Workforce Management', 'In Development'],
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
             {
@@ -107,7 +149,7 @@ export const backendProjects = [
                 "Authorized admins log in to create or update events, register new members, or review attendance. The system uses secure tokens and rate limits to protect sensitive actions. Attendance data and change logs are recorded, ensuring transparency and providing insight into community involvement. While still in development, additional features from the private core version will be gradually integrated.",
         },
         github: "https://github.com/dumkwufavour/admin_dashboard_backend",
-        badges: ['🌱 Community-Driven', '🧪 In Development'],
+        badges: ['Community-Driven', 'In Development'],
         image: " ",
         customBg: 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950',
         features: [
@@ -138,46 +180,4 @@ export const backendProjects = [
             },
         ],
     },
-];
-
-export const frontendProjects = [
-    {
-        data: {
-            title: 'Green Minds Initiative Website',
-            Para1: 'A modern, nature-inspired website for Green Minds Development Initiative (GMDI), designed to promote environmental sustainability and youth empowerment.',
-            subheading1: '🌍 Vision & Purpose',
-            subpara1:
-                'This project supports the mission of Green Minds by providing a responsive, accessible, and engaging digital platform. The design captures the spirit of sustainability through color choices, iconography, and layout.',
-            subheading2: '💻 Tech & Implementation',
-            subpara2:
-                'Built using Next.js App Router, TypeScript, Tailwind CSS, and Framer Motion. Includes animated sections, partner showcases, and mobile-optimized interactions.',
-        },
-        website: 'https://greenminds-gmd.vercel.app/',
-        image: "",
-        badges: ['🌿 Sustainability', '🎨 UI Focused'],
-        customBg: 'bg-gradient-to-br from-slate-500 via-slate-600 to-black',
-        features: [
-            {
-                icon: () => <Leaf size={32} />,
-                title: 'Nature-Inspired Design',
-                description: 'Aesthetic inspired by natural tones and gradients to reflect the mission of environmental care.',
-            },
-            {
-                icon: () => <Sparkles size={32} />,
-                title: 'Framer Motion Effects',
-                description: 'Subtle, elegant animations bring the story, values, and partner logos to life.',
-            },
-            {
-                icon: () => <Globe size={32} />,
-                title: 'Responsive & Accessible',
-                description: 'Optimized for mobile, tablet, and desktop. Fully accessible and lightweight.',
-            },
-            {
-                icon: () => <Users size={32} />,
-                title: 'Team & Partner Highlights',
-                description: 'Animated partner list and rich storytelling of the organization’s journey.',
-            },
-        ],
-    }
-
 ];
